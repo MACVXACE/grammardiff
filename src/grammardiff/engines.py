@@ -14,10 +14,12 @@ from __future__ import annotations
 
 import importlib.metadata
 import json
+from collections.abc import Callable
 from dataclasses import dataclass
 from typing import Any, Protocol
 
 ENCODING = "cl100k_base"
+BYTES = "bytes"  # 256 single-byte tokens: compiles far faster, used only while shrinking
 ENGINE_NAMES = ("llguidance", "xgrammar", "outlines-core")
 
 
@@ -34,7 +36,7 @@ class Step:
 class Engine(Protocol):
     name: str
 
-    def compile(self, schema_text: str) -> Any: ...
+    def compile(self, schema_text: str, options: dict[str, Any]) -> Any: ...
     def run(self, compiled: Any, ids: list[int], masked: bool) -> Step: ...
 
 
@@ -48,7 +50,13 @@ class Tokenizer:
     def __init__(self, name: str = ENCODING) -> None:
         import tiktoken
 
-        self.enc = tiktoken.get_encoding(name)
+        if name == BYTES:
+            ranks = {bytes([b]): b for b in range(256)}
+            self.enc = tiktoken.Encoding(
+                BYTES, pat_str=r"[\s\S]", mergeable_ranks=ranks, special_tokens={"<|endoftext|>": 256}
+            )
+        else:
+            self.enc = tiktoken.get_encoding(name)
         self.ranks: dict[bytes, int] = self.enc._mergeable_ranks
         self.eos: int = self.enc.eot_token
         self.n_vocab: int = self.enc.n_vocab
@@ -71,9 +79,9 @@ class LLGuidance:
         self.eos = tok.eos
         self.tok = llguidance.tiktoken.lltokenizer_from_encoding(tok.enc)
 
-    def compile(self, schema_text: str) -> Any:
+    def compile(self, schema_text: str, options: dict[str, Any]) -> Any:
         try:
-            grammar = self.lib.LLMatcher.grammar_from_json_schema(schema_text)
+            grammar = self.lib.LLMatcher.grammar_from_json_schema(schema_text, overrides=options or None)
         except ValueError as e:
             raise CompileError(str(e)) from e
         matcher = self.lib.LLMatcher(self.tok, grammar, log_level=0)
@@ -111,9 +119,9 @@ class XGrammar:
         self.compiler = xgrammar.GrammarCompiler(info, max_threads=1, cache_enabled=False)
         self.mask = xgrammar.allocate_token_bitmask(1, tok.n_vocab)
 
-    def compile(self, schema_text: str) -> Any:
+    def compile(self, schema_text: str, options: dict[str, Any]) -> Any:
         try:
-            return self.compiler.compile_json_schema(schema_text)
+            return self.compiler.compile_json_schema(schema_text, **options)
         except (RuntimeError, ValueError) as e:
             raise CompileError(str(e)) from e
 
@@ -141,9 +149,9 @@ class OutlinesCore:
         self.eos = tok.eos
         self.vocab = outlines_core.Vocabulary(tok.eos, {p: [i] for p, i in tok.ranks.items()})
 
-    def compile(self, schema_text: str) -> Any:
+    def compile(self, schema_text: str, options: dict[str, Any]) -> Any:
         try:
-            regex = self.lib.json_schema.build_regex_from_schema(schema_text)
+            regex = self.lib.json_schema.build_regex_from_schema(schema_text, **options)
             return self.lib.Index(regex, self.vocab)
         except (ValueError, TypeError) as e:
             raise CompileError(str(e)) from e
@@ -161,7 +169,11 @@ class OutlinesCore:
         return Step(final, len(ids), None if final else len(ids))
 
 
-ADAPTERS = {"llguidance": LLGuidance, "xgrammar": XGrammar, "outlines-core": OutlinesCore}
+ADAPTERS: dict[str, Callable[[Tokenizer], Engine]] = {
+    "llguidance": LLGuidance,
+    "xgrammar": XGrammar,
+    "outlines-core": OutlinesCore,
+}
 
 
 def engine_version(name: str) -> str | None:

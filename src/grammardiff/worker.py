@@ -16,12 +16,14 @@ from typing import Any
 from .engines import ADAPTERS, CompileError, Engine, Tokenizer
 
 
-def _timed_compile(engine: Engine, schema: str, repeats: int) -> tuple[Any, float]:
+def _timed_compile(
+    engine: Engine, schema: str, options: dict[str, Any], repeats: int
+) -> tuple[Any, float]:
     times: list[float] = []
     compiled: Any = None
     for _ in range(repeats):
         start = time.perf_counter()
-        compiled = engine.compile(schema)
+        compiled = engine.compile(schema, options)
         times.append((time.perf_counter() - start) * 1000)
         if times[0] > 100:
             break
@@ -29,7 +31,7 @@ def _timed_compile(engine: Engine, schema: str, repeats: int) -> tuple[Any, floa
 
 
 def main() -> None:
-    name, errpath = sys.argv[1], sys.argv[2]
+    name, errpath, vocab = sys.argv[1:4]
     out = os.fdopen(os.dup(1), "w", encoding="utf-8")
     err = os.open(errpath, os.O_RDWR | os.O_CREAT | os.O_TRUNC | os.O_APPEND)
     os.dup2(err, 1)
@@ -39,15 +41,15 @@ def main() -> None:
         out.write(json.dumps(msg) + "\n")
         out.flush()
 
-    tok = Tokenizer()
-    engine: Engine = ADAPTERS[name](tok)
+    tok = Tokenizer(vocab)
+    engine = ADAPTERS[name](tok)
     send({"phase": "ready"})
     for line in sys.stdin:
         req = json.loads(line)
         os.ftruncate(err, 0)
         start = time.perf_counter()
         try:
-            compiled, ms = _timed_compile(engine, req["schema"], req["repeats"])
+            compiled, ms = _timed_compile(engine, req["schema"], req["options"], req["repeats"])
         except CompileError as e:
             ms = (time.perf_counter() - start) * 1000
             kind = "panic" if "panic" in str(e).lower() else "error"

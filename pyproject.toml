@@ -30,7 +30,7 @@ strict = true
 files = ["src", "study"]
 
 [[tool.mypy.overrides]]
-module = ["llguidance.*", "xgrammar.*", "outlines_core.*", "tiktoken.*"]
+module = ["llguidance.*", "xgrammar.*", "outlines_core.*", "tiktoken.*", "jsonschema_specifications.*", "re._constants", "re._parser"]
 ignore_missing_imports = true
 follow_imports = "skip"
 

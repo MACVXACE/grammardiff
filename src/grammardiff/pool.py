@@ -17,6 +17,8 @@ from typing import Any, Self
 
 import psutil
 
+from .engines import ENCODING
+
 
 @dataclass(frozen=True)
 class Limits:
@@ -47,8 +49,8 @@ class _Died(Exception):
 class Worker:
     """One persistent subprocess for one engine, restarted after any death."""
 
-    def __init__(self, engine: str, limits: Limits | None = None) -> None:
-        self.engine = engine
+    def __init__(self, engine: str, limits: Limits | None = None, vocab: str = ENCODING) -> None:
+        self.engine, self.vocab = engine, vocab
         self.limits = limits or Limits()
         self.proc: subprocess.Popen[bytes] | None = None
         self.buf = b""
@@ -78,7 +80,7 @@ class Worker:
 
     def _start(self) -> None:
         self.proc = subprocess.Popen(
-            [sys.executable, "-m", "grammardiff.worker", self.engine, str(self.errpath)],
+            [sys.executable, "-m", "grammardiff.worker", self.engine, str(self.errpath), self.vocab],
             stdin=subprocess.PIPE,
             stdout=subprocess.PIPE,
         )
@@ -119,7 +121,7 @@ class Worker:
     def _stderr(self) -> str:
         return self.errpath.read_text(errors="replace")
 
-    def run(self, schema: str, witnesses: list[str]) -> Run:
+    def run(self, schema: str, witnesses: list[str], options: dict[str, Any] | None = None) -> Run:
         if self.proc is None:
             try:
                 self._start()
@@ -127,7 +129,12 @@ class Worker:
                 self._kill()
                 raise RuntimeError(f"{self.engine} worker failed to start: {d.detail}") from d
         assert self.proc and self.proc.stdin
-        req = {"schema": schema, "witnesses": witnesses, "repeats": self.limits.repeats}
+        req = {
+            "schema": schema,
+            "witnesses": witnesses,
+            "options": options or {},
+            "repeats": self.limits.repeats,
+        }
         result = Run("ok")
         try:
             try:
