@@ -129,8 +129,8 @@ def verify_benchmarks() -> None:
         same(f"{e}.over_1s", p["over_1s"], slow)
         same(f"{e}.over_1s_pct", p["over_1s_pct"], percent(slow, len(times)))
         same(f"{e}.hit_limit", p["hit_limit"], stopped)
-        same(f"{e}.census_limit_hits", p["census_limit_hits"], again)
-        same(f"{e}.census_limit_hits_confirmed_alone", p["census_limit_hits_confirmed_alone"], still)
+        same(f"{e}.rechecked_alone", p["rechecked_alone"], again)
+        same(f"{e}.hit_limit_again", p["hit_limit_again"], still)
         same(f"{e}.curve_ms", p["curve_ms"], [at(q, 20) for q in range(1, 21)])
 
 

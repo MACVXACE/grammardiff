@@ -117,8 +117,8 @@ def benchmarks() -> Row:
             "p99_ms": round(rank(ms, 0.99), 2), "max_ms": round(max(ms), 2),
             "over_1s": sum(x > 1000 for x in ms), "over_1s_pct": pct(sum(x > 1000 for x in ms), len(ms)),
             "hit_limit": sum(r["status"] != "ok" for r in sample),
-            "census_limit_hits": len(recheck),
-            "census_limit_hits_confirmed_alone": sum(r["status"] in ("timeout", "oom") for r in recheck),
+            "rechecked_alone": len(recheck),
+            "hit_limit_again": sum(r["status"] in ("timeout", "oom") for r in recheck),
             "curve_ms": [round(rank(ms, q / 20), 2) for q in range(1, 21)],
         }  # fmt: skip
     return out

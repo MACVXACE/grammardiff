@@ -1,8 +1,8 @@
 """Compile latency, one engine at a time on an otherwise idle machine: results/raw/bench.<engine>.jsonl.
 
 Usage: run_benchmarks.py <engine> [seconds]
-Every schema that timed out or ran out of memory in the census is re-run alone first, because the
-census ran workers side by side. Then a hash-ordered sample is timed until the budget is spent.
+A hash-ordered sample of the schemas that hit a limit in the census is re-run alone first, because
+the census ran workers side by side. Then a hash-ordered sample is timed until the budget is spent.
 """
 
 from __future__ import annotations
@@ -17,13 +17,15 @@ from run_census import CORPUS, LIMITS, RAW, load
 from grammardiff.engines import dumps
 from grammardiff.pool import Limits, Worker
 
+RECHECK = 24
+
 
 def main() -> None:
     engine = sys.argv[1]
     budget = float(sys.argv[2]) if len(sys.argv) > 2 else 60.0
     schemas = {r["id"]: r["schema"] for r in load(CORPUS)}
     census = {r["id"]: r for r in load(RAW / f"census.{engine}.jsonl")}
-    slow = [i for i, r in census.items() if r["status"] in ("timeout", "oom")]
+    slow = sorted((i for i, r in census.items() if r["status"] in ("timeout", "oom")), key=digest)[:RECHECK]
     rows = []
     with Worker(engine, LIMITS) as worker:
         for i in slow:

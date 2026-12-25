@@ -1,1 +1,98 @@
 # grammardiff
+
+Constrained-decoding engines turn a JSON Schema into a token mask, so a model can only write matching JSON. Sometimes an engine compiles your schema without an error and still lets invalid JSON through, or blocks valid JSON. grammardiff finds those cases before you deploy.
+
+It drives the real `llguidance`, `xgrammar` and `outlines-core` builds token by token, and compares them with Python `jsonschema`.
+
+```console
+$ grammardiff check order.json --strict
+order.json
+  llguidance     REJECTED     Unimplemented keys: ["uniqueItems"]
+  xgrammar       SILENT_LOSS  12 valid, 12 invalid tried
+      accepts invalid: {"tags":["x","x"]}
+      SILENT_DROP_DOCUMENTED: ignored by the engine: uniqueItems
+```
+
+## Install
+
+From a clone (Python 3.11 or later):
+
+```sh
+pip install '.[engines]'
+```
+
+## Use
+
+```sh
+grammardiff check schemas/ --target all --strict        # generated documents, exit 1 on any finding
+grammardiff check app.models:Order                      # a Pydantic model
+grammardiff check schemas/ --sarif out.sarif --json     # SARIF 2.1.0 and deterministic JSON
+grammardiff diff schema.json '{"tags":["x","x"]}'       # one document on every engine
+grammardiff minimize schema.json '{"tags":["x","x"]}' --target xgrammar
+grammardiff fuzz --count 200                            # random schemas, prints undocumented losses
+```
+
+Exit codes: 0 clean, 1 a finding under `--strict`, 2 bad input or a broken setup. `module:Model` imports that module, so only point it at code you trust.
+
+| Verdict | Meaning |
+|---|---|
+| `SAFE` | No counterexample found |
+| `SILENT_LOSS` | Compiles, but accepts invalid JSON or refuses valid JSON |
+| `REJECTED` | Refuses the schema with an error |
+| `CRASH`, `TIMEOUT` | Crashed, or passed the time or memory limit |
+| `UNTESTED` | No valid or no invalid document could be generated |
+
+Each finding is also labelled `SILENT_DROP_DOCUMENTED`, `DOCUMENTED_NARROWING` or `SILENT_BUG_UNEXPECTED`. "Documented" means the engine's docs, source or log mention it. That can be a code comment that users never see.
+
+### GitHub Action
+
+```yaml
+- uses: MACVXACE/grammardiff@<commit>
+  with:
+    schemas: schemas/
+    sarif: grammardiff.sarif
+```
+
+## Results
+
+1,228 public schemas from JSONSchemaBench, SchemaStore, MCP servers and OpenAPI files, with engine defaults:
+
+| | llguidance 1.11.0 | xgrammar 0.2.9 | outlines-core 0.2.14 |
+|---|---|---|---|
+@TABLE@
+
+The four loss rows are shares of the compiled schemas that could be tested. One schema can be in several rows.
+
+- llguidance accepted no invalid document. It refuses more schemas up front, which is the safer failure.
+- xgrammar compiles nearly everything. Its largest loss is strings with a length bound, which cannot contain escaped characters such as quotes or newlines.
+- outlines-core often hits the time limit on large schemas.
+- No engine crashed.
+
+Every undocumented loss was shrunk to a small schema and grouped by cause. Each cause already has an upstream issue or pull request, listed in `results/findings.json`. This project did not discover them.
+
+`study/verify_results.py` recomputes the published numbers from the raw records without sharing code with the scripts that made them.
+
+## Browser workbench
+
+`docs/` is a static page: check a schema against known problems, browse the conformance matrix, and read the method. It makes no network requests after loading. The schema check there is a lookup, not a live run.
+
+## Limits
+
+- `SAFE` means no counterexample was found. It is not a proof.
+- Engines run with default options. Some losses go away with other settings.
+- Accepting invalid JSON means a model could write it, not that it will.
+- `format` is treated as an annotation, so a malformed date is not a finding.
+- Where the specification is unclear, the oracle abstains. See `SPEC.md`.
+- Compile times come from one laptop and will differ on a server.
+
+## Related work
+
+- [maskcheck](https://github.com/alk0x1/maskcheck) also checks token-level soundness and completeness on these engines, with a CI exit code.
+- [grammar-conformance](https://github.com/Dera219/grammar-conformance) runs the official JSON Schema test suite across engines.
+- [MaskBench](https://github.com/guidance-ai/jsonschemabench/tree/main/maskbench) measures mask speed and correctness on JSONSchemaBench.
+
+grammardiff adds one verdict across engines, shrinking of your own failing schema and document, a split between documented drops and bugs, SARIF output, and the workbench.
+
+## License
+
+MIT

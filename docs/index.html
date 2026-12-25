@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>grammardiff: what constrained decoding drops from your JSON Schema</title>
+<meta name="description" content="Check which JSON Schema constraints llguidance, xgrammar and outlines-core enforce, refuse, or silently lose.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header>
+  <h1>grammardiff</h1>
+  <p>A constrained-decoding engine can compile your JSON Schema without an error and still let a model write JSON that breaks it. This page shows where that happens, using recorded runs of the real engines.</p>
+  <nav role="tablist" aria-label="Views">
+    <button role="tab" id="tab-audit" aria-controls="audit" aria-selected="true">Check a schema</button>
+    <button role="tab" id="tab-matrix" aria-controls="matrix" aria-selected="false" tabindex="-1">Results</button>
+    <button role="tab" id="tab-method" aria-controls="method" aria-selected="false" tabindex="-1">Method</button>
+  </nav>
+</header>
+<main>
+  <section id="audit" role="tabpanel" aria-labelledby="tab-audit">
+    <div id="presets" class="presets" role="group" aria-label="Example schemas"></div>
+    <div class="split">
+      <div>
+        <label for="schema">JSON Schema</label>
+        <textarea id="schema" spellcheck="false" autocomplete="off" rows="22"></textarea>
+        <p id="parse" role="status" class="hint"></p>
+      </div>
+      <div id="report" aria-live="polite"></div>
+    </div>
+  </section>
+  <section id="matrix" role="tabpanel" aria-labelledby="tab-matrix" hidden>
+    <h2>Public schemas</h2>
+    <div id="census"></div>
+    <h2>Conformance matrix</h2>
+    <form id="filters" class="filters">
+      <label>Engine <select id="f-engine"></select></label>
+      <label>Outcome <select id="f-class"></select></label>
+      <label>Keyword <select id="f-keyword"></select></label>
+      <span id="f-count" role="status" class="hint"></span>
+    </form>
+    <div class="split wide">
+      <div class="scroll"><table id="grid"></table></div>
+      <div id="detail" class="detail" aria-live="polite"></div>
+    </div>
+    <h2>Minimized bug reproducers</h2>
+    <p class="hint">Each row is the smallest schema and document found for one cause, with the upstream issue or pull request that already covers it.</p>
+    <div class="scroll"><table id="findings"></table></div>
+  </section>
+  <section id="method" role="tabpanel" aria-labelledby="tab-method" hidden></section>
+</main>
+</body>
+</html>
