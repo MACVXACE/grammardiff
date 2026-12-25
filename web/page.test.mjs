@@ -52,7 +52,7 @@ for (const [name, viewport, colorScheme] of [
   assert.equal(await presets.count(), 6);
   for (let i = 0; i < 6; i++) {
     await presets.nth(i).click();
-    assert.match(await page.locator("#report").innerText(), /Live run on/);
+    assert.match(await page.locator("#report").innerText(), /Recorded run on/);
     await fits(`preset-${i}`);
   }
   await page.locator("#schema").fill("{oops");
@@ -62,6 +62,9 @@ for (const [name, viewport, colorScheme] of [
 
   await page.getByRole("tab", { name: "Results" }).click();
   const all = await page.locator("#grid tr").count();
+  const hidden = await page.evaluate(() => [...document.querySelectorAll("#matrix .scroll, #matrix .grid-box")].filter((n) => n.scrollWidth > n.clientWidth + 1).length);
+  assert.equal(hidden, 0, "a table on the results tab is cut off");
+  if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/${name}-results-all.png`, fullPage: true });
   await page.locator("#f-class").selectOption("bug");
   assert.ok((await page.locator("#grid tr").count()) < all);
   await page.locator("#f-engine").selectOption("xgrammar");

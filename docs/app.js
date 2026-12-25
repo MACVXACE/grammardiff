@@ -16,7 +16,7 @@ const row = (cells, tag = "td", from = 1) =>
   el("tr", {}, ...cells.map((c, i) => el(tag, { className: i >= from ? "num" : "" }, c)));
 const pretty = (x) => JSON.stringify(x, null, 2);
 const n = (x) => x.toLocaleString("en-US");
-const ms = (x) => (x >= benchmarks.timeout_ms ? "over 10 s" : x >= 1000 ? `${(x / 1000).toFixed(1)} s` : `${x.toFixed(x < 10 ? 1 : 0)} ms`);
+const ms = (x) => (x >= benchmarks.timeout_ms ? "over 10\u00a0s" : x >= 1000 ? `${(x / 1000).toFixed(1)}\u00a0s` : `${x.toFixed(x < 10 ? 1 : 0)}\u00a0ms`);
 
 const VERDICT = {
   NO_KNOWN_ISSUE: "No known issue", NARROWED: "Narrower than the schema", SILENT_LOSS: "Silent loss",
@@ -70,7 +70,7 @@ function renderAudit() {
   }
   const out = [];
   if (active) {
-    out.push(el("p", {}, "Live run on ", el("code", {}, active.witness), `, which the schema makes ${active.oracle}:`));
+    out.push(el("p", {}, "Recorded run on ", el("code", {}, active.witness), `, which the schema makes ${active.oracle}:`));
     out.push(el("table", {}, ...ENGINES.map((e) => el("tr", {}, el("td", {}, e),
       el("td", { className: { agrees: "ok", rejected: "drop" }[active.engines[e].outcome] ?? "bug" }, active.engines[e].outcome)))));
   }
@@ -222,7 +222,7 @@ $("method").append(
   el("div", { className: "scroll" }, el("table", {}, row(["", ...ENGINES], "th"), ...benchmarks.cliffs.map((c) =>
     row([c.family, ...ENGINES.map((e) => {
       const x = c.engines[e];
-      const stop = { timeout: ", then 10 s limit", oom: ", then 1.5 GB limit", rejected: ", then refused", crash: ", then crashed", panic: ", then crashed" }[x.stopped_by] ?? "";
+      const stop = { timeout: ", then 10\u00a0s limit", oom: ", then 1.5\u00a0GB limit", rejected: ", then refused", crash: ", then crashed", panic: ", then crashed" }[x.stopped_by] ?? "";
       return x.compiled_size === null ? `none${stop}` : `${n(x.compiled_size)} in ${ms(x.ms)}${stop}`;
     })])))),
   el("h2", {}, "How far to trust the schema check"),
