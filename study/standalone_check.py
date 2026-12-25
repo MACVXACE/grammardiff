@@ -82,6 +82,10 @@ def exact(text: str) -> Any:
     return json.loads(text, parse_float=lambda s: int(Decimal(s)) if Decimal(s) % 1 == 0 else Decimal(s))
 
 
+def refuse(uri: str) -> Any:
+    raise ValueError(f"no network: {uri}")
+
+
 def main() -> None:
     cache: dict[str, Any] = {}
     for line in sys.stdin:
@@ -92,7 +96,8 @@ def main() -> None:
             cache[key] = compile_schema(key)
         cls: Any = jsonschema.validators.validator_for(row["schema"], jsonschema.Draft202012Validator)
         python_says = cls(exact(key)).is_valid(exact(text))
-        rust_says = jsonschema_rs.validator_for(row["schema"], validate_formats=False).is_valid(json.loads(text))
+        rust = jsonschema_rs.validator_for(row["schema"], validate_formats=False, retriever=refuse)
+        rust_says = rust.is_valid(json.loads(text))
         by_bpe = accepts(cache[key], enc.encode_ordinary(text), True)
         by_bytes = accepts(cache[key], [pieces[bytes([b])] for b in text.encode()], False)
         if row["kind"] == "false_accept":

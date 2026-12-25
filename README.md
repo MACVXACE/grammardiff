@@ -66,7 +66,7 @@ Each finding also says what kind of problem it is:
 
 ## Results
 
-1,228 public schemas from JSONSchemaBench, SchemaStore, MCP servers and OpenAPI files, with engine defaults:
+1,222 public schemas from JSONSchemaBench, SchemaStore, MCP servers and OpenAPI files, with engine defaults:
 
 | | llguidance 1.11.0 | xgrammar 0.2.9 | outlines-core 0.2.14 |
 |---|---|---|---|
@@ -79,7 +79,7 @@ The four loss rows are shares of the compiled schemas that could be tested. One 
 - outlines-core often hits the time limit on large schemas.
 - No engine crashed.
 
-Every undocumented loss was shrunk to a small schema and grouped by cause. Each cause already has an upstream issue or pull request, listed in `results/findings.json`. This project did not discover them.
+Every undocumented loss was re-checked by `study/standalone_check.py`, which uses only the engines' public APIs and two JSON Schema validators. A sample was then shrunk to small schemas and grouped by cause, in `results/findings.json`. Most causes already have an upstream issue or pull request, listed there.
 
 `study/verify_results.py` recomputes the published numbers from the raw records without sharing code with the scripts that made them.
 

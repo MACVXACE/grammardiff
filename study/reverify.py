@@ -50,9 +50,11 @@ def main() -> None:
         [sys.executable, script, engine], input="".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows),
         capture_output=True, text=True, check=False,
     )  # fmt: skip
+    if done.returncode:
+        sys.exit(f"{engine}: standalone check stopped early: {done.stderr[-1500:]}")
     verdicts = [json.loads(x) for x in done.stdout.splitlines()]
     (RAW / f"reverify.{engine}.jsonl").write_text(done.stdout)
-    bad = [(r, v) for r, v in zip(rows, verdicts, strict=False) if not v["confirmed"]]
+    bad = [(r, v) for r, v in zip(rows, verdicts, strict=True) if not v["confirmed"]]
     print(engine, len(rows), "claims,", len(verdicts), "checked,", len(bad), "not confirmed", done.stderr[-500:])
     for r, v in bad[:12]:
         print("  ", v, json.dumps(r["schema"], ensure_ascii=False)[:160], "<-", r["witness"][:90])

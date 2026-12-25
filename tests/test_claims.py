@@ -87,4 +87,7 @@ def test_page_text_has_no_typed_in_results() -> None:
 def test_nothing_is_left_unattributed() -> None:
     findings = load("findings")
     assert findings and not [f["key"] for f in findings if "unattributed" in f["key"]]
-    assert all(f["upstream"] for f in findings)
+
+
+def test_every_bug_claim_was_confirmed_independently() -> None:
+    assert all(r["claims"] and r["claims"] == r["confirmed"] for r in load("reverify").values())

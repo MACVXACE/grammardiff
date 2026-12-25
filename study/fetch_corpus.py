@@ -18,6 +18,8 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import quote
 
+import jsonschema_rs
+
 from grammardiff.oracle import Oracle
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -92,6 +94,19 @@ def openapi() -> Iterator[Item]:
                 yield f"openapi/{method} {path}", OPENAPI, schema
 
 
+def _refuse(uri: str) -> Any:
+    raise ValueError(f"needs another file: {uri}")
+
+
+def self_contained(schema: Any) -> bool:
+    """False when some `$ref` points into a file that is not part of the schema."""
+    try:
+        jsonschema_rs.validator_for(schema, validate_formats=False, retriever=_refuse)
+    except ValueError as e:
+        return "needs another file" not in str(e)
+    return True
+
+
 def select(items: Iterator[Item], n: int, seen: set[str]) -> list[tuple[Item, str]]:
     out: list[tuple[Item, str]] = []
     for item in sorted(items, key=lambda x: digest(x[0])):
@@ -119,6 +134,7 @@ def main() -> None:
     manifest = []
     picked = [x for (_, n), items in zip(jobs, fetched, strict=True) for x in select(iter(items), n, seen)]
     uses = Counter(item[0] for item, _ in picked)  # upstream reuses some names for different schemas
+    picked = [x for x in picked if self_contained(x[0][2])]
     with (OUT / "schemas.jsonl").open("w") as f:
         for (name, url, schema), sha in picked:
             unique = name if uses[name] == 1 else f"{name}#{sha[:8]}"

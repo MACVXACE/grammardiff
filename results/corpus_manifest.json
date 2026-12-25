@@ -4765,11 +4765,6 @@
 "sha256": "bfbb11f76642aac72b59b36e917aeaf3cd079633fb65193e82976fcaad2eb161"
 },
 {
-"id": "schemastore/mta.yaml",
-"url": "https://www.schemastore.org/mta.json",
-"sha256": "8e4db4a78035eaef1eb9eec0bc87c7e02da4ab545d065f1b8cc0841d48530ad4"
-},
-{
 "id": "schemastore/JSON-e templates",
 "url": "https://www.schemastore.org/jsone.json",
 "sha256": "ace4081d7f49abd3313de8be12323c40eeb4bcefb2429368dcb66cc05e7a4d54"
@@ -4825,19 +4820,9 @@
 "sha256": "41e0af74580460fc2439462453077121eedfa30be2b8ba0ae00b23422282d0d2"
 },
 {
-"id": "schemastore/drone.json",
-"url": "https://www.schemastore.org/drone.json",
-"sha256": "3a2890cd3cd7bd768085769c7f8e104c41344e66763516ca0bbfebbd1ac0defc"
-},
-{
 "id": "schemastore/.NET Aspire 8.0 Manifest",
 "url": "https://www.schemastore.org/aspire-8.0.json",
 "sha256": "65358de2248c017670c5736758b0ef7f8029e2831c925332bf39bad2fa7e4627"
-},
-{
-"id": "schemastore/Web App Manifest",
-"url": "https://www.schemastore.org/web-manifest-combined.json",
-"sha256": "b520dcc845703f4af1286959e39352ee1ee5a88b72e812d0ccbdaf45f60e22d3"
 },
 {
 "id": "schemastore/BOSH Package Spec",
@@ -4880,11 +4865,6 @@
 "sha256": "7a02531d0de8b815155b135a15b839f40dbeb5d9563be112a998c5baa2b3cbc1"
 },
 {
-"id": "schemastore/Azure Device Update for IoT Hub import manifest",
-"url": "https://www.schemastore.org/azure-deviceupdate-import-manifest-5.0.json",
-"sha256": "70173c6fa17e5d05ee580f588a23f922e002b0e0c2b480409831be099476499c"
-},
-{
 "id": "schemastore/Falco rules",
 "url": "https://www.schemastore.org/falco.json",
 "sha256": "ed54c9bfe733a5a722513f619137146fd39c664b0d5d2df68955fba823b4bd2b"
@@ -4893,11 +4873,6 @@
 "id": "schemastore/jsconfig.json",
 "url": "https://www.schemastore.org/jsconfig.json",
 "sha256": "1f50a2f78552609a3cf12a6072f06e3f9cd82c07e7c450e4e5e53614328af6bd"
-},
-{
-"id": "schemastore/Cargo Manifest",
-"url": "https://www.schemastore.org/cargo.json",
-"sha256": "86ccc0cd12a2eea504b9ee50fce06a49706f02243b0dd6881b8092652eca4e79"
 },
 {
 "id": "schemastore/libman.json",
@@ -5053,11 +5028,6 @@
 "id": "schemastore/UTAM Page Object",
 "url": "https://www.schemastore.org/utam-page-object.json",
 "sha256": "b4e6f32fe631e6ae791a7c7f8fd384c0f482c7110946c936a9ad6a8724f82aaf"
-},
-{
-"id": "schemastore/TYPO3 site CSP configuration",
-"url": "https://www.schemastore.org/typo3-site-csp.json",
-"sha256": "a818a79019d138ecf4595439c7326bfaa78e0c01fe15f504856c3cd918d8bb76"
 },
 {
 "id": "schemastore/Codecov configuration files",

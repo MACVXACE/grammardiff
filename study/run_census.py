@@ -87,7 +87,8 @@ def run(engine: str, limit: int | None) -> None:
     path = RAW / f"census.{engine}.jsonl"
     done = {r["id"] for r in load(path)}
     texts = {r["id"]: [Witness(t, v, tuple(k)) for t, v, k in r["witnesses"]] for r in load(WITNESSES)}
-    todo = [r for r in load(CORPUS)[:: 1 if limit is None else max(1, 1228 // limit)] if r["id"] not in done]
+    corpus = load(CORPUS)
+    todo = [r for r in corpus[:: 1 if limit is None else max(1, len(corpus) // limit)] if r["id"] not in done]
     lock, start = threading.Lock(), time.time()
 
     def shard(k: int) -> None:
