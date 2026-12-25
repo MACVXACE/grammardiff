@@ -11,6 +11,7 @@ from __future__ import annotations
 import hashlib
 import json
 import sys
+import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
 from typing import Any
@@ -77,6 +78,7 @@ def main() -> None:
         budget, limits, quick = 40.0, Limits(compile_s=60), Limits(compile_s=20)
     todo = [k for k in range(len(jobs)) if k not in rows]
     print(engine, len(todo), "to minimize", flush=True)
+    log, partial = threading.Lock(), RAW / f"minimal.{engine}.jsonl.partial"
 
     def shard(k: int) -> dict[int, dict[str, Any]]:
         out = {}
@@ -90,6 +92,8 @@ def main() -> None:
                     row |= {"schema": m.schema, "witness": m.witness, "cause": m.cause}
                     row |= {"violated": list(m.finding.keywords), "complete": m.complete, "tests": m.tests}
                 out[n] = row
+                with log, partial.open("a") as f:  # a crash must not lose finished work
+                    f.write(json.dumps(row, ensure_ascii=False) + "\n")
                 print(n, row["reproduced"], row.get("complete"), flush=True)
         return out
 
@@ -98,6 +102,7 @@ def main() -> None:
             rows |= part
     with (RAW / f"minimal.{engine}.jsonl").open("w") as f:
         f.writelines(json.dumps(rows[n], ensure_ascii=False) + "\n" for n in sorted(rows))
+    partial.unlink(missing_ok=True)
     lost = sum(not r["reproduced"] for r in rows.values())
     print(engine, len(rows), "minimized,", lost, "not reproduced,", round(time.time() - start), "s")
 

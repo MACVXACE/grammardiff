@@ -68,6 +68,7 @@ def refused(row: dict[str, Any]) -> bool:
 def explain_rejects(worker: Worker, schema_text: str, witnesses: list[str]) -> list[tuple[str, str]]:
     """Classify refused valid witnesses, with at most three extra compiles however many there are."""
     settled: dict[str, tuple[str, str]] = {}
+    unknown: set[str] = set()  # the documented options might explain these, but that search did not finish
     options, why = RELAXED.get(worker.engine, ({}, ""))
 
     def search(use: dict[str, Any], orders: bool) -> list[tuple[str, str | None]]:
@@ -81,7 +82,9 @@ def explain_rejects(worker: Worker, schema_text: str, witnesses: list[str]) -> l
             if hit and hit != "undecided":
                 settled[w] = (SPELLING_ONLY, SPELLING_NOTE)
         for w, hit in search(options, orders=False):
-            if hit and hit != "undecided":
+            if hit == "undecided":
+                unknown.add(w)
+            elif hit:
                 settled[w] = (c.DOCUMENTED_NARROWING, why)
     for w, hit in search({}, orders=True):
         if hit == "undecided":
@@ -97,6 +100,8 @@ def explain_rejects(worker: Worker, schema_text: str, witnesses: list[str]) -> l
                 settled[w] = (UNDECIDED, "key-order search budget exhausted")
             elif hit:
                 settled[w] = (c.DOCUMENTED_NARROWING, why)
+    for w in unknown:
+        settled.setdefault(w, (UNDECIDED, "the search with the documented options did not finish"))
     bug = (c.SILENT_BUG_UNEXPECTED, "valid JSON refused in every key order")
     return [settled.get(w, bug) for w in witnesses]
 

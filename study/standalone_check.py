@@ -8,6 +8,7 @@ compiled with any_order=True and strict_mode=False, so key order cannot be the e
 
 import json
 import sys
+from decimal import Decimal
 from typing import Any
 
 import jsonschema
@@ -76,6 +77,11 @@ def accepts(grammar: Any, tokens: list[int], use_mask: bool) -> bool:
     return True
 
 
+def exact(text: str) -> Any:
+    """Parse JSON with decimals kept exact: in binary floats, 0.3 is not a multiple of 0.1."""
+    return json.loads(text, parse_float=lambda s: int(Decimal(s)) if Decimal(s) % 1 == 0 else Decimal(s))
+
+
 def main() -> None:
     cache: dict[str, Any] = {}
     for line in sys.stdin:
@@ -85,7 +91,7 @@ def main() -> None:
             cache.clear()
             cache[key] = compile_schema(key)
         cls: Any = jsonschema.validators.validator_for(row["schema"], jsonschema.Draft202012Validator)
-        python_says = cls(row["schema"]).is_valid(json.loads(text))
+        python_says = cls(exact(key)).is_valid(exact(text))
         rust_says = jsonschema_rs.validator_for(row["schema"], validate_formats=False).is_valid(json.loads(text))
         by_bpe = accepts(cache[key], enc.encode_ordinary(text), True)
         by_bytes = accepts(cache[key], [pieces[bytes([b])] for b in text.encode()], False)

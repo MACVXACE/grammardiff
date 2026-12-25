@@ -110,6 +110,9 @@ def test_unresolved_refs() -> None:
     assert unresolved_refs({**ok, "$defs": {"a": {}}}) == set()
     assert unresolved_refs({"$defs": {"a": {"$ref": "#/$defs/b"}}}) == {"#/$defs/b"}
     assert unresolved_refs({"$defs": {"a": True}, "$ref": "#/$defs/a/items"}) == {"#/$defs/a/items"}
+    assert unresolved_refs({"title": "x", "$ref": "#/title"}) == {"#/title"}
+    through_text = {"$defs": {"a": {"properties": {"b": "x"}}}, "$ref": "#/$defs/a/properties/b/c"}
+    assert unresolved_refs(through_text) == {"#/$defs/a/properties/b/c"}
     named = {"$id": "https://x.test/s.json", "$ref": "s.json#/$defs/a", "$defs": {"a": {}}}
     assert unresolved_refs(named) == set()
     assert unresolved_refs({k: v for k, v in named.items() if k != "$id"}) == {"s.json#/$defs/a"}

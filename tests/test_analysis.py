@@ -4,16 +4,16 @@ import json
 import os
 import signal
 from collections.abc import Iterator
-from typing import Any
+from typing import Any, cast
 
 import pytest
 
 from grammardiff import classify as c
-from grammardiff.check import check, witnesses_for
+from grammardiff.check import UNDECIDED, check, explain_rejects, witnesses_for
 from grammardiff.engines import BYTES, dumps
 from grammardiff.minimize import minimize, reproduce
 from grammardiff.oracle import Oracle
-from grammardiff.pool import Limits, Worker
+from grammardiff.pool import Limits, Run, Worker
 from grammardiff.witness import Witness
 
 
@@ -57,6 +57,18 @@ def test_order_narrowing_with_many_keys_is_not_a_bug() -> None:
     value = {"a": 1, "b": 2, "c": 3, "d": 4, "e": 5, "last": 6}
     with Worker("llguidance") as w:
         assert one(w, schema, value, True).findings[0].classification == c.DOCUMENTED_NARROWING
+
+
+def test_unfinished_search_with_documented_options_is_not_a_bug() -> None:
+    """Seen in the census: any_order=True made large schemas exceed the compile limit."""
+
+    class Slow:
+        engine = "xgrammar"
+
+        def run(self, _s: str, _w: list[str], options: Any, reach: list[str], orders: bool) -> Run:
+            return Run("timeout") if options else Run("ok", reached=[None] * len(reach))
+
+    assert [k for k, _ in explain_rejects(cast(Worker, Slow()), "{}", ["1"])] == [UNDECIDED]
 
 
 def test_respelling_is_not_a_refusal(xg: Worker) -> None:

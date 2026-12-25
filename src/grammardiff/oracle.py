@@ -113,7 +113,7 @@ def _spell_out_empty_pattern(schema: dict[str, Any]) -> dict[str, Any]:
 
 
 def unresolved_refs(schema: Any) -> set[str]:
-    """`$ref`s that lead nowhere from the root of the schema."""
+    """`$ref`s that do not lead to a schema from the root."""
     refs: set[str] = set()
 
     def collect(s: dict[str, Any]) -> dict[str, Any]:
@@ -128,8 +128,9 @@ def unresolved_refs(schema: Any) -> set[str]:
     missing = set()
     for ref in refs:
         try:
-            resolver.lookup(ref)
-        except (ref_errors.Unresolvable, ValueError, LookupError, TypeError):
+            if not isinstance(resolver.lookup(ref).contents, dict | bool):
+                missing.add(ref)
+        except (ref_errors.Unresolvable, ValueError, LookupError, TypeError, AttributeError):
             missing.add(ref)
     return missing
 
