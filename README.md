@@ -120,6 +120,10 @@ Every undocumented loss was re-checked by `study/standalone_check.py`, which use
 
 grammardiff adds one verdict across engines, shrinking of your own failing schema and document, a split between documented drops and bugs, SARIF output, and the workbench.
 
+## AI assistance
+
+Claude (Anthropic) was used for code, tests and drafting documents in this repository. The study design, the engines and settings tested, and the decision to publish each result are the author's. Every number in this README comes from `results/`, and a test fails if one does not.
+
 ## License
 
 MIT
