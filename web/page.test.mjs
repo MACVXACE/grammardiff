@@ -26,13 +26,14 @@ test.after(async () => { await browser.close(); server.close(); });
 const overflow = (page) => page.evaluate(() => {
   const wide = [...document.querySelectorAll("body *")].filter((n) => {
     const box = n.getBoundingClientRect();
-    return box.width > 0 && !n.closest(".scroll, svg") && box.right > innerWidth + 1;
+    return box.width > 0 && !n.closest(".scroll, .grid-box, svg") && box.right > innerWidth + 1;
   });
   return { page: document.documentElement.scrollWidth - innerWidth, wide: wide.slice(0, 3).map((n) => n.outerHTML.slice(0, 120)) };
 });
 
 for (const [name, viewport, colorScheme] of [
-  ["desktop", { width: 1280, height: 800 }, "light"], ["mobile", { width: 375, height: 740 }, "dark"],
+  ["desktop", { width: 1440, height: 900 }, "light"], ["tablet", { width: 768, height: 1024 }, "dark"],
+  ["mobile", { width: 390, height: 844 }, "dark"],
 ]) test(`${name}: every view works, with a clean console and no network`, async () => {
   const page = await browser.newPage({ viewport, colorScheme });
   const problems = [];

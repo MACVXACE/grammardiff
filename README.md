@@ -5,11 +5,14 @@ Constrained-decoding engines turn a JSON Schema into a token mask, so a model ca
 It drives the real `llguidance`, `xgrammar` and `outlines-core` builds token by token, and compares them with Python `jsonschema`.
 
 ```console
-$ grammardiff check order.json --strict
-order.json
+$ grammardiff check tests/examples/tags.json --strict
+tests/examples/tags.json
   llguidance     REJECTED     Unimplemented keys: ["uniqueItems"]
   xgrammar       SILENT_LOSS  12 valid, 12 invalid tried
-      accepts invalid: {"tags":["x","x"]}
+      accepts invalid: {"tags":["0","0","hé"]}
+      SILENT_DROP_DOCUMENTED: ignored by the engine: uniqueItems
+  outlines-core  SILENT_LOSS  12 valid, 12 invalid tried
+      accepts invalid: {"tags":["0","0","hé"]}
       SILENT_DROP_DOCUMENTED: ignored by the engine: uniqueItems
 ```
 

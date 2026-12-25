@@ -16,10 +16,17 @@ inputs:
 runs:
   using: composite
   steps:
+    - id: python
+      uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+      with:
+        python-version: "3.12"
+        update-environment: false
     - name: Install
       shell: bash
+      env:
+        GD_PYTHON: ${{ steps.python.outputs.python-path }}
       run: |
-        python -m venv "$RUNNER_TEMP/grammardiff"
+        "$GD_PYTHON" -m venv "$RUNNER_TEMP/grammardiff"
         "$RUNNER_TEMP/grammardiff/bin/pip" install --quiet "$GITHUB_ACTION_PATH[engines,pydantic]"
     # Inputs reach the shell only through env, never by template expansion inside the script.
     - name: Check

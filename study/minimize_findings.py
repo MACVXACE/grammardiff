@@ -1,6 +1,8 @@
 """Minimize bug-class findings from the fuzz campaign and the census: results/raw/minimal.<engine>.jsonl.
 
-Usage: minimize_findings.py <engine>
+Usage: minimize_findings.py <engine> [redo]
+`redo` keeps finished rows and repeats, with longer limits, those that were lost, incomplete, or
+left with a reference the minimizer had broken.
 At most PER_GROUP findings are minimized per (source, kind, violated keywords) group, smallest first.
 """
 
@@ -20,6 +22,7 @@ from grammardiff.classify import SILENT_BUG_UNEXPECTED
 from grammardiff.engines import BYTES, dumps
 from grammardiff.fuzz import SchemaFuzzer
 from grammardiff.minimize import minimize
+from grammardiff.oracle import Oracle, unresolved_refs
 from grammardiff.pool import Limits, Worker
 
 PER_GROUP = 6
@@ -57,28 +60,45 @@ def collect(engine: str) -> list[Job]:
     return out
 
 
+def finished(row: dict[str, Any]) -> bool:
+    if not row["reproduced"] or not row["complete"] or unresolved_refs(row["schema"]):
+        return False
+    want = "invalid" if row["kind"] == "false_accept" else "valid"
+    return Oracle(row["schema"]).judge(json.loads(row["witness"])).status == want
+
+
 def main() -> None:
     engine, start = sys.argv[1], time.time()
     jobs = collect(engine)
+    rows: dict[int, dict[str, Any]] = {}
+    budget, limits, quick = 15.0, Limits(), Limits(compile_s=3)
+    if "redo" in sys.argv:
+        rows = {r["job"]: r for r in load(RAW / f"minimal.{engine}.jsonl") if finished(r)}
+        budget, limits, quick = 40.0, Limits(compile_s=60), Limits(compile_s=20)
+    todo = [k for k in range(len(jobs)) if k not in rows]
+    print(engine, len(todo), "to minimize", flush=True)
 
-    def shard(k: int) -> list[dict[str, Any]]:
-        rows = []
-        with Worker(engine) as worker, Worker(engine, Limits(compile_s=3), vocab=BYTES) as fast:
-            for source, schema, witness, kind, keywords in jobs[k::SHARDS]:
+    def shard(k: int) -> dict[int, dict[str, Any]]:
+        out = {}
+        with Worker(engine, limits) as worker, Worker(engine, quick, vocab=BYTES) as fast:
+            for n in todo[k::SHARDS]:
+                source, schema, witness, kind, keywords = jobs[n]
                 like = Finding(engine, kind, SILENT_BUG_UNEXPECTED, "", witness, keywords)
-                m = minimize(worker, schema, like, budget_s=15, fast=fast)
-                row: dict[str, Any] = {"source": source, "kind": kind, "reproduced": m is not None}
+                m = minimize(worker, schema, like, budget_s=budget, fast=fast)
+                row: dict[str, Any] = {"job": n, "source": source, "kind": kind, "reproduced": m is not None}
                 if m:
                     row |= {"schema": m.schema, "witness": m.witness, "cause": m.cause}
                     row |= {"violated": list(m.finding.keywords), "complete": m.complete, "tests": m.tests}
-                rows.append(row)
-        return rows
+                out[n] = row
+                print(n, row["reproduced"], row.get("complete"), flush=True)
+        return out
 
     with ThreadPoolExecutor(SHARDS) as pool:
-        rows = [r for part in pool.map(shard, range(SHARDS)) for r in part]
+        for part in pool.map(shard, range(SHARDS)):
+            rows |= part
     with (RAW / f"minimal.{engine}.jsonl").open("w") as f:
-        f.writelines(json.dumps(r, ensure_ascii=False) + "\n" for r in rows)
-    lost = sum(not r["reproduced"] for r in rows)
+        f.writelines(json.dumps(rows[n], ensure_ascii=False) + "\n" for n in sorted(rows))
+    lost = sum(not r["reproduced"] for r in rows.values())
     print(engine, len(rows), "minimized,", lost, "not reproduced,", round(time.time() - start), "s")
 
 

@@ -108,6 +108,15 @@ def verify_benchmarks() -> None:
     pub = json.loads((RESULTS / "benchmarks.json").read_text())
     limit = pub["timeout_ms"]
     for e in ENGINES:
+        steps = raw(f"cliffs.{e}.jsonl")
+        for row in pub["cliffs"]:
+            mine = [r for r in steps if r["family"] == row["family"]]
+            good = [r for r in mine if r["status"] == "ok"]
+            top = max(good, key=lambda r: r["size"]) if good else None
+            stops = [r["status"] for r in mine if r["status"] != "ok"]
+            want = {"compiled_size": top and top["size"], "ms": top and round(top["ms"], 1)}
+            same(f"{e}.cliffs.{row['family']}", row["engines"][e], {**want, "stopped_by": stops[0] if stops else None})
+    for e in ENGINES:
         rows, p = raw(f"bench.{e}.jsonl"), pub["engines"][e]
         times, stopped, again, still = [], 0, 0, 0
         for r in rows:

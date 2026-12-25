@@ -5,7 +5,7 @@ from typing import Any
 import pytest
 
 from grammardiff.engines import ADAPTERS, BYTES, ENGINE_NAMES, Tokenizer
-from grammardiff.oracle import Oracle
+from grammardiff.oracle import Oracle, unresolved_refs
 from grammardiff.witness import Undecided, generate, reachable
 
 MATRIX: list[dict[str, Any]] = json.loads((Path(__file__).parent / "spec_matrix.json").read_text())
@@ -95,3 +95,19 @@ def test_cursor_agrees_with_the_byte_path(engine: str) -> None:
             state = state if state is None else drv.advance(state, tok.single_bytes(ch))
         got = state is not None and drv.at_end(state)
         assert got == drv.run(compiled, tok.single_bytes(text), masked=False).accepted, text
+
+
+def test_empty_pattern_matches_every_key() -> None:
+    """jsonschema 4.26 forgets an empty pattern when it applies additionalProperties."""
+    schema = {"patternProperties": {"": {}}, "additionalProperties": False}
+    assert Oracle(schema).judge({"a": 1}).status == "valid"
+
+
+def test_unresolved_refs() -> None:
+    ok = {"$defs": {"a": {"$ref": "#/$defs/b"}, "b": {}}, "properties": {"$ref": {"$ref": "#/$defs/a"}}}
+    assert unresolved_refs(ok) == set()
+    assert unresolved_refs({**ok, "$defs": {"a": {}}}) == set()
+    assert unresolved_refs({"$defs": {"a": {"$ref": "#/$defs/b"}}}) == {"#/$defs/b"}
+    named = {"$id": "https://x.test/s.json", "$ref": "s.json#/$defs/a", "$defs": {"a": {}}}
+    assert unresolved_refs(named) == set()
+    assert unresolved_refs({k: v for k, v in named.items() if k != "$id"}) == {"s.json#/$defs/a"}

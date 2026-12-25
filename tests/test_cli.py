@@ -106,3 +106,11 @@ def test_action_never_interpolates_into_a_script() -> None:
             assert not (block is not None and "${{" in line), f"{path.name}: {line}"
         for ref in re.findall(r"uses:\s*\S+@(\S+)", path.read_text()):
             assert re.fullmatch(r"[0-9a-f]{40}", ref), f"{path.name} uses an unpinned action"
+
+
+def test_readme_example_is_real_output() -> None:
+    readme = (ROOT / "README.md").read_text()
+    block = readme[readme.index("```console\n") + 11 :]
+    command, _, shown = block[: block.index("```")].partition("\n")
+    r = cli(*command.removeprefix("$ grammardiff ").split(), cwd=ROOT)
+    assert r.stdout == shown and r.returncode == 1

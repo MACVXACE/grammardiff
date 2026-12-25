@@ -14,7 +14,7 @@ dependencies = ["jsonschema>=4.23", "tiktoken>=0.7", "psutil>=5.9"]
 [project.optional-dependencies]
 engines = ["llguidance==1.11.0", "xgrammar==0.2.9", "outlines-core==0.2.14"]
 pydantic = ["pydantic>=2"]
-dev = ["pytest>=8", "pytest-xdist>=3", "hypothesis>=6", "mypy>=1.11", "ruff>=0.6", "pydantic>=2", "types-jsonschema", "types-psutil"]
+dev = ["pytest>=8", "pytest-xdist>=3", "jsonschema-rs>=0.30", "mypy>=1.11", "ruff>=0.6", "pydantic>=2", "types-jsonschema", "pyyaml>=6", "types-psutil"]
 
 [project.scripts]
 grammardiff = "grammardiff.cli:main"

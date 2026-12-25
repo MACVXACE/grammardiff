@@ -74,7 +74,7 @@ function renderAudit() {
   }
   for (const r of audit(schema, matrix.cases, ENGINES)) {
     out.push(el("div", { className: "engine" },
-      el("h3", {}, r.engine, el("span", { className: r.verdict === "SILENT_LOSS" ? "loss" : "" }, VERDICT[r.verdict])),
+      el("h3", {}, r.engine, el("span", { className: { SILENT_LOSS: "bug", CRASH: "bug", NO_KNOWN_ISSUE: "ok" }[r.verdict] ?? "drop" }, VERDICT[r.verdict])),
       r.issues.length > 0 && el("ul", {}, ...r.issues.map((i) =>
         el("li", {}, el("code", {}, i.keyword), ` at `, el("code", {}, i.path), `: ${VERDICT[i.kind].toLowerCase()}`, example(i.cell))))));
   }
@@ -121,7 +121,6 @@ function outcome(cell) {
   if (cell.findings.length) return "narrow";
   return cell.verdict === "SAFE" ? "ok" : "refused";
 }
-const CLASS = { bug: "bad", drop: "drop", narrow: "", refused: "", ok: "quiet" };
 const option = (value, label = value) => el("option", { value }, label);
 $("f-engine").append(option("", "All"), ...ENGINES.map((e) => option(e)));
 $("f-class").append(option("", "All"), ...Object.entries(OUTCOMES).map(([k, v]) => option(k, v)));
@@ -153,7 +152,7 @@ function renderGrid() {
   $("grid").replaceChildren(row(["Case", ...shown], "th", 9), ...rows.map((c) =>
     el("tr", {}, el("td", { className: "mono" }, c.id), ...shown.map((e) => {
       const o = outcome(c.engines[e]);
-      const b = el("button", { type: "button", className: CLASS[o] }, OUTCOMES[o]);
+      const b = el("button", { type: "button", className: o }, OUTCOMES[o]);
       b.addEventListener("click", () => detail(c, e, b));
       return el("td", {}, b);
     }))));
@@ -214,6 +213,14 @@ $("method").append(
     ...[["Median", "p50_ms"], ["p95", "p95_ms"], ["p99", "p99_ms"], ["Maximum", "max_ms"]].map(([t, k]) =>
       row([t, ...ENGINES.map((e) => ms(benchmarks.engines[e][k]))])))),
   p(`Measured one engine at a time on an ${m.cpu} with ${m.memory_gb} GB, ${m.os}, Python ${m.python}. Server hardware will differ; the shape of the curve matters more than the values.`),
+  el("h2", {}, "Where compiling blows up"),
+  p("Each row doubles one size until the engine fails or reaches the largest size tried. The cell gives the largest size that compiled and its time."),
+  el("div", { className: "scroll" }, el("table", {}, row(["", ...ENGINES], "th"), ...benchmarks.cliffs.map((c) =>
+    row([c.family, ...ENGINES.map((e) => {
+      const x = c.engines[e];
+      const stop = { timeout: ", then 10 s limit", oom: ", then 1.5 GB limit", rejected: ", then refused", crash: ", then crashed", panic: ", then crashed" }[x.stopped_by] ?? "";
+      return x.compiled_size === null ? `none${stop}` : `${n(x.compiled_size)} in ${ms(x.ms)}${stop}`;
+    })])))),
   el("h2", {}, "How far to trust the schema check"),
   p("The first tab looks up known problems and does not run an engine. Scored against live results on the fuzzing schemas:"),
   el("div", { className: "scroll" }, el("table", {}, row(["", ...ENGINES], "th"),

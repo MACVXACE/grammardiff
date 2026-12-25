@@ -18,7 +18,7 @@
      "engine": "llguidance",
      "verdict": "SAFE",
      "status": "ok",
-     "compile_ms": 4.00866600102745,
+     "compile_ms": 1.869458006694913,
      "error": "",
      "classification": "",
      "valid_tested": 5,
@@ -26,6 +26,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [],
      "minimal": []
     },
@@ -33,7 +34,7 @@
      "engine": "xgrammar",
      "verdict": "SAFE",
      "status": "ok",
-     "compile_ms": 1.909500002511777,
+     "compile_ms": 3.875750000588596,
      "error": "",
      "classification": "",
      "valid_tested": 5,
@@ -41,6 +42,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [],
      "minimal": []
     },
@@ -48,7 +50,7 @@
      "engine": "outlines-core",
      "verdict": "SILENT_LOSS",
      "status": "ok",
-     "compile_ms": 11.635250004474074,
+     "compile_ms": 3.764791996218264,
      "error": "",
      "classification": "",
      "valid_tested": 5,
@@ -56,6 +58,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [
       {
        "engine": "outlines-core",
@@ -127,7 +130,7 @@
      "engine": "llguidance",
      "verdict": "SAFE",
      "status": "ok",
-     "compile_ms": 1.344583011814393,
+     "compile_ms": 6.772000007913448,
      "error": "",
      "classification": "",
      "valid_tested": 4,
@@ -135,6 +138,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [],
      "minimal": []
     },
@@ -142,7 +146,7 @@
      "engine": "xgrammar",
      "verdict": "SILENT_LOSS",
      "status": "ok",
-     "compile_ms": 4.409665998537093,
+     "compile_ms": 4.425916995387524,
      "error": "",
      "classification": "",
      "valid_tested": 4,
@@ -150,6 +154,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [
       {
        "engine": "xgrammar",
@@ -190,7 +195,7 @@
      "engine": "outlines-core",
      "verdict": "SILENT_LOSS",
      "status": "ok",
-     "compile_ms": 133.49420900340192,
+     "compile_ms": 8.055625003180467,
      "error": "",
      "classification": "",
      "valid_tested": 4,
@@ -198,12 +203,13 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [
       {
        "engine": "outlines-core",
        "kind": "false_reject",
        "classification": "SILENT_BUG_UNEXPECTED",
-       "reason": "valid JSON refused in every spelling and tokenization tried",
+       "reason": "valid JSON refused in every key order",
        "witness": "0.3",
        "keywords": []
       },
@@ -211,7 +217,7 @@
        "engine": "outlines-core",
        "kind": "false_reject",
        "classification": "SILENT_BUG_UNEXPECTED",
-       "reason": "valid JSON refused in every spelling and tokenization tried",
+       "reason": "valid JSON refused in every key order",
        "witness": "0.7",
        "keywords": []
       },
@@ -219,7 +225,7 @@
        "engine": "outlines-core",
        "kind": "false_reject",
        "classification": "SILENT_BUG_UNEXPECTED",
-       "reason": "valid JSON refused in every spelling and tokenization tried",
+       "reason": "valid JSON refused in every key order",
        "witness": "1.1",
        "keywords": []
       }
@@ -228,7 +234,7 @@
       {
        "kind": "false_reject",
        "classification": "SILENT_BUG_UNEXPECTED",
-       "reason": "valid JSON refused in every spelling and tokenization tried",
+       "reason": "valid JSON refused in every key order",
        "schema": {},
        "witness": "0.3",
        "cause": null
@@ -252,7 +258,7 @@
      "engine": "llguidance",
      "verdict": "SAFE",
      "status": "ok",
-     "compile_ms": 1.05533299210947,
+     "compile_ms": 0.30437498935498297,
      "error": "",
      "classification": "",
      "valid_tested": 3,
@@ -260,6 +266,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [],
      "minimal": []
     },
@@ -267,7 +274,7 @@
      "engine": "xgrammar",
      "verdict": "SAFE",
      "status": "ok",
-     "compile_ms": 0.2320420026080683,
+     "compile_ms": 0.21158299932722002,
      "error": "",
      "classification": "",
      "valid_tested": 3,
@@ -275,6 +282,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [],
      "minimal": []
     },
@@ -282,7 +290,7 @@
      "engine": "outlines-core",
      "verdict": "SILENT_LOSS",
      "status": "ok",
-     "compile_ms": 9.539457998471335,
+     "compile_ms": 3.7269169988576323,
      "error": "",
      "classification": "",
      "valid_tested": 3,
@@ -290,6 +298,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [
       {
        "engine": "outlines-core",
@@ -351,7 +360,7 @@
      "engine": "llguidance",
      "verdict": "SAFE",
      "status": "ok",
-     "compile_ms": 0.23795799643266946,
+     "compile_ms": 0.1880000054370612,
      "error": "",
      "classification": "",
      "valid_tested": 3,
@@ -359,6 +368,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [],
      "minimal": []
     },
@@ -366,7 +376,7 @@
      "engine": "xgrammar",
      "verdict": "SAFE",
      "status": "ok",
-     "compile_ms": 2.9104580025887117,
+     "compile_ms": 1.614082997548394,
      "error": "",
      "classification": "",
      "valid_tested": 3,
@@ -374,6 +384,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [],
      "minimal": []
     },
@@ -381,7 +392,7 @@
      "engine": "outlines-core",
      "verdict": "SILENT_LOSS",
      "status": "ok",
-     "compile_ms": 5.553041992243379,
+     "compile_ms": 8.66525000310503,
      "error": "",
      "classification": "",
      "valid_tested": 3,
@@ -389,6 +400,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [
       {
        "engine": "outlines-core",
@@ -450,7 +462,7 @@
      "engine": "llguidance",
      "verdict": "SAFE",
      "status": "ok",
-     "compile_ms": 0.673082991852425,
+     "compile_ms": 0.21070799266453832,
      "error": "",
      "classification": "",
      "valid_tested": 3,
@@ -458,6 +470,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [],
      "minimal": []
     },
@@ -465,7 +478,7 @@
      "engine": "xgrammar",
      "verdict": "SAFE",
      "status": "ok",
-     "compile_ms": 12.710458991932683,
+     "compile_ms": 0.44866699317935854,
      "error": "",
      "classification": "",
      "valid_tested": 3,
@@ -473,6 +486,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [],
      "minimal": []
     },
@@ -480,7 +494,7 @@
      "engine": "outlines-core",
      "verdict": "SILENT_LOSS",
      "status": "ok",
-     "compile_ms": 6.856916006654501,
+     "compile_ms": 4.451708009582944,
      "error": "",
      "classification": "",
      "valid_tested": 3,
@@ -488,6 +502,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [
       {
        "engine": "outlines-core",
@@ -539,7 +554,7 @@
      "engine": "llguidance",
      "verdict": "SAFE",
      "status": "ok",
-     "compile_ms": 0.3691669990075752,
+     "compile_ms": 0.16783399041742086,
      "error": "",
      "classification": "",
      "valid_tested": 2,
@@ -547,6 +562,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [],
      "minimal": []
     },
@@ -554,7 +570,7 @@
      "engine": "xgrammar",
      "verdict": "SAFE",
      "status": "ok",
-     "compile_ms": 0.35600000410340726,
+     "compile_ms": 0.9590830013621598,
      "error": "",
      "classification": "",
      "valid_tested": 2,
@@ -562,6 +578,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [],
      "minimal": []
     },
@@ -569,7 +586,7 @@
      "engine": "outlines-core",
      "verdict": "SILENT_LOSS",
      "status": "ok",
-     "compile_ms": 8.066750000580214,
+     "compile_ms": 4.655958007788286,
      "error": "",
      "classification": "",
      "valid_tested": 2,
@@ -577,6 +594,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [
       {
        "engine": "outlines-core",
@@ -628,7 +646,7 @@
      "engine": "llguidance",
      "verdict": "SAFE",
      "status": "ok",
-     "compile_ms": 0.5463340057758614,
+     "compile_ms": 0.15637499745935202,
      "error": "",
      "classification": "",
      "valid_tested": 3,
@@ -636,6 +654,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [],
      "minimal": []
     },
@@ -643,7 +662,7 @@
      "engine": "xgrammar",
      "verdict": "SAFE",
      "status": "ok",
-     "compile_ms": 5.90350000129547,
+     "compile_ms": 2.476499998010695,
      "error": "",
      "classification": "",
      "valid_tested": 3,
@@ -651,6 +670,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [],
      "minimal": []
     },
@@ -658,7 +678,7 @@
      "engine": "outlines-core",
      "verdict": "SILENT_LOSS",
      "status": "ok",
-     "compile_ms": 10.27891700505279,
+     "compile_ms": 9.854542004177347,
      "error": "",
      "classification": "",
      "valid_tested": 3,
@@ -666,15 +686,8 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [
-      {
-       "engine": "outlines-core",
-       "kind": "false_reject",
-       "classification": "SILENT_BUG_UNEXPECTED",
-       "reason": "valid JSON refused in every spelling and tokenization tried",
-       "witness": "0.99",
-       "keywords": []
-      },
       {
        "engine": "outlines-core",
        "kind": "false_accept",
@@ -684,17 +697,17 @@
        "keywords": [
         "exclusiveMaximum"
        ]
+      },
+      {
+       "engine": "outlines-core",
+       "kind": "false_reject",
+       "classification": "SILENT_BUG_UNEXPECTED",
+       "reason": "valid JSON refused in every key order",
+       "witness": "0.99",
+       "keywords": []
       }
      ],
      "minimal": [
-      {
-       "kind": "false_reject",
-       "classification": "SILENT_BUG_UNEXPECTED",
-       "reason": "valid JSON refused in every spelling and tokenization tried",
-       "schema": {},
-       "witness": "0.99",
-       "cause": null
-      },
       {
        "kind": "false_accept",
        "classification": "SILENT_DROP_DOCUMENTED",
@@ -704,6 +717,14 @@
         "exclusiveMaximum": 1
        },
        "witness": "1",
+       "cause": null
+      },
+      {
+       "kind": "false_reject",
+       "classification": "SILENT_BUG_UNEXPECTED",
+       "reason": "valid JSON refused in every key order",
+       "schema": {},
+       "witness": "0.99",
        "cause": null
       }
      ]
@@ -723,7 +744,7 @@
      "engine": "llguidance",
      "verdict": "SAFE",
      "status": "ok",
-     "compile_ms": 0.23270800011232495,
+     "compile_ms": 0.1677919935900718,
      "error": "",
      "classification": "",
      "valid_tested": 2,
@@ -731,6 +752,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [],
      "minimal": []
     },
@@ -738,7 +760,7 @@
      "engine": "xgrammar",
      "verdict": "SAFE",
      "status": "ok",
-     "compile_ms": 3.2715410052333027,
+     "compile_ms": 3.78791599359829,
      "error": "",
      "classification": "",
      "valid_tested": 2,
@@ -746,6 +768,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [],
      "minimal": []
     },
@@ -753,7 +776,7 @@
      "engine": "outlines-core",
      "verdict": "SILENT_LOSS",
      "status": "ok",
-     "compile_ms": 17.4417079979321,
+     "compile_ms": 12.269500002730638,
      "error": "",
      "classification": "",
      "valid_tested": 2,
@@ -761,15 +784,8 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [
-      {
-       "engine": "outlines-core",
-       "kind": "false_reject",
-       "classification": "SILENT_BUG_UNEXPECTED",
-       "reason": "valid JSON refused in every spelling and tokenization tried",
-       "witness": "0.5",
-       "keywords": []
-      },
       {
        "engine": "outlines-core",
        "kind": "false_accept",
@@ -779,17 +795,17 @@
        "keywords": [
         "exclusiveMinimum"
        ]
+      },
+      {
+       "engine": "outlines-core",
+       "kind": "false_reject",
+       "classification": "SILENT_BUG_UNEXPECTED",
+       "reason": "valid JSON refused in every key order",
+       "witness": "0.5",
+       "keywords": []
       }
      ],
      "minimal": [
-      {
-       "kind": "false_reject",
-       "classification": "SILENT_BUG_UNEXPECTED",
-       "reason": "valid JSON refused in every spelling and tokenization tried",
-       "schema": {},
-       "witness": "0.5",
-       "cause": null
-      },
       {
        "kind": "false_accept",
        "classification": "SILENT_DROP_DOCUMENTED",
@@ -799,6 +815,14 @@
         "exclusiveMinimum": 0
        },
        "witness": "0",
+       "cause": null
+      },
+      {
+       "kind": "false_reject",
+       "classification": "SILENT_BUG_UNEXPECTED",
+       "reason": "valid JSON refused in every key order",
+       "schema": {},
+       "witness": "0.5",
        "cause": null
       }
      ]
@@ -817,7 +841,7 @@
      "engine": "llguidance",
      "verdict": "SAFE",
      "status": "ok",
-     "compile_ms": 1.269792002858594,
+     "compile_ms": 0.44425000669434667,
      "error": "",
      "classification": "",
      "valid_tested": 3,
@@ -825,6 +849,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [],
      "minimal": []
     },
@@ -832,7 +857,7 @@
      "engine": "xgrammar",
      "verdict": "SILENT_LOSS",
      "status": "ok",
-     "compile_ms": 20.22229100111872,
+     "compile_ms": 10.469500004546717,
      "error": "",
      "classification": "",
      "valid_tested": 3,
@@ -840,6 +865,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [
       {
        "engine": "xgrammar",
@@ -869,7 +895,7 @@
      "engine": "outlines-core",
      "verdict": "REJECTED",
      "status": "rejected",
-     "compile_ms": 0.08120900020003319,
+     "compile_ms": 0.14370899589266628,
      "error": "Unsupported JSON Schema structure {\"minimum\":5} \nMake sure it is valid to the JSON Schema specification and check if it's supported by Outlines.\nIf it should be supported, please open an issue.",
      "classification": "EXPLICIT_UNSUPPORTED",
      "valid_tested": 0,
@@ -877,6 +903,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [],
      "minimal": []
     }
@@ -897,7 +924,7 @@
      "engine": "llguidance",
      "verdict": "SAFE",
      "status": "ok",
-     "compile_ms": 0.5332080036168918,
+     "compile_ms": 0.1779589947545901,
      "error": "",
      "classification": "",
      "valid_tested": 1,
@@ -907,6 +934,7 @@
      "spelling_only": [
       "[1.0]"
      ],
+     "undecided": [],
      "findings": [],
      "minimal": []
     },
@@ -914,7 +942,7 @@
      "engine": "xgrammar",
      "verdict": "SAFE",
      "status": "ok",
-     "compile_ms": 1.2612499995157123,
+     "compile_ms": 1.2759999954141676,
      "error": "",
      "classification": "",
      "valid_tested": 1,
@@ -924,6 +952,7 @@
      "spelling_only": [
       "[1.0]"
      ],
+     "undecided": [],
      "findings": [],
      "minimal": []
     },
@@ -931,7 +960,7 @@
      "engine": "outlines-core",
      "verdict": "SAFE",
      "status": "ok",
-     "compile_ms": 18.406125003821217,
+     "compile_ms": 12.495000002672896,
      "error": "",
      "classification": "",
      "valid_tested": 1,
@@ -941,6 +970,7 @@
      "spelling_only": [
       "[1.0]"
      ],
+     "undecided": [],
      "findings": [],
      "minimal": []
     }
@@ -962,7 +992,7 @@
      "engine": "llguidance",
      "verdict": "REJECTED",
      "status": "rejected",
-     "compile_ms": 0.07770799857098609,
+     "compile_ms": 0.028833004762418568,
      "error": "Unimplemented keys: [\"uniqueItems\"]",
      "classification": "EXPLICIT_UNSUPPORTED",
      "valid_tested": 0,
@@ -970,6 +1000,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [],
      "minimal": []
     },
@@ -977,7 +1008,7 @@
      "engine": "xgrammar",
      "verdict": "SILENT_LOSS",
      "status": "ok",
-     "compile_ms": 1.568750012665987,
+     "compile_ms": 1.2862500007031485,
      "error": "",
      "classification": "",
      "valid_tested": 2,
@@ -985,6 +1016,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [
       {
        "engine": "xgrammar",
@@ -1026,7 +1058,7 @@
      "engine": "outlines-core",
      "verdict": "SILENT_LOSS",
      "status": "ok",
-     "compile_ms": 46.6178330098046,
+     "compile_ms": 15.210500001558103,
      "error": "",
      "classification": "",
      "valid_tested": 2,
@@ -1034,6 +1066,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [
       {
        "engine": "outlines-core",
@@ -1090,7 +1123,7 @@
      "engine": "llguidance",
      "verdict": "REJECTED",
      "status": "rejected",
-     "compile_ms": 0.07937499321997166,
+     "compile_ms": 0.025749992346391082,
      "error": "Unimplemented keys: [\"contains\"]",
      "classification": "EXPLICIT_UNSUPPORTED",
      "valid_tested": 0,
@@ -1098,6 +1131,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [],
      "minimal": []
     },
@@ -1105,7 +1139,7 @@
      "engine": "xgrammar",
      "verdict": "SILENT_LOSS",
      "status": "ok",
-     "compile_ms": 0.3488329966785386,
+     "compile_ms": 0.86449999071192,
      "error": "",
      "classification": "",
      "valid_tested": 2,
@@ -1113,6 +1147,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [
       {
        "engine": "xgrammar",
@@ -1152,7 +1187,7 @@
      "engine": "outlines-core",
      "verdict": "SILENT_LOSS",
      "status": "ok",
-     "compile_ms": 19.27820900164079,
+     "compile_ms": 12.903167007607408,
      "error": "",
      "classification": "",
      "valid_tested": 2,
@@ -1160,6 +1195,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [
       {
        "engine": "outlines-core",
@@ -1217,7 +1253,7 @@
      "engine": "llguidance",
      "verdict": "REJECTED",
      "status": "rejected",
-     "compile_ms": 0.12299999070819467,
+     "compile_ms": 0.02300000051036477,
      "error": "Unimplemented keys: [\"contains\", \"minContains\"]",
      "classification": "EXPLICIT_UNSUPPORTED",
      "valid_tested": 0,
@@ -1225,6 +1261,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [],
      "minimal": []
     },
@@ -1232,7 +1269,7 @@
      "engine": "xgrammar",
      "verdict": "SILENT_LOSS",
      "status": "ok",
-     "compile_ms": 0.36983400059398264,
+     "compile_ms": 0.7511250005336478,
      "error": "",
      "classification": "",
      "valid_tested": 2,
@@ -1240,6 +1277,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [
       {
        "engine": "xgrammar",
@@ -1270,7 +1308,7 @@
      "engine": "outlines-core",
      "verdict": "SILENT_LOSS",
      "status": "ok",
-     "compile_ms": 19.707250001374632,
+     "compile_ms": 11.712250008713454,
      "error": "",
      "classification": "",
      "valid_tested": 2,
@@ -1278,6 +1316,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [
       {
        "engine": "outlines-core",
@@ -1337,7 +1376,7 @@
      "engine": "llguidance",
      "verdict": "SAFE",
      "status": "ok",
-     "compile_ms": 0.941249993047677,
+     "compile_ms": 0.4429160035215318,
      "error": "",
      "classification": "",
      "valid_tested": 3,
@@ -1345,6 +1384,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [],
      "minimal": []
     },
@@ -1352,7 +1392,7 @@
      "engine": "xgrammar",
      "verdict": "SAFE",
      "status": "ok",
-     "compile_ms": 22.743249995983206,
+     "compile_ms": 10.835416003828868,
      "error": "",
      "classification": "",
      "valid_tested": 3,
@@ -1360,6 +1400,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [],
      "minimal": []
     },
@@ -1367,7 +1408,7 @@
      "engine": "outlines-core",
      "verdict": "SILENT_LOSS",
      "status": "ok",
-     "compile_ms": 21.663457999238744,
+     "compile_ms": 17.579292005393654,
      "error": "",
      "classification": "",
      "valid_tested": 3,
@@ -1375,12 +1416,13 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [
       {
        "engine": "outlines-core",
        "kind": "false_reject",
        "classification": "SILENT_BUG_UNEXPECTED",
-       "reason": "valid JSON refused in every spelling and tokenization tried",
+       "reason": "valid JSON refused in every key order",
        "witness": "[]",
        "keywords": []
       },
@@ -1388,7 +1430,7 @@
        "engine": "outlines-core",
        "kind": "false_reject",
        "classification": "SILENT_BUG_UNEXPECTED",
-       "reason": "valid JSON refused in every spelling and tokenization tried",
+       "reason": "valid JSON refused in every key order",
        "witness": "[1]",
        "keywords": []
       }
@@ -1397,7 +1439,7 @@
       {
        "kind": "false_reject",
        "classification": "SILENT_BUG_UNEXPECTED",
-       "reason": "valid JSON refused in every spelling and tokenization tried",
+       "reason": "valid JSON refused in every key order",
        "schema": {
         "prefixItems": [
          {
@@ -1406,7 +1448,7 @@
         ]
        },
        "witness": "[]",
-       "cause": "prefixItems"
+       "cause": "type"
       }
      ]
     }
@@ -1430,7 +1472,7 @@
      "engine": "llguidance",
      "verdict": "SAFE",
      "status": "ok",
-     "compile_ms": 0.27395901270210743,
+     "compile_ms": 0.3165829984936863,
      "error": "",
      "classification": "",
      "valid_tested": 2,
@@ -1438,6 +1480,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [],
      "minimal": []
     },
@@ -1445,7 +1488,7 @@
      "engine": "xgrammar",
      "verdict": "SAFE",
      "status": "ok",
-     "compile_ms": 0.4657910030800849,
+     "compile_ms": 0.6563749921042472,
      "error": "",
      "classification": "",
      "valid_tested": 2,
@@ -1453,6 +1496,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [],
      "minimal": []
     },
@@ -1460,7 +1504,7 @@
      "engine": "outlines-core",
      "verdict": "SILENT_LOSS",
      "status": "ok",
-     "compile_ms": 7.184166010119952,
+     "compile_ms": 7.499542000005022,
      "error": "",
      "classification": "",
      "valid_tested": 2,
@@ -1468,12 +1512,13 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [
       {
        "engine": "outlines-core",
        "kind": "false_reject",
        "classification": "SILENT_BUG_UNEXPECTED",
-       "reason": "valid JSON refused in every spelling and tokenization tried",
+       "reason": "valid JSON refused in every key order",
        "witness": "[]",
        "keywords": []
       }
@@ -1482,7 +1527,7 @@
       {
        "kind": "false_reject",
        "classification": "SILENT_BUG_UNEXPECTED",
-       "reason": "valid JSON refused in every spelling and tokenization tried",
+       "reason": "valid JSON refused in every key order",
        "schema": {
         "prefixItems": [
          {
@@ -1510,7 +1555,7 @@
      "engine": "llguidance",
      "verdict": "SAFE",
      "status": "ok",
-     "compile_ms": 0.8304169896291569,
+     "compile_ms": 0.578042003326118,
      "error": "",
      "classification": "",
      "valid_tested": 2,
@@ -1518,6 +1563,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [],
      "minimal": []
     },
@@ -1525,14 +1571,15 @@
      "engine": "xgrammar",
      "verdict": "REJECTED",
      "status": "rejected",
-     "compile_ms": 5.581833000178449,
-     "error": "[12:15:44] /Users/runner/work/xgrammar/xgrammar/cpp/json_schema_converter.cc:5082: minItems is greater than the number of prefixItems, but additional items are not allowed: 1 > 0\n",
+     "compile_ms": 1.4795830065850168,
+     "error": "[13:24:27] /Users/runner/work/xgrammar/xgrammar/cpp/json_schema_converter.cc:5082: minItems is greater than the number of prefixItems, but additional items are not allowed: 1 > 0\n",
      "classification": "EXPLICIT_UNSUPPORTED",
      "valid_tested": 0,
      "invalid_tested": 0,
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [],
      "minimal": []
     },
@@ -1540,7 +1587,7 @@
      "engine": "outlines-core",
      "verdict": "SAFE",
      "status": "ok",
-     "compile_ms": 5488.549499990768,
+     "compile_ms": 4681.17149999307,
      "error": "",
      "classification": "",
      "valid_tested": 2,
@@ -1548,6 +1595,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [],
      "minimal": []
     }
@@ -1571,7 +1619,7 @@
      "engine": "llguidance",
      "verdict": "REJECTED",
      "status": "rejected",
-     "compile_ms": 0.048417001380585134,
+     "compile_ms": 0.061875005485489964,
      "error": "Unimplemented keys: [\"not\"]",
      "classification": "EXPLICIT_UNSUPPORTED",
      "valid_tested": 0,
@@ -1579,6 +1627,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [],
      "minimal": []
     },
@@ -1586,7 +1635,7 @@
      "engine": "xgrammar",
      "verdict": "SILENT_LOSS",
      "status": "ok",
-     "compile_ms": 12.100708001526073,
+     "compile_ms": 11.302500002784654,
      "error": "",
      "classification": "",
      "valid_tested": 1,
@@ -1594,6 +1643,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [
       {
        "engine": "xgrammar",
@@ -1623,7 +1673,7 @@
      "engine": "outlines-core",
      "verdict": "SILENT_LOSS",
      "status": "ok",
-     "compile_ms": 12.56604099762626,
+     "compile_ms": 23.54308299254626,
      "error": "",
      "classification": "",
      "valid_tested": 1,
@@ -1631,6 +1681,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [
       {
        "engine": "outlines-core",
@@ -1676,7 +1727,7 @@
      "engine": "llguidance",
      "verdict": "REJECTED",
      "status": "rejected",
-     "compile_ms": 0.07008299871813506,
+     "compile_ms": 0.07812499825377017,
      "error": "Unimplemented keys: [\"not\"]",
      "classification": "EXPLICIT_UNSUPPORTED",
      "valid_tested": 0,
@@ -1684,6 +1735,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [],
      "minimal": []
     },
@@ -1691,7 +1743,7 @@
      "engine": "xgrammar",
      "verdict": "SILENT_LOSS",
      "status": "ok",
-     "compile_ms": 14.13937499455642,
+     "compile_ms": 11.42437499947846,
      "error": "",
      "classification": "",
      "valid_tested": 2,
@@ -1699,6 +1751,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [
       {
        "engine": "xgrammar",
@@ -1728,7 +1781,7 @@
      "engine": "outlines-core",
      "verdict": "SILENT_LOSS",
      "status": "ok",
-     "compile_ms": 8.701375001692213,
+     "compile_ms": 29.266291996464133,
      "error": "",
      "classification": "",
      "valid_tested": 2,
@@ -1736,6 +1789,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [
       {
        "engine": "outlines-core",
@@ -1803,7 +1857,7 @@
      "engine": "llguidance",
      "verdict": "REJECTED",
      "status": "rejected",
-     "compile_ms": 0.04645799344871193,
+     "compile_ms": 0.05099999543745071,
      "error": "Unimplemented keys: [\"if\", \"then\"]",
      "classification": "EXPLICIT_UNSUPPORTED",
      "valid_tested": 0,
@@ -1811,6 +1865,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [],
      "minimal": []
     },
@@ -1818,7 +1873,7 @@
      "engine": "xgrammar",
      "verdict": "SILENT_LOSS",
      "status": "ok",
-     "compile_ms": 0.6421250000130385,
+     "compile_ms": 1.1349999986123294,
      "error": "",
      "classification": "",
      "valid_tested": 2,
@@ -1826,6 +1881,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [
       {
        "engine": "xgrammar",
@@ -1864,7 +1920,7 @@
      "engine": "outlines-core",
      "verdict": "SILENT_LOSS",
      "status": "ok",
-     "compile_ms": 26.952957996400073,
+     "compile_ms": 36.33041700231843,
      "error": "",
      "classification": "",
      "valid_tested": 2,
@@ -1872,6 +1928,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [
       {
        "engine": "outlines-core",
@@ -1898,6 +1955,9 @@
           ]
          }
         },
+        "required": [
+         "k"
+        ],
         "if": {
          "properties": {
           "k": {
@@ -1944,7 +2004,7 @@
      "engine": "llguidance",
      "verdict": "REJECTED",
      "status": "rejected",
-     "compile_ms": 0.0735829962650314,
+     "compile_ms": 0.02995799877680838,
      "error": "Unimplemented keys: [\"dependentRequired\"]",
      "classification": "EXPLICIT_UNSUPPORTED",
      "valid_tested": 0,
@@ -1952,6 +2012,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [],
      "minimal": []
     },
@@ -1959,7 +2020,7 @@
      "engine": "xgrammar",
      "verdict": "SILENT_LOSS",
      "status": "ok",
-     "compile_ms": 8.946582995122299,
+     "compile_ms": 14.588457997888327,
      "error": "",
      "classification": "",
      "valid_tested": 3,
@@ -1967,6 +2028,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [
       {
        "engine": "xgrammar",
@@ -2004,7 +2066,7 @@
      "engine": "outlines-core",
      "verdict": "SILENT_LOSS",
      "status": "ok",
-     "compile_ms": 26.478875006432645,
+     "compile_ms": 68.96116700954735,
      "error": "",
      "classification": "",
      "valid_tested": 3,
@@ -2012,6 +2074,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [
       {
        "engine": "outlines-core",
@@ -2076,7 +2139,7 @@
      "engine": "llguidance",
      "verdict": "REJECTED",
      "status": "rejected",
-     "compile_ms": 0.051333001465536654,
+     "compile_ms": 0.03333299537189305,
      "error": "Unimplemented keys: [\"dependentSchemas\"]",
      "classification": "EXPLICIT_UNSUPPORTED",
      "valid_tested": 0,
@@ -2084,6 +2147,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [],
      "minimal": []
     },
@@ -2091,7 +2155,7 @@
      "engine": "xgrammar",
      "verdict": "SILENT_LOSS",
      "status": "ok",
-     "compile_ms": 0.6504999910248443,
+     "compile_ms": 0.7049999985611066,
      "error": "",
      "classification": "",
      "valid_tested": 2,
@@ -2099,6 +2163,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [
       {
        "engine": "xgrammar",
@@ -2138,7 +2203,7 @@
      "engine": "outlines-core",
      "verdict": "SILENT_LOSS",
      "status": "ok",
-     "compile_ms": 18.043959003989585,
+     "compile_ms": 25.531499995850027,
      "error": "",
      "classification": "",
      "valid_tested": 2,
@@ -2146,6 +2211,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [
       {
        "engine": "outlines-core",
@@ -2205,7 +2271,7 @@
      "engine": "llguidance",
      "verdict": "SAFE",
      "status": "ok",
-     "compile_ms": 0.3451669908827171,
+     "compile_ms": 0.20283299090806395,
      "error": "",
      "classification": "",
      "valid_tested": 2,
@@ -2213,6 +2279,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [],
      "minimal": []
     },
@@ -2220,7 +2287,7 @@
      "engine": "xgrammar",
      "verdict": "SILENT_LOSS",
      "status": "ok",
-     "compile_ms": 13.376083006733097,
+     "compile_ms": 13.67020899488125,
      "error": "",
      "classification": "",
      "valid_tested": 2,
@@ -2228,6 +2295,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [
       {
        "engine": "xgrammar",
@@ -2272,7 +2340,7 @@
      "engine": "outlines-core",
      "verdict": "SILENT_LOSS",
      "status": "ok",
-     "compile_ms": 9.520791994873434,
+     "compile_ms": 8.71870800619945,
      "error": "",
      "classification": "",
      "valid_tested": 2,
@@ -2280,12 +2348,13 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [
       {
        "engine": "outlines-core",
        "kind": "false_reject",
        "classification": "SILENT_BUG_UNEXPECTED",
-       "reason": "valid JSON refused in every spelling and tokenization tried",
+       "reason": "valid JSON refused in every key order",
        "witness": "3",
        "keywords": []
       },
@@ -2293,7 +2362,7 @@
        "engine": "outlines-core",
        "kind": "false_reject",
        "classification": "SILENT_BUG_UNEXPECTED",
-       "reason": "valid JSON refused in every spelling and tokenization tried",
+       "reason": "valid JSON refused in every key order",
        "witness": "6",
        "keywords": []
       }
@@ -2302,7 +2371,7 @@
       {
        "kind": "false_reject",
        "classification": "SILENT_BUG_UNEXPECTED",
-       "reason": "valid JSON refused in every spelling and tokenization tried",
+       "reason": "valid JSON refused in every key order",
        "schema": {
         "allOf": [
          {
@@ -2355,7 +2424,7 @@
      "engine": "llguidance",
      "verdict": "SAFE",
      "status": "ok",
-     "compile_ms": 0.65383299079258,
+     "compile_ms": 0.6489160005003214,
      "error": "",
      "classification": "",
      "valid_tested": 1,
@@ -2363,6 +2432,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [],
      "minimal": []
     },
@@ -2370,7 +2440,7 @@
      "engine": "xgrammar",
      "verdict": "SILENT_LOSS",
      "status": "ok",
-     "compile_ms": 12.051875004544854,
+     "compile_ms": 17.834375001257285,
      "error": "",
      "classification": "",
      "valid_tested": 1,
@@ -2378,6 +2448,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [
       {
        "engine": "xgrammar",
@@ -2424,7 +2495,7 @@
      "engine": "outlines-core",
      "verdict": "SILENT_LOSS",
      "status": "ok",
-     "compile_ms": 18.04729099967517,
+     "compile_ms": 28.140958995209076,
      "error": "",
      "classification": "",
      "valid_tested": 1,
@@ -2432,12 +2503,13 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [
       {
        "engine": "outlines-core",
        "kind": "false_reject",
        "classification": "SILENT_BUG_UNEXPECTED",
-       "reason": "valid JSON refused in every spelling and tokenization tried",
+       "reason": "valid JSON refused in every key order",
        "witness": "{\"a\":1,\"b\":2}",
        "keywords": []
       }
@@ -2446,7 +2518,7 @@
       {
        "kind": "false_reject",
        "classification": "SILENT_BUG_UNEXPECTED",
-       "reason": "valid JSON refused in every spelling and tokenization tried",
+       "reason": "valid JSON refused in every key order",
        "schema": {
         "allOf": [
          {
@@ -2491,7 +2563,7 @@
      "engine": "llguidance",
      "verdict": "SAFE",
      "status": "ok",
-     "compile_ms": 0.5520830018213019,
+     "compile_ms": 0.24683299125172198,
      "error": "",
      "classification": "",
      "valid_tested": 2,
@@ -2499,6 +2571,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [],
      "minimal": []
     },
@@ -2506,7 +2579,7 @@
      "engine": "xgrammar",
      "verdict": "SILENT_LOSS",
      "status": "ok",
-     "compile_ms": 19.148375009535812,
+     "compile_ms": 10.937040991848335,
      "error": "",
      "classification": "",
      "valid_tested": 2,
@@ -2514,6 +2587,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [
       {
        "engine": "xgrammar",
@@ -2558,7 +2632,7 @@
      "engine": "outlines-core",
      "verdict": "SILENT_LOSS",
      "status": "ok",
-     "compile_ms": 16.749875008827075,
+     "compile_ms": 45.30199999862816,
      "error": "",
      "classification": "",
      "valid_tested": 2,
@@ -2566,12 +2640,13 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [
       {
        "engine": "outlines-core",
        "kind": "false_reject",
        "classification": "SILENT_BUG_UNEXPECTED",
-       "reason": "valid JSON refused in every spelling and tokenization tried",
+       "reason": "valid JSON refused in every key order",
        "witness": "{}",
        "keywords": []
       },
@@ -2579,7 +2654,7 @@
        "engine": "outlines-core",
        "kind": "false_reject",
        "classification": "SILENT_BUG_UNEXPECTED",
-       "reason": "valid JSON refused in every spelling and tokenization tried",
+       "reason": "valid JSON refused in every key order",
        "witness": "{\"a\":1}",
        "keywords": []
       }
@@ -2588,7 +2663,7 @@
       {
        "kind": "false_reject",
        "classification": "SILENT_BUG_UNEXPECTED",
-       "reason": "valid JSON refused in every spelling and tokenization tried",
+       "reason": "valid JSON refused in every key order",
        "schema": {
         "allOf": [
          {},
@@ -2625,7 +2700,7 @@
      "engine": "llguidance",
      "verdict": "REJECTED",
      "status": "rejected",
-     "compile_ms": 0.06995900184847414,
+     "compile_ms": 0.03429201024118811,
      "error": "oneOf constraints are not supported. Enable 'coerce_one_of' option to approximate oneOf with anyOf",
      "classification": "EXPLICIT_UNSUPPORTED",
      "valid_tested": 0,
@@ -2633,6 +2708,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [],
      "minimal": []
     },
@@ -2640,7 +2716,7 @@
      "engine": "xgrammar",
      "verdict": "SILENT_LOSS",
      "status": "ok",
-     "compile_ms": 0.8418749930569902,
+     "compile_ms": 1.0568750003585592,
      "error": "",
      "classification": "",
      "valid_tested": 2,
@@ -2648,6 +2724,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [
       {
        "engine": "xgrammar",
@@ -2700,7 +2777,7 @@
      "engine": "outlines-core",
      "verdict": "SILENT_LOSS",
      "status": "ok",
-     "compile_ms": 3.968083008658141,
+     "compile_ms": 5.119166991789825,
      "error": "",
      "classification": "",
      "valid_tested": 2,
@@ -2708,6 +2785,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [
       {
        "engine": "outlines-core",
@@ -2780,7 +2858,7 @@
      "engine": "llguidance",
      "verdict": "SAFE",
      "status": "ok",
-     "compile_ms": 0.28166700212750584,
+     "compile_ms": 0.2440410025883466,
      "error": "",
      "classification": "",
      "valid_tested": 2,
@@ -2788,6 +2866,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [],
      "minimal": []
     },
@@ -2795,7 +2874,7 @@
      "engine": "xgrammar",
      "verdict": "SAFE",
      "status": "ok",
-     "compile_ms": 14.534624991938472,
+     "compile_ms": 14.243541998439468,
      "error": "",
      "classification": "",
      "valid_tested": 2,
@@ -2803,6 +2882,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [],
      "minimal": []
     },
@@ -2810,7 +2890,7 @@
      "engine": "outlines-core",
      "verdict": "SAFE",
      "status": "ok",
-     "compile_ms": 9.166709001874551,
+     "compile_ms": 15.707375001511537,
      "error": "",
      "classification": "",
      "valid_tested": 2,
@@ -2818,6 +2898,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [],
      "minimal": []
     }
@@ -2856,7 +2937,7 @@
      "engine": "llguidance",
      "verdict": "SAFE",
      "status": "ok",
-     "compile_ms": 0.7305000035557896,
+     "compile_ms": 0.34033399424515665,
      "error": "",
      "classification": "",
      "valid_tested": 3,
@@ -2864,6 +2945,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [],
      "minimal": []
     },
@@ -2871,7 +2953,7 @@
      "engine": "xgrammar",
      "verdict": "SILENT_LOSS",
      "status": "ok",
-     "compile_ms": 13.011250004637986,
+     "compile_ms": 13.40308299404569,
      "error": "",
      "classification": "",
      "valid_tested": 3,
@@ -2879,6 +2961,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [
       {
        "engine": "xgrammar",
@@ -2911,7 +2994,7 @@
      "engine": "outlines-core",
      "verdict": "SILENT_LOSS",
      "status": "ok",
-     "compile_ms": 17.43824999721255,
+     "compile_ms": 25.078749997192062,
      "error": "",
      "classification": "",
      "valid_tested": 3,
@@ -2919,6 +3002,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [
       {
        "engine": "outlines-core",
@@ -2972,7 +3056,7 @@
      "engine": "llguidance",
      "verdict": "SAFE",
      "status": "ok",
-     "compile_ms": 0.7314999966183677,
+     "compile_ms": 0.1493749878136441,
      "error": "",
      "classification": "",
      "valid_tested": 2,
@@ -2980,6 +3064,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [],
      "minimal": []
     },
@@ -2987,7 +3072,7 @@
      "engine": "xgrammar",
      "verdict": "SILENT_LOSS",
      "status": "ok",
-     "compile_ms": 0.7519170030718669,
+     "compile_ms": 0.41404200601391494,
      "error": "",
      "classification": "",
      "valid_tested": 2,
@@ -2995,6 +3080,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [
       {
        "engine": "xgrammar",
@@ -3024,7 +3110,7 @@
      "engine": "outlines-core",
      "verdict": "SILENT_LOSS",
      "status": "ok",
-     "compile_ms": 3.0942500015953556,
+     "compile_ms": 4.314208999858238,
      "error": "",
      "classification": "",
      "valid_tested": 2,
@@ -3032,6 +3118,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [
       {
        "engine": "outlines-core",
@@ -3050,10 +3137,7 @@
        "classification": "SILENT_DROP_DOCUMENTED",
        "reason": "ignored by the engine: minimum",
        "schema": {
-        "$defs": {
-         "I": {}
-        },
-        "$ref": "#/$defs/I",
+        "type": "integer",
         "minimum": 5
        },
        "witness": "4",
@@ -3092,7 +3176,7 @@
      "engine": "llguidance",
      "verdict": "SAFE",
      "status": "ok",
-     "compile_ms": 0.3021660086233169,
+     "compile_ms": 0.276542006758973,
      "error": "",
      "classification": "",
      "valid_tested": 3,
@@ -3100,6 +3184,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [],
      "minimal": []
     },
@@ -3107,7 +3192,7 @@
      "engine": "xgrammar",
      "verdict": "SAFE",
      "status": "ok",
-     "compile_ms": 0.5689590034307912,
+     "compile_ms": 1.1012910108547658,
      "error": "",
      "classification": "",
      "valid_tested": 3,
@@ -3115,6 +3200,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [],
      "minimal": []
     },
@@ -3122,7 +3208,7 @@
      "engine": "outlines-core",
      "verdict": "SILENT_LOSS",
      "status": "ok",
-     "compile_ms": 51.63837499276269,
+     "compile_ms": 67.5889999984065,
      "error": "",
      "classification": "",
      "valid_tested": 3,
@@ -3130,6 +3216,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [
       {
        "engine": "outlines-core",
@@ -3164,7 +3251,7 @@
      "engine": "llguidance",
      "verdict": "SAFE",
      "status": "ok",
-     "compile_ms": 0.4993329930584878,
+     "compile_ms": 0.2141659933840856,
      "error": "",
      "classification": "",
      "valid_tested": 1,
@@ -3172,6 +3259,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [],
      "minimal": []
     },
@@ -3179,7 +3267,7 @@
      "engine": "xgrammar",
      "verdict": "SAFE",
      "status": "ok",
-     "compile_ms": 0.7688750047236681,
+     "compile_ms": 0.7982500101206824,
      "error": "",
      "classification": "",
      "valid_tested": 1,
@@ -3187,6 +3275,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [],
      "minimal": []
     },
@@ -3194,7 +3283,7 @@
      "engine": "outlines-core",
      "verdict": "REJECTED",
      "status": "rejected",
-     "compile_ms": 2.3358750040642917,
+     "compile_ms": 0.05400000372901559,
      "error": "Invalid reference path: a~1b",
      "classification": "EXPLICIT_UNSUPPORTED",
      "valid_tested": 0,
@@ -3202,6 +3291,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [],
      "minimal": []
     }
@@ -3228,7 +3318,7 @@
      "engine": "llguidance",
      "verdict": "SAFE",
      "status": "ok",
-     "compile_ms": 0.5075420049251989,
+     "compile_ms": 0.20037499780301005,
      "error": "",
      "classification": "",
      "valid_tested": 1,
@@ -3236,6 +3326,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [],
      "minimal": []
     },
@@ -3243,7 +3334,7 @@
      "engine": "xgrammar",
      "verdict": "SILENT_LOSS",
      "status": "ok",
-     "compile_ms": 12.134750009863637,
+     "compile_ms": 15.544624999165535,
      "error": "",
      "classification": "",
      "valid_tested": 1,
@@ -3251,6 +3342,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [
       {
        "engine": "xgrammar",
@@ -3286,7 +3378,7 @@
      "engine": "outlines-core",
      "verdict": "REJECTED",
      "status": "rejected",
-     "compile_ms": 0.03908299549948424,
+     "compile_ms": 0.05395800690166652,
      "error": "Invalid reference path: int",
      "classification": "EXPLICIT_UNSUPPORTED",
      "valid_tested": 0,
@@ -3294,6 +3386,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [],
      "minimal": []
     }
@@ -3311,7 +3404,7 @@
      "engine": "llguidance",
      "verdict": "SAFE",
      "status": "ok",
-     "compile_ms": 0.20745799702126533,
+     "compile_ms": 0.1144580019172281,
      "error": "",
      "classification": "",
      "valid_tested": 1,
@@ -3319,6 +3412,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [],
      "minimal": []
     },
@@ -3326,7 +3420,7 @@
      "engine": "xgrammar",
      "verdict": "SAFE",
      "status": "ok",
-     "compile_ms": 0.26054099726025015,
+     "compile_ms": 0.32941700192168355,
      "error": "",
      "classification": "",
      "valid_tested": 1,
@@ -3334,6 +3428,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [],
      "minimal": []
     },
@@ -3341,7 +3436,7 @@
      "engine": "outlines-core",
      "verdict": "SAFE",
      "status": "ok",
-     "compile_ms": 2.640082995640114,
+     "compile_ms": 4.0957089950097725,
      "error": "",
      "classification": "",
      "valid_tested": 1,
@@ -3349,6 +3444,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [],
      "minimal": []
     }
@@ -3366,7 +3462,7 @@
      "engine": "llguidance",
      "verdict": "SAFE",
      "status": "ok",
-     "compile_ms": 0.2035409997915849,
+     "compile_ms": 0.13225000293459743,
      "error": "",
      "classification": "",
      "valid_tested": 1,
@@ -3374,6 +3470,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [],
      "minimal": []
     },
@@ -3381,7 +3478,7 @@
      "engine": "xgrammar",
      "verdict": "SAFE",
      "status": "ok",
-     "compile_ms": 0.33820899261627346,
+     "compile_ms": 0.1424999936716631,
      "error": "",
      "classification": "",
      "valid_tested": 1,
@@ -3389,6 +3486,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [],
      "minimal": []
     },
@@ -3396,7 +3494,7 @@
      "engine": "outlines-core",
      "verdict": "SAFE",
      "status": "ok",
-     "compile_ms": 1.3385829952312633,
+     "compile_ms": 1.7973750072997063,
      "error": "",
      "classification": "",
      "valid_tested": 1,
@@ -3404,6 +3502,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [],
      "minimal": []
     }
@@ -3424,7 +3523,7 @@
      "engine": "llguidance",
      "verdict": "SAFE",
      "status": "ok",
-     "compile_ms": 0.16733299707993865,
+     "compile_ms": 0.20320899784564972,
      "error": "",
      "classification": "",
      "valid_tested": 2,
@@ -3432,6 +3531,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [],
      "minimal": []
     },
@@ -3439,7 +3539,7 @@
      "engine": "xgrammar",
      "verdict": "SAFE",
      "status": "ok",
-     "compile_ms": 0.20929200400132686,
+     "compile_ms": 0.3504589985823259,
      "error": "",
      "classification": "",
      "valid_tested": 2,
@@ -3447,6 +3547,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [],
      "minimal": []
     },
@@ -3454,7 +3555,7 @@
      "engine": "outlines-core",
      "verdict": "SAFE",
      "status": "ok",
-     "compile_ms": 1.8614159926073626,
+     "compile_ms": 2.9637080006068572,
      "error": "",
      "classification": "",
      "valid_tested": 2,
@@ -3462,6 +3563,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [],
      "minimal": []
     }
@@ -3484,7 +3586,7 @@
      "engine": "llguidance",
      "verdict": "SILENT_LOSS",
      "status": "ok",
-     "compile_ms": 0.2246670046588406,
+     "compile_ms": 0.17133299843408167,
      "error": "",
      "classification": "",
      "valid_tested": 2,
@@ -3492,6 +3594,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [
       {
        "engine": "llguidance",
@@ -3508,7 +3611,7 @@
      "engine": "xgrammar",
      "verdict": "SILENT_LOSS",
      "status": "ok",
-     "compile_ms": 0.23658399004489183,
+     "compile_ms": 0.34574999881442636,
      "error": "",
      "classification": "",
      "valid_tested": 2,
@@ -3516,6 +3619,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [
       {
        "engine": "xgrammar",
@@ -3532,7 +3636,7 @@
      "engine": "outlines-core",
      "verdict": "SILENT_LOSS",
      "status": "ok",
-     "compile_ms": 17.084500010241754,
+     "compile_ms": 23.076832992956042,
      "error": "",
      "classification": "",
      "valid_tested": 2,
@@ -3540,6 +3644,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [
       {
        "engine": "outlines-core",
@@ -3570,7 +3675,7 @@
      "engine": "llguidance",
      "verdict": "SAFE",
      "status": "ok",
-     "compile_ms": 0.31716699595563114,
+     "compile_ms": 0.11087500024586916,
      "error": "",
      "classification": "",
      "valid_tested": 1,
@@ -3578,6 +3683,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [],
      "minimal": []
     },
@@ -3585,7 +3691,7 @@
      "engine": "xgrammar",
      "verdict": "SILENT_LOSS",
      "status": "ok",
-     "compile_ms": 0.15045799955260009,
+     "compile_ms": 0.2695829898584634,
      "error": "",
      "classification": "",
      "valid_tested": 1,
@@ -3593,6 +3699,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [
       {
        "engine": "xgrammar",
@@ -3625,7 +3732,7 @@
      "engine": "outlines-core",
      "verdict": "SILENT_LOSS",
      "status": "ok",
-     "compile_ms": 1.8889999919338152,
+     "compile_ms": 2.5927920069079846,
      "error": "",
      "classification": "",
      "valid_tested": 1,
@@ -3633,6 +3740,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [
       {
        "engine": "outlines-core",
@@ -3680,7 +3788,7 @@
      "engine": "llguidance",
      "verdict": "SAFE",
      "status": "ok",
-     "compile_ms": 0.15816700761206448,
+     "compile_ms": 0.1907090045278892,
      "error": "",
      "classification": "",
      "valid_tested": 1,
@@ -3688,6 +3796,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [],
      "minimal": []
     },
@@ -3695,7 +3804,7 @@
      "engine": "xgrammar",
      "verdict": "SILENT_LOSS",
      "status": "ok",
-     "compile_ms": 0.3130409895675257,
+     "compile_ms": 0.2430829918012023,
      "error": "",
      "classification": "",
      "valid_tested": 1,
@@ -3703,6 +3812,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [
       {
        "engine": "xgrammar",
@@ -3736,7 +3846,7 @@
      "engine": "outlines-core",
      "verdict": "SILENT_LOSS",
      "status": "ok",
-     "compile_ms": 2.6466249983059242,
+     "compile_ms": 3.665458003524691,
      "error": "",
      "classification": "",
      "valid_tested": 1,
@@ -3744,6 +3854,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [
       {
        "engine": "outlines-core",
@@ -3789,7 +3900,7 @@
      "engine": "llguidance",
      "verdict": "SAFE",
      "status": "ok",
-     "compile_ms": 0.4123329999856651,
+     "compile_ms": 0.14179199934005737,
      "error": "",
      "classification": "",
      "valid_tested": 2,
@@ -3797,6 +3908,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [],
      "minimal": []
     },
@@ -3804,7 +3916,7 @@
      "engine": "xgrammar",
      "verdict": "SAFE",
      "status": "ok",
-     "compile_ms": 8.97662500210572,
+     "compile_ms": 10.022125003160909,
      "error": "",
      "classification": "",
      "valid_tested": 2,
@@ -3812,6 +3924,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [],
      "minimal": []
     },
@@ -3819,7 +3932,7 @@
      "engine": "outlines-core",
      "verdict": "SAFE",
      "status": "ok",
-     "compile_ms": 9.073791996343061,
+     "compile_ms": 11.822958011180162,
      "error": "",
      "classification": "",
      "valid_tested": 2,
@@ -3827,6 +3940,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [],
      "minimal": []
     }
@@ -3845,7 +3959,7 @@
      "engine": "llguidance",
      "verdict": "SAFE",
      "status": "ok",
-     "compile_ms": 0.31716701050754637,
+     "compile_ms": 0.33575000998098403,
      "error": "",
      "classification": "",
      "valid_tested": 2,
@@ -3853,6 +3967,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [],
      "minimal": []
     },
@@ -3860,7 +3975,7 @@
      "engine": "xgrammar",
      "verdict": "SILENT_LOSS",
      "status": "ok",
-     "compile_ms": 0.1838750031311065,
+     "compile_ms": 0.3243749961256981,
      "error": "",
      "classification": "",
      "valid_tested": 2,
@@ -3868,12 +3983,13 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [
       {
        "engine": "xgrammar",
        "kind": "false_reject",
        "classification": "SILENT_BUG_UNEXPECTED",
-       "reason": "valid JSON refused in every spelling and tokenization tried",
+       "reason": "valid JSON refused in every key order",
        "witness": "\"abc\"",
        "keywords": []
       }
@@ -3882,7 +3998,7 @@
       {
        "kind": "false_reject",
        "classification": "SILENT_BUG_UNEXPECTED",
-       "reason": "valid JSON refused in every spelling and tokenization tried",
+       "reason": "valid JSON refused in every key order",
        "schema": {
         "type": "string",
         "pattern": ""
@@ -3896,7 +4012,7 @@
      "engine": "outlines-core",
      "verdict": "SILENT_LOSS",
      "status": "ok",
-     "compile_ms": 2.180709008825943,
+     "compile_ms": 2.672458009328693,
      "error": "",
      "classification": "",
      "valid_tested": 2,
@@ -3904,12 +4020,13 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [
       {
        "engine": "outlines-core",
        "kind": "false_reject",
        "classification": "SILENT_BUG_UNEXPECTED",
-       "reason": "valid JSON refused in every spelling and tokenization tried",
+       "reason": "valid JSON refused in every key order",
        "witness": "\"abc\"",
        "keywords": []
       }
@@ -3918,7 +4035,7 @@
       {
        "kind": "false_reject",
        "classification": "SILENT_BUG_UNEXPECTED",
-       "reason": "valid JSON refused in every spelling and tokenization tried",
+       "reason": "valid JSON refused in every key order",
        "schema": {
         "type": "string",
         "pattern": ""
@@ -3943,7 +4060,7 @@
      "engine": "llguidance",
      "verdict": "SAFE",
      "status": "ok",
-     "compile_ms": 0.2609169896459207,
+     "compile_ms": 0.16387499636039138,
      "error": "",
      "classification": "",
      "valid_tested": 2,
@@ -3951,6 +4068,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [],
      "minimal": []
     },
@@ -3958,7 +4076,7 @@
      "engine": "xgrammar",
      "verdict": "SILENT_LOSS",
      "status": "ok",
-     "compile_ms": 0.3541250043781474,
+     "compile_ms": 0.43408300552982837,
      "error": "",
      "classification": "",
      "valid_tested": 2,
@@ -3966,12 +4084,13 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [
       {
        "engine": "xgrammar",
        "kind": "false_reject",
        "classification": "SILENT_BUG_UNEXPECTED",
-       "reason": "valid JSON refused in every spelling and tokenization tried",
+       "reason": "valid JSON refused in every key order",
        "witness": "\"abc\"",
        "keywords": []
       }
@@ -3980,7 +4099,7 @@
       {
        "kind": "false_reject",
        "classification": "SILENT_BUG_UNEXPECTED",
-       "reason": "valid JSON refused in every spelling and tokenization tried",
+       "reason": "valid JSON refused in every key order",
        "schema": {
         "type": "string",
         "pattern": ""
@@ -3994,7 +4113,7 @@
      "engine": "outlines-core",
      "verdict": "REJECTED",
      "status": "rejected",
-     "compile_ms": 1.0679170081857592,
+     "compile_ms": 1.0910839919233695,
      "error": "The vocabulary provided is incompatible with the regex '(\"^ab\")'. Found no transitions from state 32, missing tokens corresponding to at least one of the following characters: []. This may be due to an encoding issue in your vocabulary.",
      "classification": "EXPLICIT_UNSUPPORTED",
      "valid_tested": 0,
@@ -4002,6 +4121,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [],
      "minimal": []
     }
@@ -4021,7 +4141,7 @@
      "engine": "llguidance",
      "verdict": "SAFE",
      "status": "ok",
-     "compile_ms": 0.4896660102531314,
+     "compile_ms": 0.19312500080559403,
      "error": "",
      "classification": "",
      "valid_tested": 2,
@@ -4029,6 +4149,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [],
      "minimal": []
     },
@@ -4036,7 +4157,7 @@
      "engine": "xgrammar",
      "verdict": "SILENT_LOSS",
      "status": "ok",
-     "compile_ms": 2.24658299703151,
+     "compile_ms": 17.223667004145682,
      "error": "",
      "classification": "",
      "valid_tested": 2,
@@ -4044,6 +4165,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [
       {
        "engine": "xgrammar",
@@ -4075,7 +4197,7 @@
      "engine": "outlines-core",
      "verdict": "SILENT_LOSS",
      "status": "ok",
-     "compile_ms": 16.673874997650273,
+     "compile_ms": 18.991542005096562,
      "error": "",
      "classification": "",
      "valid_tested": 2,
@@ -4083,6 +4205,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [
       {
        "engine": "outlines-core",
@@ -4125,7 +4248,7 @@
      "engine": "llguidance",
      "verdict": "SAFE",
      "status": "ok",
-     "compile_ms": 0.4845420044148341,
+     "compile_ms": 0.1530840090708807,
      "error": "",
      "classification": "",
      "valid_tested": 3,
@@ -4133,6 +4256,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [],
      "minimal": []
     },
@@ -4140,7 +4264,7 @@
      "engine": "xgrammar",
      "verdict": "SILENT_LOSS",
      "status": "ok",
-     "compile_ms": 0.21779199596494436,
+     "compile_ms": 0.3709590091602877,
      "error": "",
      "classification": "",
      "valid_tested": 3,
@@ -4148,12 +4272,13 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [
       {
        "engine": "xgrammar",
        "kind": "false_reject",
        "classification": "SILENT_BUG_UNEXPECTED",
-       "reason": "valid JSON refused in every spelling and tokenization tried",
+       "reason": "valid JSON refused in every key order",
        "witness": "\"ax\"",
        "keywords": []
       },
@@ -4161,7 +4286,7 @@
        "engine": "xgrammar",
        "kind": "false_reject",
        "classification": "SILENT_BUG_UNEXPECTED",
-       "reason": "valid JSON refused in every spelling and tokenization tried",
+       "reason": "valid JSON refused in every key order",
        "witness": "\"xb\"",
        "keywords": []
       }
@@ -4170,7 +4295,7 @@
       {
        "kind": "false_reject",
        "classification": "SILENT_BUG_UNEXPECTED",
-       "reason": "valid JSON refused in every spelling and tokenization tried",
+       "reason": "valid JSON refused in every key order",
        "schema": {
         "type": "string",
         "pattern": ""
@@ -4184,7 +4309,7 @@
      "engine": "outlines-core",
      "verdict": "SILENT_LOSS",
      "status": "ok",
-     "compile_ms": 1.96358299581334,
+     "compile_ms": 2.3076669895090163,
      "error": "",
      "classification": "",
      "valid_tested": 3,
@@ -4192,12 +4317,13 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [
       {
        "engine": "outlines-core",
        "kind": "false_reject",
        "classification": "SILENT_BUG_UNEXPECTED",
-       "reason": "valid JSON refused in every spelling and tokenization tried",
+       "reason": "valid JSON refused in every key order",
        "witness": "\"a\"",
        "keywords": []
       },
@@ -4205,7 +4331,7 @@
        "engine": "outlines-core",
        "kind": "false_reject",
        "classification": "SILENT_BUG_UNEXPECTED",
-       "reason": "valid JSON refused in every spelling and tokenization tried",
+       "reason": "valid JSON refused in every key order",
        "witness": "\"ax\"",
        "keywords": []
       },
@@ -4213,7 +4339,7 @@
        "engine": "outlines-core",
        "kind": "false_reject",
        "classification": "SILENT_BUG_UNEXPECTED",
-       "reason": "valid JSON refused in every spelling and tokenization tried",
+       "reason": "valid JSON refused in every key order",
        "witness": "\"xb\"",
        "keywords": []
       }
@@ -4222,7 +4348,7 @@
       {
        "kind": "false_reject",
        "classification": "SILENT_BUG_UNEXPECTED",
-       "reason": "valid JSON refused in every spelling and tokenization tried",
+       "reason": "valid JSON refused in every key order",
        "schema": {
         "type": "string",
         "pattern": ""
@@ -4247,7 +4373,7 @@
      "engine": "llguidance",
      "verdict": "SAFE",
      "status": "ok",
-     "compile_ms": 0.3720420063473284,
+     "compile_ms": 0.14070799807086587,
      "error": "",
      "classification": "",
      "valid_tested": 1,
@@ -4255,6 +4381,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [],
      "minimal": []
     },
@@ -4262,7 +4389,7 @@
      "engine": "xgrammar",
      "verdict": "SAFE",
      "status": "ok",
-     "compile_ms": 0.21850000484846532,
+     "compile_ms": 0.26699999580159783,
      "error": "",
      "classification": "",
      "valid_tested": 1,
@@ -4270,6 +4397,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [],
      "minimal": []
     },
@@ -4277,7 +4405,7 @@
      "engine": "outlines-core",
      "verdict": "SAFE",
      "status": "ok",
-     "compile_ms": 2.3103749990696087,
+     "compile_ms": 3.104582996456884,
      "error": "",
      "classification": "",
      "valid_tested": 1,
@@ -4285,6 +4413,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [],
      "minimal": []
     }
@@ -4310,7 +4439,7 @@
      "engine": "llguidance",
      "verdict": "SAFE",
      "status": "ok",
-     "compile_ms": 1.4915829960955307,
+     "compile_ms": 0.5717090098187327,
      "error": "",
      "classification": "",
      "valid_tested": 2,
@@ -4318,6 +4447,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [],
      "minimal": []
     },
@@ -4325,7 +4455,7 @@
      "engine": "xgrammar",
      "verdict": "SILENT_LOSS",
      "status": "ok",
-     "compile_ms": 1.1097079986939207,
+     "compile_ms": 0.4065829998580739,
      "error": "",
      "classification": "",
      "valid_tested": 2,
@@ -4333,12 +4463,13 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [
       {
        "engine": "xgrammar",
        "kind": "false_reject",
        "classification": "DOCUMENTED_NARROWING",
-       "reason": "strict_mode=True forbids undeclared properties and items",
+       "reason": "strict_mode=True and any_order=False forbid undeclared members and other orders",
        "witness": "{\"a\":1,\"z\":\"x\"}",
        "keywords": []
       }
@@ -4349,7 +4480,7 @@
      "engine": "outlines-core",
      "verdict": "SILENT_LOSS",
      "status": "ok",
-     "compile_ms": 8.858750006766059,
+     "compile_ms": 10.920708009507507,
      "error": "",
      "classification": "",
      "valid_tested": 2,
@@ -4357,12 +4488,13 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [
       {
        "engine": "outlines-core",
        "kind": "false_reject",
        "classification": "SILENT_BUG_UNEXPECTED",
-       "reason": "valid JSON refused in every spelling and tokenization tried",
+       "reason": "valid JSON refused in every key order",
        "witness": "{\"a\":1,\"z\":\"x\"}",
        "keywords": []
       }
@@ -4371,7 +4503,7 @@
       {
        "kind": "false_reject",
        "classification": "SILENT_BUG_UNEXPECTED",
-       "reason": "valid JSON refused in every spelling and tokenization tried",
+       "reason": "valid JSON refused in every key order",
        "schema": {
         "properties": {}
        },
@@ -4402,7 +4534,7 @@
      "engine": "llguidance",
      "verdict": "SAFE",
      "status": "ok",
-     "compile_ms": 0.4477090114960447,
+     "compile_ms": 0.3544589999364689,
      "error": "",
      "classification": "",
      "valid_tested": 3,
@@ -4410,6 +4542,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [],
      "minimal": []
     },
@@ -4417,7 +4550,7 @@
      "engine": "xgrammar",
      "verdict": "SAFE",
      "status": "ok",
-     "compile_ms": 48.386458001914434,
+     "compile_ms": 50.17579099512659,
      "error": "",
      "classification": "",
      "valid_tested": 3,
@@ -4425,6 +4558,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [],
      "minimal": []
     },
@@ -4432,7 +4566,7 @@
      "engine": "outlines-core",
      "verdict": "SILENT_LOSS",
      "status": "ok",
-     "compile_ms": 9.642000004532747,
+     "compile_ms": 12.759625009493902,
      "error": "",
      "classification": "",
      "valid_tested": 3,
@@ -4440,12 +4574,13 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [
       {
        "engine": "outlines-core",
        "kind": "false_reject",
        "classification": "SILENT_BUG_UNEXPECTED",
-       "reason": "valid JSON refused in every spelling and tokenization tried",
+       "reason": "valid JSON refused in every key order",
        "witness": "{\"a\":1,\"z\":\"x\"}",
        "keywords": []
       }
@@ -4454,7 +4589,7 @@
       {
        "kind": "false_reject",
        "classification": "SILENT_BUG_UNEXPECTED",
-       "reason": "valid JSON refused in every spelling and tokenization tried",
+       "reason": "valid JSON refused in every key order",
        "schema": {
         "properties": {}
        },
@@ -4483,7 +4618,7 @@
      "engine": "llguidance",
      "verdict": "SAFE",
      "status": "ok",
-     "compile_ms": 0.6619170017074794,
+     "compile_ms": 0.25104200176429003,
      "error": "",
      "classification": "",
      "valid_tested": 2,
@@ -4491,6 +4626,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [],
      "minimal": []
     },
@@ -4498,7 +4634,7 @@
      "engine": "xgrammar",
      "verdict": "SILENT_LOSS",
      "status": "ok",
-     "compile_ms": 0.7151659956434742,
+     "compile_ms": 1.9218749948777258,
      "error": "",
      "classification": "",
      "valid_tested": 2,
@@ -4506,12 +4642,13 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [
       {
        "engine": "xgrammar",
        "kind": "false_reject",
        "classification": "SILENT_BUG_UNEXPECTED",
-       "reason": "valid JSON refused in every spelling and tokenization tried",
+       "reason": "valid JSON refused in every key order",
        "witness": "{\"n_a\":1}",
        "keywords": []
       }
@@ -4520,7 +4657,7 @@
       {
        "kind": "false_reject",
        "classification": "SILENT_BUG_UNEXPECTED",
-       "reason": "valid JSON refused in every spelling and tokenization tried",
+       "reason": "valid JSON refused in every key order",
        "schema": {
         "patternProperties": {
          "^n_": {}
@@ -4536,7 +4673,7 @@
      "engine": "outlines-core",
      "verdict": "REJECTED",
      "status": "rejected",
-     "compile_ms": 0.05458400119096041,
+     "compile_ms": 0.07300000288523734,
      "error": "Unsupported JSON Schema structure false \nMake sure it is valid to the JSON Schema specification and check if it's supported by Outlines.\nIf it should be supported, please open an issue.",
      "classification": "EXPLICIT_UNSUPPORTED",
      "valid_tested": 0,
@@ -4544,6 +4681,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [],
      "minimal": []
     }
@@ -4567,7 +4705,7 @@
      "engine": "llguidance",
      "verdict": "REJECTED",
      "status": "rejected",
-     "compile_ms": 0.08770800195634365,
+     "compile_ms": 0.03237499913666397,
      "error": "Unimplemented keys: [\"propertyNames\"]",
      "classification": "EXPLICIT_UNSUPPORTED",
      "valid_tested": 0,
@@ -4575,6 +4713,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [],
      "minimal": []
     },
@@ -4582,7 +4721,7 @@
      "engine": "xgrammar",
      "verdict": "SAFE",
      "status": "ok",
-     "compile_ms": 7.641874995897524,
+     "compile_ms": 11.986708996118978,
      "error": "",
      "classification": "",
      "valid_tested": 2,
@@ -4590,6 +4729,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [],
      "minimal": []
     },
@@ -4597,7 +4737,7 @@
      "engine": "outlines-core",
      "verdict": "SILENT_LOSS",
      "status": "ok",
-     "compile_ms": 30.833416007226333,
+     "compile_ms": 38.49458300101105,
      "error": "",
      "classification": "",
      "valid_tested": 2,
@@ -4605,6 +4745,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [
       {
        "engine": "outlines-core",
@@ -4651,7 +4792,7 @@
      "engine": "llguidance",
      "verdict": "SAFE",
      "status": "ok",
-     "compile_ms": 0.35429200215730816,
+     "compile_ms": 0.22316699323710054,
      "error": "",
      "classification": "",
      "valid_tested": 1,
@@ -4659,6 +4800,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [],
      "minimal": []
     },
@@ -4666,7 +4808,7 @@
      "engine": "xgrammar",
      "verdict": "SAFE",
      "status": "ok",
-     "compile_ms": 21.686499996576458,
+     "compile_ms": 14.000625000335276,
      "error": "",
      "classification": "",
      "valid_tested": 1,
@@ -4674,6 +4816,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [],
      "minimal": []
     },
@@ -4681,7 +4824,7 @@
      "engine": "outlines-core",
      "verdict": "SILENT_LOSS",
      "status": "ok",
-     "compile_ms": 27.849082995089702,
+     "compile_ms": 36.46066700457595,
      "error": "",
      "classification": "",
      "valid_tested": 1,
@@ -4689,6 +4832,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [
       {
        "engine": "outlines-core",
@@ -4733,7 +4877,7 @@
      "engine": "llguidance",
      "verdict": "SAFE",
      "status": "ok",
-     "compile_ms": 0.6906659982632846,
+     "compile_ms": 0.24216700694523752,
      "error": "",
      "classification": "",
      "valid_tested": 2,
@@ -4741,6 +4885,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [],
      "minimal": []
     },
@@ -4748,7 +4893,7 @@
      "engine": "xgrammar",
      "verdict": "SAFE",
      "status": "ok",
-     "compile_ms": 13.353250004001893,
+     "compile_ms": 10.888667005929165,
      "error": "",
      "classification": "",
      "valid_tested": 2,
@@ -4756,6 +4901,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [],
      "minimal": []
     },
@@ -4763,7 +4909,7 @@
      "engine": "outlines-core",
      "verdict": "SILENT_LOSS",
      "status": "ok",
-     "compile_ms": 28.69216700491961,
+     "compile_ms": 50.83570801070891,
      "error": "",
      "classification": "",
      "valid_tested": 2,
@@ -4771,6 +4917,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [
       {
        "engine": "outlines-core",
@@ -4790,6 +4937,9 @@
        "reason": "invalid JSON accepted, and no documented drop explains it",
        "schema": {
         "type": "object",
+        "additionalProperties": {
+         "type": "integer"
+        },
         "maxProperties": 1
        },
        "witness": "{\"a\":1,\"b\":2}",
@@ -4821,7 +4971,7 @@
      "engine": "llguidance",
      "verdict": "SAFE",
      "status": "ok",
-     "compile_ms": 0.4372080002212897,
+     "compile_ms": 0.33733299642335624,
      "error": "",
      "classification": "",
      "valid_tested": 3,
@@ -4829,6 +4979,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [],
      "minimal": []
     },
@@ -4836,7 +4987,7 @@
      "engine": "xgrammar",
      "verdict": "SAFE",
      "status": "ok",
-     "compile_ms": 0.5189170042285696,
+     "compile_ms": 0.8119590056594461,
      "error": "",
      "classification": "",
      "valid_tested": 3,
@@ -4844,6 +4995,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [],
      "minimal": []
     },
@@ -4851,7 +5003,7 @@
      "engine": "outlines-core",
      "verdict": "SILENT_LOSS",
      "status": "ok",
-     "compile_ms": 30.704916003742255,
+     "compile_ms": 30.280916995252483,
      "error": "",
      "classification": "",
      "valid_tested": 3,
@@ -4859,6 +5011,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [
       {
        "engine": "outlines-core",
@@ -4914,7 +5067,7 @@
      "engine": "llguidance",
      "verdict": "SAFE",
      "status": "ok",
-     "compile_ms": 1.1299170000711456,
+     "compile_ms": 0.4734999965876341,
      "error": "",
      "classification": "",
      "valid_tested": 2,
@@ -4922,6 +5075,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [],
      "minimal": []
     },
@@ -4929,7 +5083,7 @@
      "engine": "xgrammar",
      "verdict": "SILENT_LOSS",
      "status": "ok",
-     "compile_ms": 0.51420800446067,
+     "compile_ms": 0.3966670046793297,
      "error": "",
      "classification": "",
      "valid_tested": 2,
@@ -4937,23 +5091,8 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [
-      {
-       "engine": "xgrammar",
-       "kind": "false_reject",
-       "classification": "SILENT_BUG_UNEXPECTED",
-       "reason": "valid JSON refused in every spelling and tokenization tried",
-       "witness": "{\"b\":1}",
-       "keywords": []
-      },
-      {
-       "engine": "xgrammar",
-       "kind": "false_reject",
-       "classification": "DOCUMENTED_NARROWING",
-       "reason": "strict_mode=True forbids undeclared properties and items",
-       "witness": "{\"a\":1,\"b\":null}",
-       "keywords": []
-      },
       {
        "engine": "xgrammar",
        "kind": "false_accept",
@@ -4963,24 +5102,25 @@
        "keywords": [
         "required"
        ]
+      },
+      {
+       "engine": "xgrammar",
+       "kind": "false_reject",
+       "classification": "DOCUMENTED_NARROWING",
+       "reason": "strict_mode=True and any_order=False forbid undeclared members and other orders",
+       "witness": "{\"b\":1}",
+       "keywords": []
+      },
+      {
+       "engine": "xgrammar",
+       "kind": "false_reject",
+       "classification": "DOCUMENTED_NARROWING",
+       "reason": "strict_mode=True and any_order=False forbid undeclared members and other orders",
+       "witness": "{\"a\":1,\"b\":null}",
+       "keywords": []
       }
      ],
      "minimal": [
-      {
-       "kind": "false_reject",
-       "classification": "SILENT_BUG_UNEXPECTED",
-       "reason": "valid JSON refused in every spelling and tokenization tried",
-       "schema": {
-        "properties": {
-         "a": {}
-        },
-        "required": [
-         "b"
-        ]
-       },
-       "witness": "{\"b\":1}",
-       "cause": null
-      },
       {
        "kind": "false_accept",
        "classification": "SILENT_BUG_UNEXPECTED",
@@ -5003,7 +5143,7 @@
      "engine": "outlines-core",
      "verdict": "SILENT_LOSS",
      "status": "ok",
-     "compile_ms": 14.89416700496804,
+     "compile_ms": 18.88624999264721,
      "error": "",
      "classification": "",
      "valid_tested": 2,
@@ -5011,23 +5151,8 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [
-      {
-       "engine": "outlines-core",
-       "kind": "false_reject",
-       "classification": "SILENT_BUG_UNEXPECTED",
-       "reason": "valid JSON refused in every spelling and tokenization tried",
-       "witness": "{\"b\":1}",
-       "keywords": []
-      },
-      {
-       "engine": "outlines-core",
-       "kind": "false_reject",
-       "classification": "SILENT_BUG_UNEXPECTED",
-       "reason": "valid JSON refused in every spelling and tokenization tried",
-       "witness": "{\"a\":1,\"b\":null}",
-       "keywords": []
-      },
       {
        "engine": "outlines-core",
        "kind": "false_accept",
@@ -5047,19 +5172,25 @@
        "keywords": [
         "required"
        ]
+      },
+      {
+       "engine": "outlines-core",
+       "kind": "false_reject",
+       "classification": "SILENT_BUG_UNEXPECTED",
+       "reason": "valid JSON refused in every key order",
+       "witness": "{\"b\":1}",
+       "keywords": []
+      },
+      {
+       "engine": "outlines-core",
+       "kind": "false_reject",
+       "classification": "SILENT_BUG_UNEXPECTED",
+       "reason": "valid JSON refused in every key order",
+       "witness": "{\"a\":1,\"b\":null}",
+       "keywords": []
       }
      ],
      "minimal": [
-      {
-       "kind": "false_reject",
-       "classification": "SILENT_BUG_UNEXPECTED",
-       "reason": "valid JSON refused in every spelling and tokenization tried",
-       "schema": {
-        "properties": {}
-       },
-       "witness": "{\"b\":1}",
-       "cause": "properties"
-      },
       {
        "kind": "false_accept",
        "classification": "SILENT_BUG_UNEXPECTED",
@@ -5072,6 +5203,16 @@
        },
        "witness": "{}",
        "cause": null
+      },
+      {
+       "kind": "false_reject",
+       "classification": "SILENT_BUG_UNEXPECTED",
+       "reason": "valid JSON refused in every key order",
+       "schema": {
+        "properties": {}
+       },
+       "witness": "{\"b\":1}",
+       "cause": "properties"
       }
      ]
     }
@@ -5104,7 +5245,7 @@
      "engine": "llguidance",
      "verdict": "REJECTED",
      "status": "rejected",
-     "compile_ms": 0.13845799549017102,
+     "compile_ms": 0.031584000680595636,
      "error": "Unimplemented keys: [\"unevaluatedProperties\"]",
      "classification": "EXPLICIT_UNSUPPORTED",
      "valid_tested": 0,
@@ -5112,6 +5253,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [],
      "minimal": []
     },
@@ -5119,7 +5261,7 @@
      "engine": "xgrammar",
      "verdict": "SILENT_LOSS",
      "status": "ok",
-     "compile_ms": 0.4208750033285469,
+     "compile_ms": 0.4510829894570634,
      "error": "",
      "classification": "",
      "valid_tested": 3,
@@ -5127,12 +5269,13 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [
       {
        "engine": "xgrammar",
        "kind": "false_reject",
        "classification": "DOCUMENTED_NARROWING",
-       "reason": "strict_mode=True forbids undeclared properties and items",
+       "reason": "strict_mode=True and any_order=False forbid undeclared members and other orders",
        "witness": "{\"b\":1}",
        "keywords": []
       }
@@ -5143,7 +5286,7 @@
      "engine": "outlines-core",
      "verdict": "SILENT_LOSS",
      "status": "ok",
-     "compile_ms": 13.301833998411894,
+     "compile_ms": 13.103874996886589,
      "error": "",
      "classification": "",
      "valid_tested": 3,
@@ -5151,12 +5294,13 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [
       {
        "engine": "outlines-core",
        "kind": "false_reject",
        "classification": "SILENT_BUG_UNEXPECTED",
-       "reason": "valid JSON refused in every spelling and tokenization tried",
+       "reason": "valid JSON refused in every key order",
        "witness": "{\"a\":1}",
        "keywords": []
       }
@@ -5165,7 +5309,7 @@
       {
        "kind": "false_reject",
        "classification": "SILENT_BUG_UNEXPECTED",
-       "reason": "valid JSON refused in every spelling and tokenization tried",
+       "reason": "valid JSON refused in every key order",
        "schema": {
         "properties": {}
        },
@@ -5197,7 +5341,7 @@
      "engine": "llguidance",
      "verdict": "SAFE",
      "status": "ok",
-     "compile_ms": 5.025749997003004,
+     "compile_ms": 0.1815839932532981,
      "error": "",
      "classification": "",
      "valid_tested": 1,
@@ -5205,6 +5349,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [],
      "minimal": []
     },
@@ -5212,7 +5357,7 @@
      "engine": "xgrammar",
      "verdict": "SAFE",
      "status": "ok",
-     "compile_ms": 0.767707999330014,
+     "compile_ms": 0.44045899994671345,
      "error": "",
      "classification": "",
      "valid_tested": 1,
@@ -5220,6 +5365,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [],
      "minimal": []
     },
@@ -5227,7 +5373,7 @@
      "engine": "outlines-core",
      "verdict": "SILENT_LOSS",
      "status": "ok",
-     "compile_ms": 11.779792010202073,
+     "compile_ms": 31.31599999323953,
      "error": "",
      "classification": "",
      "valid_tested": 1,
@@ -5235,12 +5381,13 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [
       {
        "engine": "outlines-core",
        "kind": "false_reject",
        "classification": "SILENT_BUG_UNEXPECTED",
-       "reason": "valid JSON refused in every spelling and tokenization tried",
+       "reason": "valid JSON refused in every key order",
        "witness": "{\"a\\\"b\":1}",
        "keywords": []
       }
@@ -5249,7 +5396,7 @@
       {
        "kind": "false_reject",
        "classification": "SILENT_BUG_UNEXPECTED",
-       "reason": "valid JSON refused in every spelling and tokenization tried",
+       "reason": "valid JSON refused in every key order",
        "schema": {
         "properties": {}
        },
@@ -5279,7 +5426,7 @@
      "engine": "llguidance",
      "verdict": "SAFE",
      "status": "ok",
-     "compile_ms": 0.5017079965909943,
+     "compile_ms": 0.2309159899596125,
      "error": "",
      "classification": "",
      "valid_tested": 2,
@@ -5287,6 +5434,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [],
      "minimal": []
     },
@@ -5294,14 +5442,15 @@
      "engine": "xgrammar",
      "verdict": "REJECTED",
      "status": "rejected",
-     "compile_ms": 1.338290996500291,
-     "error": "[12:15:46] /Users/runner/work/xgrammar/xgrammar/cpp/json_schema_converter.cc:5082: Schema 'false' cannot accept any value\n",
+     "compile_ms": 1.16787500155624,
+     "error": "[13:24:28] /Users/runner/work/xgrammar/xgrammar/cpp/json_schema_converter.cc:5082: Schema 'false' cannot accept any value\n",
      "classification": "EXPLICIT_UNSUPPORTED",
      "valid_tested": 0,
      "invalid_tested": 0,
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [],
      "minimal": []
     },
@@ -5309,7 +5458,7 @@
      "engine": "outlines-core",
      "verdict": "REJECTED",
      "status": "rejected",
-     "compile_ms": 1.121958004659973,
+     "compile_ms": 0.09458301065023988,
      "error": "Unsupported JSON Schema structure false \nMake sure it is valid to the JSON Schema specification and check if it's supported by Outlines.\nIf it should be supported, please open an issue.",
      "classification": "EXPLICIT_UNSUPPORTED",
      "valid_tested": 0,
@@ -5317,6 +5466,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [],
      "minimal": []
     }
@@ -5335,7 +5485,7 @@
      "engine": "llguidance",
      "verdict": "SAFE",
      "status": "ok",
-     "compile_ms": 1.4924169954610988,
+     "compile_ms": 0.139000010676682,
      "error": "",
      "classification": "",
      "valid_tested": 3,
@@ -5343,6 +5493,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [],
      "minimal": []
     },
@@ -5350,7 +5501,7 @@
      "engine": "xgrammar",
      "verdict": "SILENT_LOSS",
      "status": "ok",
-     "compile_ms": 9.332542002084665,
+     "compile_ms": 9.92170799872838,
      "error": "",
      "classification": "",
      "valid_tested": 3,
@@ -5358,12 +5509,13 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [
       {
        "engine": "xgrammar",
        "kind": "false_reject",
        "classification": "SILENT_BUG_UNEXPECTED",
-       "reason": "valid JSON refused in every spelling and tokenization tried",
+       "reason": "valid JSON refused in every key order",
        "witness": "\"a\\nb\"",
        "keywords": []
       },
@@ -5371,7 +5523,7 @@
        "engine": "xgrammar",
        "kind": "false_reject",
        "classification": "SILENT_BUG_UNEXPECTED",
-       "reason": "valid JSON refused in every spelling and tokenization tried",
+       "reason": "valid JSON refused in every key order",
        "witness": "\"\\\"\"",
        "keywords": []
       },
@@ -5379,7 +5531,7 @@
        "engine": "xgrammar",
        "kind": "false_reject",
        "classification": "SILENT_BUG_UNEXPECTED",
-       "reason": "valid JSON refused in every spelling and tokenization tried",
+       "reason": "valid JSON refused in every key order",
        "witness": "\"\\\\\"",
        "keywords": []
       }
@@ -5388,7 +5540,7 @@
       {
        "kind": "false_reject",
        "classification": "SILENT_BUG_UNEXPECTED",
-       "reason": "valid JSON refused in every spelling and tokenization tried",
+       "reason": "valid JSON refused in every key order",
        "schema": {
         "type": "string",
         "maxLength": 3
@@ -5402,7 +5554,7 @@
      "engine": "outlines-core",
      "verdict": "SAFE",
      "status": "ok",
-     "compile_ms": 17.26258399139624,
+     "compile_ms": 22.03087499947287,
      "error": "",
      "classification": "",
      "valid_tested": 3,
@@ -5410,6 +5562,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [],
      "minimal": []
     }
@@ -5431,7 +5584,7 @@
      "engine": "llguidance",
      "verdict": "SAFE",
      "status": "ok",
-     "compile_ms": 1.274333000765182,
+     "compile_ms": 0.724083001841791,
      "error": "",
      "classification": "",
      "valid_tested": 3,
@@ -5439,6 +5592,7 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [],
      "minimal": []
     },
@@ -5446,7 +5600,7 @@
      "engine": "xgrammar",
      "verdict": "SILENT_LOSS",
      "status": "ok",
-     "compile_ms": 0.9841249993769452,
+     "compile_ms": 1.6100420034490526,
      "error": "",
      "classification": "",
      "valid_tested": 3,
@@ -5454,12 +5608,13 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [
       {
        "engine": "xgrammar",
        "kind": "false_reject",
        "classification": "SILENT_BUG_UNEXPECTED",
-       "reason": "valid JSON refused in every spelling and tokenization tried",
+       "reason": "valid JSON refused in every key order",
        "witness": "7",
        "keywords": []
       },
@@ -5467,7 +5622,7 @@
        "engine": "xgrammar",
        "kind": "false_reject",
        "classification": "SILENT_BUG_UNEXPECTED",
-       "reason": "valid JSON refused in every spelling and tokenization tried",
+       "reason": "valid JSON refused in every key order",
        "witness": "\"s\"",
        "keywords": []
       }
@@ -5476,7 +5631,7 @@
       {
        "kind": "false_reject",
        "classification": "SILENT_BUG_UNEXPECTED",
-       "reason": "valid JSON refused in every spelling and tokenization tried",
+       "reason": "valid JSON refused in every key order",
        "schema": {
         "properties": {}
        },
@@ -5489,7 +5644,7 @@
      "engine": "outlines-core",
      "verdict": "SILENT_LOSS",
      "status": "ok",
-     "compile_ms": 10.51408400235232,
+     "compile_ms": 11.400334013160318,
      "error": "",
      "classification": "",
      "valid_tested": 3,
@@ -5497,12 +5652,13 @@
      "tokenization_dependent": [],
      "mask_leaks": [],
      "spelling_only": [],
+     "undecided": [],
      "findings": [
       {
        "engine": "outlines-core",
        "kind": "false_reject",
        "classification": "SILENT_BUG_UNEXPECTED",
-       "reason": "valid JSON refused in every spelling and tokenization tried",
+       "reason": "valid JSON refused in every key order",
        "witness": "7",
        "keywords": []
       },
@@ -5510,7 +5666,7 @@
        "engine": "outlines-core",
        "kind": "false_reject",
        "classification": "SILENT_BUG_UNEXPECTED",
-       "reason": "valid JSON refused in every spelling and tokenization tried",
+       "reason": "valid JSON refused in every key order",
        "witness": "\"s\"",
        "keywords": []
       }
@@ -5519,7 +5675,7 @@
       {
        "kind": "false_reject",
        "classification": "SILENT_BUG_UNEXPECTED",
-       "reason": "valid JSON refused in every spelling and tokenization tried",
+       "reason": "valid JSON refused in every key order",
        "schema": {
         "properties": {}
        },

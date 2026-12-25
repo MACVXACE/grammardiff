@@ -1,0 +1,12 @@
+{"job": 0, "source": "fuzz", "kind": "false_reject", "reproduced": true, "schema": {"multipleOf": 0.25}, "witness": "0.5", "cause": "multipleOf", "violated": [], "complete": true, "tests": 8}
+{"job": 1, "source": "fuzz", "kind": "false_reject", "reproduced": true, "schema": {"multipleOf": 0.25}, "witness": "0.5", "cause": "multipleOf", "violated": [], "complete": true, "tests": 8}
+{"job": 2, "source": "fuzz", "kind": "false_reject", "reproduced": true, "schema": {"multipleOf": 0.25}, "witness": "0.5", "cause": "multipleOf", "violated": [], "complete": true, "tests": 8}
+{"job": 3, "source": "fuzz", "kind": "false_reject", "reproduced": true, "schema": {"multipleOf": 0.25}, "witness": "0.5", "cause": "multipleOf", "violated": [], "complete": true, "tests": 8}
+{"job": 4, "source": "fuzz", "kind": "false_reject", "reproduced": true, "schema": {"multipleOf": 0.25}, "witness": "0.5", "cause": "multipleOf", "violated": [], "complete": true, "tests": 8}
+{"job": 5, "source": "fuzz", "kind": "false_reject", "reproduced": true, "schema": {"multipleOf": 0.25}, "witness": "0.5", "cause": "multipleOf", "violated": [], "complete": true, "tests": 9}
+{"job": 6, "source": "fuzz", "kind": "false_reject", "reproduced": true, "schema": {"multipleOf": 0.25}, "witness": "1.5", "cause": "multipleOf", "violated": [], "complete": true, "tests": 9}
+{"job": 7, "source": "fuzz", "kind": "false_reject", "reproduced": true, "schema": {"multipleOf": 0.25}, "witness": "0.5", "cause": "multipleOf", "violated": [], "complete": true, "tests": 9}
+{"job": 8, "source": "fuzz", "kind": "false_reject", "reproduced": true, "schema": {"multipleOf": 0.25}, "witness": "1.5", "cause": "multipleOf", "violated": [], "complete": true, "tests": 9}
+{"job": 9, "source": "fuzz", "kind": "false_reject", "reproduced": true, "schema": {"multipleOf": 0.25}, "witness": "-9.5", "cause": "multipleOf", "violated": [], "complete": true, "tests": 11}
+{"job": 10, "source": "fuzz", "kind": "false_reject", "reproduced": true, "schema": {"multipleOf": 0.25}, "witness": "7.5", "cause": "multipleOf", "violated": [], "complete": true, "tests": 11}
+{"job": 11, "source": "census", "kind": "false_reject", "reproduced": true, "schema": {"maximum": 9223372036854776000, "type": "integer"}, "witness": "9223372036854776000", "cause": "maximum", "violated": [], "complete": true, "tests": 22}

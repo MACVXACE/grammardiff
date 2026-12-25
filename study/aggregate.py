@@ -102,6 +102,7 @@ def _fuzz(r: Row) -> Row:
 
 def benchmarks() -> Row:
     out: Row = {
+        "cliffs": cliffs(),
         "machine": {"os": f"macOS {platform.mac_ver()[0]}", "arch": platform.machine(), "cpu": "Apple M2",
                     "memory_gb": 8, "python": platform.python_version()},
         "vocabulary": ENCODING, "timeout_ms": 10000, "engines": {},
@@ -121,6 +122,23 @@ def benchmarks() -> Row:
             "hit_limit_again": sum(r["status"] in ("timeout", "oom") for r in recheck),
             "curve_ms": [round(rank(ms, q / 20), 2) for q in range(1, 21)],
         }  # fmt: skip
+    return out
+
+
+def cliffs() -> list[Row]:
+    """Per family and engine: the largest size that compiled, its time, and what stopped the next one."""
+    out: list[Row] = []
+    for e in ENGINE_NAMES:
+        for r in load(f"cliffs.{e}.jsonl"):
+            family = next((f for f in out if f["family"] == r["family"]), None)
+            if family is None:
+                family = {"family": r["family"], "engines": {}}
+                out.append(family)
+            cell = family["engines"].setdefault(e, {"compiled_size": None, "ms": None, "stopped_by": None})
+            if r["status"] == "ok":
+                cell |= {"compiled_size": r["size"], "ms": round(r["ms"], 1)}
+            else:
+                cell["stopped_by"] = r["status"]
     return out
 
 

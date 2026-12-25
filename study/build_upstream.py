@@ -1,4 +1,6 @@
-"""Write UPSTREAM.md (local only, git-ignored): one standalone repro per bug-class root cause.
+"""Run one standalone repro per bug-class root cause, and write UPSTREAM.md (local only, git-ignored).
+
+Only causes with no matching upstream issue or pull request get an entry; the rest are listed by number.
 
 Usage: build_upstream.py <python>
 Each script is run by <python>, alone in an empty folder, and its verbatim output is recorded.
@@ -95,13 +97,18 @@ def main() -> None:
     found = json.loads((ROOT / "results/findings.json").read_text())
     with ThreadPoolExecutor(3) as pool:
         results = list(pool.map(lambda f: run(f, python), found))
+    rows = [(f, output, good) for f, (output, good) in zip(found, results, strict=True)]
     out = ["# UPSTREAM", "", "Local only. Nothing here has been filed. Issue lookups were done on 2026-12-25.", ""]
-    for f, (output, good) in zip(found, results, strict=True):
-        status = f"{f['count']} minimized findings. Reproduced: {'yes' if good else 'NO'}."
-        out += [f"## {f['engine']}: {f['title']}", "", f"Upstream: {f['upstream'] or 'none found'}. {status}", "",
-                "```python", script(f).rstrip(), "```", "", "```text", output.rstrip(), "```", ""]  # fmt: skip
+    for f, output, good in rows:
+        if not f["upstream"]:
+            status = f"{f['count']} minimized findings. Reproduced: {'yes' if good else 'NO'}."
+            out += [f"## {f['engine']}: {f['title']}", "", f"No matching issue found. {status}", ""]
+            out += ["```python", script(f).rstrip(), "```", "", "```text", output.rstrip(), "```", ""]
+    out += ["## Already reported", "", "Each was reproduced the same way and needs no new issue.", ""]
+    out += [f"- {f['engine']}: {f['title']} ({f['upstream']}){'' if good else ' NOT REPRODUCED'}"
+            for f, _, good in rows if f["upstream"]] + [""]  # fmt: skip
     (ROOT / "UPSTREAM.md").write_text("\n".join(out))
-    failed = [f["key"] for f, (_, good) in zip(found, results, strict=True) if not good]
+    failed = [f["key"] for f, _, good in rows if not good]
     print(len(found), "repros,", len(failed), "failed", failed)
     sys.exit(bool(failed))
 

@@ -17,7 +17,7 @@ from typing import Any
 from .check import Finding, accepted, explain_accept, explain_rejects, refused
 from .classify import LISTS, MAPS, SINGLES, keywords_used, remove_keyword
 from .engines import dumps
-from .oracle import Oracle
+from .oracle import Oracle, unresolved_refs
 from .pool import Worker
 from .witness import resolve
 
@@ -174,6 +174,7 @@ def _search(worker: Worker, schema: Any, finding: Finding, budget_s: float) -> M
     if best is None:
         return None
     cause = find_cause(worker, schema, value, finding.kind)
+    dangling = unresolved_refs(schema)
     deadline, tests, seen = time.monotonic() + budget_s, 1, {(dumps(schema), dumps(value))}
     progress = True
     while progress:
@@ -192,6 +193,8 @@ def _search(worker: Worker, schema: Any, finding: Finding, budget_s: float) -> M
             if not isinstance(s, (dict, bool)) or key in seen or _size(s, v) >= _size(schema, value):
                 continue
             seen.add(key)
+            if not unresolved_refs(s) <= dangling:
+                continue  # never invent a broken reference
             if time.monotonic() > deadline:
                 return Minimal(schema, dumps(value), best, cause, tests, False)
             tests += 1

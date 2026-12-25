@@ -16,6 +16,10 @@ from jsonschema import Draft202012Validator
 from jsonschema.protocols import Validator
 from jsonschema.validators import extend, validator_for
 from jsonschema_specifications import REGISTRY
+from referencing import exceptions as ref_errors
+from referencing.jsonschema import DRAFT202012
+
+from .classify import rewrite
 
 # Only these exact strings count as certainly well-formed; every other formatted string abstains.
 FORMAT_SAMPLES = {
@@ -100,6 +104,36 @@ def _leaves(error: jsonschema.ValidationError) -> Iterator[str]:
     yield str(error.validator)
 
 
+def _spell_out_empty_pattern(schema: dict[str, Any]) -> dict[str, Any]:
+    """jsonschema skips an empty patternProperties key when it looks for additional properties."""
+    patterns = schema.get("patternProperties")
+    if not isinstance(patterns, dict) or "" not in patterns:
+        return schema
+    return {**schema, "patternProperties": {k or "(?:)": v for k, v in patterns.items()}}
+
+
+def unresolved_refs(schema: Any) -> set[str]:
+    """`$ref`s that lead nowhere from the root of the schema."""
+    refs: set[str] = set()
+
+    def collect(s: dict[str, Any]) -> dict[str, Any]:
+        if isinstance(s.get("$ref"), str):
+            refs.add(s["$ref"])
+        return s
+
+    rewrite(schema, collect)
+    draft: Any = validator_for(schema, default=Draft202012Validator)
+    root = draft.ID_OF(schema)
+    resolver = REGISTRY.with_resource(root or "", DRAFT202012.create_resource(schema)).resolver(root or "")
+    missing = set()
+    for ref in refs:
+        try:
+            resolver.lookup(ref)
+        except (ref_errors.Unresolvable, ValueError, LookupError):
+            missing.add(ref)
+    return missing
+
+
 class Oracle:
     """Judges JSON values against one schema."""
 
@@ -117,6 +151,7 @@ class Oracle:
                 drafts.append(Draft202012Validator)
             except (jsonschema.SchemaError, re.error):
                 pass  # written in an older dialect that 2020-12 cannot read
+        schema = rewrite(schema, _spell_out_empty_pattern)
         self._core = [self._make(d, schema, _ignore) for d in drafts]
         self._strict = [self._make(d, schema, _format) for d in drafts]
 
