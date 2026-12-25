@@ -1,6 +1,6 @@
 """How well does the static audit predict live behaviour? Writes results/analyzer.json.
 
-Compares the browser analyzer with the live fuzzing results, on schemas neither was tuned on.
+Scored on fresh schemas: the fuzz campaign's own schemas were read while the audit was being written.
 """
 
 from __future__ import annotations
@@ -10,10 +10,13 @@ import subprocess
 from pathlib import Path
 from typing import Any
 
-from run_census import RAW, SEED, load
+from run_census import RAW, load
+from run_fuzz import campaign
 
 from grammardiff.engines import ENGINE_NAMES
 from grammardiff.fuzz import SchemaFuzzer
+
+HELD_OUT, COUNT = 777_000_000, 500
 
 ROOT = Path(__file__).resolve().parent.parent
 SCRIPT = """
@@ -25,8 +28,10 @@ console.log(JSON.stringify(schemas.map((s) => audit(s, cases, engines).map((r) =
 
 
 def main() -> None:
-    rows = {e: load(RAW / f"fuzz.{e}.jsonl") for e in ENGINE_NAMES}
-    schemas = [SchemaFuzzer(SEED + r["i"]).schema() for r in rows[ENGINE_NAMES[0]]]
+    for e in ENGINE_NAMES:
+        campaign(e, COUNT, HELD_OUT, f"holdout.{e}.jsonl")
+    rows = {e: load(RAW / f"holdout.{e}.jsonl") for e in ENGINE_NAMES}
+    schemas = [SchemaFuzzer(HELD_OUT + i).schema() for i in range(COUNT)]
     cases = json.loads((ROOT / "results/matrix.json").read_text())["cases"]
     payload = json.dumps({"cases": cases, "engines": ENGINE_NAMES, "schemas": schemas})
     cmd = ["node", "--input-type=module", "-e", SCRIPT % ROOT]

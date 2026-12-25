@@ -22,16 +22,15 @@ from grammardiff.witness import generate
 SHARDS = 2
 
 
-def main() -> None:
-    engine, count = sys.argv[1], int(sys.argv[2])
+def campaign(engine: str, count: int, seed: int, name: str) -> None:
     start = time.time()
 
     def shard(k: int) -> list[dict[str, Any]]:
         rows = []
         with Worker(engine, Limits(compile_s=5)) as worker:
             for i in range(k, count, SHARDS):
-                schema = SchemaFuzzer(SEED + i).schema()
-                report = check(worker, schema, generate(schema, Oracle(schema), SEED, 5, 8)).to_dict()
+                schema = SchemaFuzzer(seed + i).schema()
+                report = check(worker, schema, generate(schema, Oracle(schema), SEED, 8, 8)).to_dict()
                 keep = ("verdict", "status", "classification", "valid_tested", "invalid_tested")
                 row: dict[str, Any] = {"i": i, **{x: report[x] for x in keep}}
                 row["error"] = report["error"][:160]
@@ -47,10 +46,10 @@ def main() -> None:
 
     with ThreadPoolExecutor(SHARDS) as pool:
         rows = sorted((r for part in pool.map(shard, range(SHARDS)) for r in part), key=lambda r: r["i"])
-    with (RAW / f"fuzz.{engine}.jsonl").open("w") as f:
+    with (RAW / name).open("w") as f:
         f.writelines(json.dumps(r, ensure_ascii=False) + "\n" for r in rows)
     print(engine, len(rows), "schemas in", round(time.time() - start), "s")
 
 
 if __name__ == "__main__":
-    main()
+    campaign(sys.argv[1], int(sys.argv[2]), SEED, f"fuzz.{sys.argv[1]}.jsonl")

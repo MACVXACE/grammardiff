@@ -14,7 +14,8 @@ MATRIX: list[dict[str, Any]] = json.loads((Path(__file__).parent / "spec_matrix.
 @pytest.mark.parametrize("case", MATRIX, ids=lambda c: c["id"])
 def test_oracle_matches_hand_written_expectations(case: dict[str, Any]) -> None:
     oracle = Oracle(case["schema"])
-    assert case["valid"] and case["invalid"]
+    satisfiable = not case["id"].startswith("unsatisfiable")
+    assert bool(case["valid"]) == satisfiable and case["invalid"]
     for w in case["valid"]:
         assert oracle.judge(w).status == "valid", w
     for w in case["invalid"]:
@@ -26,7 +27,7 @@ def test_generator_covers_and_is_deterministic(case: dict[str, Any]) -> None:
     oracle = Oracle(case["schema"])
     witnesses = generate(case["schema"], oracle, seed=1)
     assert witnesses == generate(case["schema"], oracle, seed=1)
-    assert any(w.valid for w in witnesses) and any(not w.valid for w in witnesses)
+    assert any(w.valid for w in witnesses) == bool(case["valid"]) and any(not w.valid for w in witnesses)
     for w in witnesses:
         assert oracle.judge(json.loads(w.text)).status == ("valid" if w.valid else "invalid")
 
@@ -108,6 +109,24 @@ def test_unresolved_refs() -> None:
     assert unresolved_refs(ok) == set()
     assert unresolved_refs({**ok, "$defs": {"a": {}}}) == set()
     assert unresolved_refs({"$defs": {"a": {"$ref": "#/$defs/b"}}}) == {"#/$defs/b"}
+    assert unresolved_refs({"$defs": {"a": True}, "$ref": "#/$defs/a/items"}) == {"#/$defs/a/items"}
     named = {"$id": "https://x.test/s.json", "$ref": "s.json#/$defs/a", "$defs": {"a": {}}}
     assert unresolved_refs(named) == set()
     assert unresolved_refs({k: v for k, v in named.items() if k != "$id"}) == {"s.json#/$defs/a"}
+
+
+@pytest.mark.parametrize(
+    ("schema", "text", "valid"),
+    [
+        ({"type": "string", "maxLength": 3}, '\\"', True),
+        ({"type": "integer", "maximum": 9.5}, "10", False),
+        ({"type": "integer", "minimum": 0.5}, "0", False),
+        ({"type": "string", "pattern": "b"}, "zbz", True),
+        ({"type": "object", "properties": {"a": {"type": "integer"}}}, '"zz":1', True),
+        ({"properties": {"a": {"type": "integer"}}}, "7", True),
+        ({"type": "array", "prefixItems": [{"type": "integer"}, {"type": "integer"}]}, "[]", True),
+    ],
+)
+def test_generator_reaches_known_trouble_spots(schema: object, text: str, valid: bool) -> None:
+    for seed in range(5):
+        assert any(text in w.text and w.valid == valid for w in generate(schema, Oracle(schema), seed)), seed

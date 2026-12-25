@@ -55,6 +55,7 @@ function example(cell) {
 
 function renderAudit() {
   const text = $("schema").value;
+  $("schema").rows = Math.min(36, Math.max(14, text.split("\n").length + 1));
   const active = presets.find((p) => pretty(p.schema) === text);
   for (const b of $("presets").children) b.setAttribute("aria-pressed", b.dataset.id === active?.id);
   let schema;
@@ -70,7 +71,8 @@ function renderAudit() {
   const out = [];
   if (active) {
     out.push(el("p", {}, "Live run on ", el("code", {}, active.witness), `, which the schema makes ${active.oracle}:`));
-    out.push(el("table", {}, ...ENGINES.map((e) => row([e, active.engines[e].outcome], "td", 9))));
+    out.push(el("table", {}, ...ENGINES.map((e) => el("tr", {}, el("td", {}, e),
+      el("td", { className: { agrees: "ok", rejected: "drop" }[active.engines[e].outcome] ?? "bug" }, active.engines[e].outcome)))));
   }
   for (const r of audit(schema, matrix.cases, ENGINES)) {
     out.push(el("div", { className: "engine" },
@@ -176,36 +178,38 @@ function svg(tag, attrs, text) {
   return node;
 }
 function latencyChart() {
-  const [W, H, L, B, R] = [720, 300, 60, 40, 110];
+  const narrow = innerWidth < 600; // drawn near 1:1 on a phone, so the labels stay readable
+  const [W, H, L, B, R] = narrow ? [360, 300, 54, 36, 14] : [760, 320, 58, 40, 14];
   const x = (q) => L + ((W - L - R) * q) / 100;
   const y = (v) => H - B - ((H - B - 16) * (Math.log10(Math.max(v, 0.1)) + 1)) / 5;
   const root = svg("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Compile time by percentile for each engine, log scale" });
   for (const [v, label] of [[0.1, "0.1 ms"], [1, "1 ms"], [10, "10 ms"], [100, "100 ms"], [1000, "1 s"], [10000, "10 s"]])
     root.append(svg("line", { x1: L, x2: W - R, y1: y(v), y2: y(v), class: "axis" }), svg("text", { x: L - 8, y: y(v) + 4, "text-anchor": "end" }, label));
-  for (const q of [25, 50, 75, 100]) root.append(svg("text", { x: x(q), y: H - 18, "text-anchor": "middle" }, `p${q}`));
-  const dash = ["none", "7 4", "2 3"];
-  const ends = ENGINES.map((e) => y(benchmarks.engines[e].curve_ms.at(-1)));
-  const order = [...ends.keys()].sort((a, b) => ends[a] - ends[b]);
-  for (let i = 1; i < order.length; i++) ends[order[i]] = Math.max(ends[order[i]], ends[order[i - 1]] + 15);
+  for (const [q, anchor] of [[25, "middle"], [50, "middle"], [75, "middle"], [100, "end"]])
+    root.append(svg("text", { x: x(q), y: H - 14, "text-anchor": anchor }, `p${q}`));
   for (const [i, e] of ENGINES.entries()) {
-    const points = benchmarks.engines[e].curve_ms.map((v, k) => `${x((k + 1) * 5)},${y(v)}`).join(" ");
-    root.append(svg("polyline", { points, "stroke-dasharray": dash[i] }), svg("text", { x: W - R + 6, y: ends[i] + 4 }, e));
+    const curve = benchmarks.engines[e].curve_ms;
+    root.append(svg("polyline", { points: curve.map((v, k) => `${x((k + 1) * 5)},${y(v)}`).join(" "), "stroke-dasharray": ["none", "7 4", "2 3"][i] }),
+      svg("text", { x: x(50), y: y(curve[9]) - 10, "text-anchor": "end", class: "name" }, e));
   }
   return root;
 }
 const p = (...kids) => el("p", { className: "prose" }, ...kids);
 const list = (...items) => el("ul", { className: "prose" }, ...items.map((x) => el("li", {}, x)));
 const m = benchmarks.machine;
-const classes = ["SILENT_BUG_UNEXPECTED", "SILENT_DROP_DOCUMENTED", "DOCUMENTED_NARROWING"];
+const [BUG, DROP, NARROW] = ["SILENT_BUG_UNEXPECTED", "SILENT_DROP_DOCUMENTED", "DOCUMENTED_NARROWING"];
 const byClass = (kind, c) => ENGINES.map((e) => `${census.engines[e].census[kind].by_class_pct[c] ?? 0}%`);
 $("method").append(
   el("h2", {}, "How a result is decided"),
   p("Each document is judged by Python jsonschema and then driven through the engine twice: as real cl100k_base tokens checked against the engine's mask at every step, and as single bytes. A false accept needs the real mask to let the invalid document through. A false reject needs both paths to refuse the valid document in every key order. Where the specification is unclear, the oracle abstains."),
-  p(`Before any fuzzing, every engine had to agree with the oracle on 50 simple schemas. ${matrix.cases.length} harder cases were written by hand first.`),
+  p(`Before any fuzzing, every engine had to agree with the oracle on 50 simple schemas. The matrix holds ${matrix.cases.length} harder cases written by hand.`),
   el("h2", {}, "Public schemas affected, by cause"),
-  el("div", { className: "scroll" }, el("table", {}, row(["Share of compiled schemas tested", ...ENGINES], "th"),
-    ...classes.slice(0, 2).map((c) => row([`Accepts invalid: ${c}`, ...byClass("false_accept", c)])),
-    ...[classes[0], classes[2]].map((c) => row([`Refuses valid: ${c}`, ...byClass("false_reject", c)])))),
+  el("div", { className: "scroll" }, el("table", {}, row(["Share of schemas tested", ...ENGINES], "th"),
+    row(["Accepts invalid, undocumented", ...byClass("false_accept", BUG)]),
+    row(["Accepts invalid, documented", ...byClass("false_accept", DROP)]),
+    row(["Refuses valid, undocumented", ...byClass("false_reject", BUG)]),
+    row(["Refuses valid, documented", ...byClass("false_reject", NARROW)]))),
+  p("Undocumented losses are engine bugs. Documented ones are the engine working as its docs or source describe, and are still a hazard for your schema."),
   el("h2", {}, "Compile time"),
   latencyChart(),
   el("div", { className: "scroll" }, el("table", {}, row(["", ...ENGINES], "th"),
@@ -222,7 +226,7 @@ $("method").append(
       return x.compiled_size === null ? `none${stop}` : `${n(x.compiled_size)} in ${ms(x.ms)}${stop}`;
     })])))),
   el("h2", {}, "How far to trust the schema check"),
-  p("The first tab looks up known problems and does not run an engine. Scored against live results on the fuzzing schemas:"),
+  p("The first tab looks up known problems and does not run an engine. Scored against live runs on random schemas it was not tuned on:"),
   el("div", { className: "scroll" }, el("table", {}, row(["", ...ENGINES], "th"),
     row(["Problem schemas it flags", ...ENGINES.map((e) => `${analyzer[e].recall_pct}%`)]),
     row(["Clean schemas it passes", ...ENGINES.map((e) => `${analyzer[e].specificity_pct}%`)]))),

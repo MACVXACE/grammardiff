@@ -129,7 +129,7 @@ def unresolved_refs(schema: Any) -> set[str]:
     for ref in refs:
         try:
             resolver.lookup(ref)
-        except (ref_errors.Unresolvable, ValueError, LookupError):
+        except (ref_errors.Unresolvable, ValueError, LookupError, TypeError):
             missing.add(ref)
     return missing
 

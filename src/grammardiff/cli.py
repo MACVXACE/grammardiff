@@ -168,7 +168,7 @@ def cmd_fuzz(args: argparse.Namespace) -> int:
         with Worker(engine, Limits(compile_s=args.timeout, memory_mb=args.memory)) as worker:
             for i in range(args.count):
                 schema = SchemaFuzzer(args.seed + i).schema()
-                report = check(worker, schema, witnesses_for(schema, args.seed, 5, 8))
+                report = check(worker, schema, witnesses_for(schema, args.seed, 8, 8))
                 for f in report.findings:
                     if f.classification == c.SILENT_BUG_UNEXPECTED:
                         found += 1

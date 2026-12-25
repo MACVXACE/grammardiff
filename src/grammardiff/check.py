@@ -153,5 +153,5 @@ def check(worker: Worker, schema: Any, witnesses: list[Witness]) -> Report:
     return judge_run(worker, schema, witnesses, run)
 
 
-def witnesses_for(schema: Any, seed: int, n_valid: int = 8, n_invalid: int = 12) -> list[Witness]:
+def witnesses_for(schema: Any, seed: int, n_valid: int = 12, n_invalid: int = 12) -> list[Witness]:
     return generate(schema, Oracle(schema), seed, n_valid, n_invalid)

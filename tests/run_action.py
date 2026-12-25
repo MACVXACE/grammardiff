@@ -7,6 +7,7 @@ a bare environment: no virtualenv, no project folder, no caches. Exits with the 
 
 import io
 import os
+import platform
 import re
 import subprocess
 import sys
@@ -32,7 +33,7 @@ def main() -> int:
         with tarfile.open(fileobj=io.BytesIO(archive)) as tar:
             tar.extractall(source, filter="data")
         base = {"PATH": "/usr/bin:/bin", "HOME": folder, "TMPDIR": folder}
-        base |= {"GITHUB_ACTION_PATH": str(source), "RUNNER_TEMP": str(temp)}
+        base |= {"GITHUB_ACTION_PATH": str(source), "RUNNER_TEMP": str(temp), "RUNNER_OS": platform.system()}
         base |= {k: v for k, v in os.environ.items() if k in ("PIP_CACHE_DIR", "TIKTOKEN_CACHE_DIR")}
         for step in action["runs"]["steps"]:
             if "run" not in step:

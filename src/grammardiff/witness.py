@@ -9,6 +9,7 @@ from __future__ import annotations
 import copy
 import itertools
 import json
+import math
 import random
 import re
 from collections.abc import Callable, Iterator
@@ -218,6 +219,8 @@ class Generator:
         lo, hi = (lo if is_number(lo) else None), (hi if is_number(hi) else None)
         m = s.get("multipleOf")
         step = m if is_number(m) and m else 1
+        if kind == "integer":  # the integers nearest a fractional bound
+            lo, hi = (None if lo is None else math.ceil(lo)), (None if hi is None else math.floor(hi))
         near = [x for x in (lo, hi) if x is not None]
         options: list[Any] = [n + d for n in near for d in (0, 1, -1)] or [0, 1, -1, 7, -12, 1000]
         if kind == "number" and not is_number(m):
@@ -262,6 +265,8 @@ def mutations(schema: Any, value: Any, root: Any, depth: int = 0) -> Iterator[An
         for key, d in (("minimum", -1), ("maximum", 1), ("exclusiveMinimum", 0), ("exclusiveMaximum", 0)):
             if is_number(s.get(key)):
                 yield s[key] + d
+                yield math.ceil(s[key]) if "max" in key.lower() else math.floor(s[key])
+                yield s[key] + (1000 if "max" in key.lower() else -1000)
         if is_number(s.get("multipleOf")):
             yield from (value + 1, value + s["multipleOf"] / 2)
         if "type" in s:
@@ -303,6 +308,43 @@ def mutations(schema: Any, value: Any, root: Any, depth: int = 0) -> Iterator[An
     yield from (x for x in others if type(x) is not type(value))
 
 
+def stretches(schema: Any, value: Any, root: Any, depth: int = 0) -> Iterator[tuple[str, Any]]:
+    """Edits of a valid `value` that often stay valid but that engines tend to refuse, with a label."""
+    s = resolve(schema, root)
+    if not isinstance(s, dict) or depth > 6:
+        return
+    for key in ("allOf", "anyOf", "oneOf"):
+        for sub in s.get(key) or []:
+            yield from stretches(sub, value, root, depth + 1)
+    if isinstance(value, str) and not {"enum", "const", "format"} & set(s):
+        if "pattern" in s:
+            yield "context", f"z{value}z"
+        else:
+            yield from (("escape", ch + value[1:]) for ch in ('"', "\n", "\\"))
+    if is_number(value):
+        for key in ("minimum", "maximum", "multipleOf"):
+            if is_number(s.get(key)):
+                yield "bound", s[key]
+    if "type" not in s:
+        others: tuple[Any, ...] = (7, "zz", [])
+        yield from (("type", x) for x in others if type(x) is not type(value))
+    if isinstance(value, list):
+        yield from (("short", value[:n]) for n in range(min(len(value), 2)))
+        items = s.get("items", True)
+        prefix = s.get("prefixItems") or (items if isinstance(items, list) else [])
+        for i, x in enumerate(value[:4]):
+            sub = prefix[i] if i < len(prefix) else (True if isinstance(items, list) else items)
+            for label, new in stretches(sub, x, root, depth + 1):
+                yield label, [*value[:i], new, *value[i + 1 :]]
+    if isinstance(value, dict):
+        yield "extra", {**value, "zz": 1}
+        yield from (("omit", {a: b for a, b in value.items() if a != k}) for k in value)
+        props = s.get("properties") or {}
+        for k, x in value.items():
+            for label, new in stretches(props.get(k, s.get("additionalProperties", True)), x, root, depth + 1):
+                yield label, {**value, k: new}
+
+
 def _hit(pattern: str, key: str) -> bool:
     try:
         return re.search(pattern, key) is not None
@@ -318,7 +360,7 @@ def _finite(value: Any) -> bool:
         return False
 
 
-def generate(schema: Any, oracle: Oracle, seed: int, n_valid: int = 8, n_invalid: int = 12) -> list[Witness]:
+def generate(schema: Any, oracle: Oracle, seed: int, n_valid: int = 12, n_invalid: int = 12) -> list[Witness]:
     """Oracle-certified witnesses, deterministic for a given (schema, seed)."""
     rng = random.Random(f"{seed}:{dumps(schema)}")
     gen = Generator(schema, rng)
@@ -337,13 +379,29 @@ def generate(schema: Any, oracle: Oracle, seed: int, n_valid: int = 8, n_invalid
         elif verdict.status == "invalid":
             invalid[text] = Witness(text, False, verdict.keywords)
 
-    for i in range(n_valid * 5):
-        if len(valid) >= n_valid:
-            break
+    def propose(target: int) -> None:
+        for i in range(n_valid * 5):
+            if len(valid) >= target:
+                break
+            try:
+                consider(gen.value(schema, full=i % 4 == 0))
+            except (RecursionError, OverflowError, TypeError, AttributeError, KeyError):
+                continue  # odd schema shapes; a lost proposal is harmless
+
+    propose((n_valid + 1) // 2)
+    labelled: dict[str, list[Any]] = {}
+    for value in list(valid.values())[:3]:
         try:
-            consider(gen.value(schema, full=i % 4 == 0))
+            for label, new in itertools.islice(stretches(schema, value, schema), 200):
+                labelled.setdefault(label, []).append(new)
         except (RecursionError, OverflowError, TypeError, AttributeError, KeyError):
-            continue  # odd schema shapes; a lost proposal is harmless
+            continue
+    tiers: Iterator[tuple[Any, ...]] = itertools.zip_longest(*labelled.values(), fillvalue=...)
+    for tier in itertools.islice(tiers, 20):
+        for new in tier:
+            if new is not ...:
+                consider(new)
+    propose(n_valid)
     for value in [*list(valid.values())[:4], *SCALARS]:
         try:
             for mutant in itertools.islice(mutations(schema, value, schema), 100):

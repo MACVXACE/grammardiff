@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 import test from "node:test";
 import { chromium } from "playwright-core";
 
-const DOCS = fileURLToPath(new URL("../docs/", import.meta.url));
+const DOCS = process.env.DOCS ?? fileURLToPath(new URL("../docs/", import.meta.url));
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css" };
 const server = createServer(async (req, res) => {
   const path = req.url === "/" ? "index.html" : normalize(req.url).replace(/^[/.]+/, "");
@@ -72,6 +72,8 @@ for (const [name, viewport, colorScheme] of [
   await page.getByRole("tab", { name: "Results" }).press("ArrowRight");
   assert.ok(await page.locator("#method svg polyline").count() === 3);
   await fits("method");
+  const cut = await page.evaluate(() => [...document.querySelectorAll("#method .scroll")].filter((n) => n.scrollWidth > n.clientWidth + 1).length);
+  assert.equal(cut, 0, "a table on the method tab is cut off");
   assert.deepEqual(problems, []);
   assert.deepEqual(late, []);
   await page.close();

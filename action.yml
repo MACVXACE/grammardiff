@@ -27,7 +27,12 @@ runs:
         GD_PYTHON: ${{ steps.python.outputs.python-path }}
       run: |
         "$GD_PYTHON" -m venv "$RUNNER_TEMP/grammardiff"
-        "$RUNNER_TEMP/grammardiff/bin/pip" install --quiet "$GITHUB_ACTION_PATH[engines,pydantic]"
+        pip=("$RUNNER_TEMP/grammardiff/bin/pip" install --quiet --disable-pip-version-check)
+        # xgrammar needs torch, whose default Linux build brings several GB of CUDA libraries.
+        if [ "$RUNNER_OS" = "Linux" ]; then
+          "${pip[@]}" --index-url https://download.pytorch.org/whl/cpu torch
+        fi
+        "${pip[@]}" "$GITHUB_ACTION_PATH[engines,pydantic]"
     # Inputs reach the shell only through env, never by template expansion inside the script.
     - name: Check
       shell: bash

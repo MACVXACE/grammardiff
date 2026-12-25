@@ -7,11 +7,12 @@
 const MAPS = ["properties", "patternProperties", "$defs", "definitions", "dependentSchemas"];
 const LISTS = ["allOf", "anyOf", "oneOf", "prefixItems"];
 const SINGLES = ["items", "additionalItems", "additionalProperties", "unevaluatedProperties",
-  "unevaluatedItems", "propertyNames", "contains", "not", "if", "then", "else"];
+  "unevaluatedItems", "propertyNames", "contains"];
+const OPAQUE = ["not", "if", "then", "else"]; // engines handle or drop these whole, so do not look inside
 const NUMERIC = ["minimum", "maximum", "exclusiveMinimum", "exclusiveMaximum", "multipleOf"];
 const ANNOTATIONS = new Set(["title", "description", "default", "examples", "$comment", "$schema", "$id",
   "$defs", "definitions", "$anchor", "deprecated", "readOnly", "writeOnly"]);
-const COVERED = new Set([...MAPS, ...LISTS, ...SINGLES, ...NUMERIC, "type", "enum", "const", "required",
+const COVERED = new Set([...MAPS, ...LISTS, ...SINGLES, ...OPAQUE, ...NUMERIC, "type", "enum", "const", "required",
   "minItems", "maxItems", "uniqueItems", "minContains", "minLength", "maxLength", "pattern",
   "minProperties", "maxProperties", "dependentRequired", "$ref"]);
 
@@ -31,12 +32,22 @@ export function* subschemas(schema, path = "#") {
   for (const k of SINGLES) if (isObject(schema[k])) yield* subschemas(schema[k], `${path}/${k}`);
 }
 
+const fits = (s, v) => typeIs(s, jsonType(v)) || (jsonType(v) === "integer" && typeIs(s, "number"));
 const others = (s, ...skip) => Object.keys(s).filter((k) => !skip.includes(k) && !ANNOTATIONS.has(k));
 const nullable = (branch) => isObject(branch) && typeof branch.type === "string";
 
 // feature id (= matrix case id) -> does this subschema have it?
 const FEATURES = {
   "multipleOf-int": (s) => has(s, "multipleOf") && typeIs(s, "integer"),
+  "multipleOf-half-open": (s) => has(s, "multipleOf") && typeIs(s, "integer")
+    && (has(s, "minimum") || has(s, "exclusiveMinimum")) !== (has(s, "maximum") || has(s, "exclusiveMaximum")),
+  "integer-fractional-bound": (s) => typeIs(s, "integer")
+    && ["minimum", "maximum", "exclusiveMinimum", "exclusiveMaximum"].some((k) => has(s, k) && !Number.isInteger(s[k])),
+  "unsatisfiable-type": (s) => has(s, "type") && Array.isArray(s.enum) && !s.enum.some((v) => fits(s, v)),
+  "unsatisfiable-required": (s) => s.additionalProperties === false && !has(s, "patternProperties")
+    && Array.isArray(s.required) && s.required.some((r) => !has(s.properties ?? {}, r)),
+  "minProperties-optional": (s) => (s.minProperties > 0 || has(s, "maxProperties")) && s.additionalProperties !== false
+    && Object.keys(s.properties ?? {}).some((k) => !(s.required ?? []).includes(k)),
   "multipleOf-decimal": (s) => has(s, "multipleOf") && !typeIs(s, "integer"),
   "minimum": (s) => has(s, "minimum") && has(s, "type"),
   "maximum": (s) => has(s, "maximum") && has(s, "type"),
@@ -60,7 +71,7 @@ const FEATURES = {
   "ref-escaped-pointer": (s) => typeof s.$ref === "string" && s.$ref.includes("~"),
   "ref-anchor": (s) => typeof s.$ref === "string" && /^#[^/]/.test(s.$ref),
   "enum-type-conflict": (s) => Array.isArray(s.enum) && has(s, "type")
-    && s.enum.some((v) => !typeIs(s, jsonType(v)) && !(jsonType(v) === "integer" && typeIs(s, "number"))),
+    && s.enum.some((v) => !fits(s, v)),
   "enum-sibling-minLength": (s) => (has(s, "enum") || has(s, "const")) && others(s, "enum", "const", "type").length > 0,
   "const-object": (s) => [s.const, ...(Array.isArray(s.enum) ? s.enum : [])]
     .some((v) => isObject(v) && Object.keys(v).length > 1),
@@ -69,7 +80,8 @@ const FEATURES = {
     && s.pattern.startsWith("^") !== s.pattern.endsWith("$"),
   "pattern-alternation": (s) => typeof s.pattern === "string" && /^\^[^()]*\|[^()]*\$$/.test(s.pattern),
   "pattern-with-length": (s) => has(s, "pattern") && (has(s, "minLength") || has(s, "maxLength")),
-  "string-newline": (s) => typeIs(s, "string") && !has(s, "pattern") && (has(s, "minLength") || has(s, "maxLength")),
+  "string-newline": (s) => typeIs(s, "string") && !["pattern", "format", "enum", "const"].some((k) => has(s, k))
+    && (has(s, "minLength") || has(s, "maxLength")) && s.maxLength !== 0,
   "additionalProperties-default": (s) => has(s, "properties") && !has(s, "additionalProperties"),
   "additionalProperties-schema": (s) => has(s, "properties") && has(s, "additionalProperties") && s.additionalProperties !== false,
   "patternProperties": (s) => has(s, "patternProperties"),
