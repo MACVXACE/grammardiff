@@ -78,9 +78,7 @@ def main() -> None:
         warnings = os.pread(err, 20000, 0).decode(errors="replace")
         send({"phase": "compiled", "ok": True, "ms": ms, "warnings": warnings})
         for text in req["reach"]:
-            # With xgrammar's any_order option every order is equivalent, so one is enough.
-            search = not req["options"].get("any_order")
-            send({"phase": "reach", "text": _reach(engine, tok, compiled, json.loads(text), search)})
+            send({"phase": "reach", "text": _reach(engine, tok, compiled, json.loads(text), req["orders"])})
         for text in req["witnesses"]:
             row: dict[str, Any] = {"phase": "witness"}
             try:

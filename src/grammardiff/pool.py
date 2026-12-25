@@ -129,8 +129,12 @@ class Worker:
         witnesses: list[str],
         options: dict[str, Any] | None = None,
         reach: list[str] | None = None,
+        orders: bool = True,
     ) -> Run:
-        """Compile `schema`, drive `witnesses`, and search every key order for each of `reach`."""
+        """Compile `schema`, drive `witnesses`, and look for an accepted spelling of each of `reach`.
+
+        With `orders`, that search also covers every key order.
+        """
         if self.proc is None:
             try:
                 self._start()
@@ -142,6 +146,7 @@ class Worker:
             "schema": schema,
             "witnesses": witnesses,
             "reach": reach or [],
+            "orders": orders,
             "options": options or {},
             "repeats": self.limits.repeats,
         }

@@ -50,8 +50,10 @@ def test_bad_input_is_exit_2(work: Path, args: list[str]) -> None:
 
 
 def test_json_is_deterministic_and_sarif_is_valid(work: Path) -> None:
-    args = ["check", "lossy schema.json", "clean.json", "--json", "--sarif"]
+    (work / "refused.json").write_text('{"type":"integer","maximum":9.5}')  # xgrammar stamps the time on this error
+    args = ["check", "lossy schema.json", "refused.json", "clean.json", "--json", "--sarif"]
     first, second = (cli(*args, f"{n}.sarif", cwd=work) for n in "ab")
+    assert "cpp/json_schema_converter.cc" in first.stdout and not re.search(r"\d\d:\d\d:\d\d", first.stdout)
     assert first.stdout == second.stdout and json.loads(first.stdout)["files"]
     assert (work / "a.sarif").read_bytes() == (work / "b.sarif").read_bytes()
     log = json.loads((work / "a.sarif").read_text())

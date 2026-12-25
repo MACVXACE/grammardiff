@@ -22,6 +22,7 @@ RELAXED: dict[str, tuple[dict[str, Any], str]] = {
     "outlines-core": ({"max_recursion_depth": 5}, "recursion is documented as capped at depth 3"),
 }
 SPELLING_ONLY, UNDECIDED = "SPELLING_ONLY", "UNDECIDED"  # never reported as findings
+SPELLING_NOTE = "same value and order accepted in another spelling"
 ORDER_NOTE = "only the schema's own property order is generated"
 ORDER_UNDOCUMENTED = " (inherent to its regex output, but not stated in outlines-core's docs)"
 
@@ -65,32 +66,39 @@ def refused(row: dict[str, Any]) -> bool:
 
 
 def explain_rejects(worker: Worker, schema_text: str, witnesses: list[str]) -> list[tuple[str, str]]:
-    """Classify refused valid witnesses, with at most two extra compiles however many there are."""
-    if not witnesses:
-        return []
-
-    def search(options: dict[str, Any]) -> list[str | None]:
-        got = worker.run(schema_text, [], options, reach=witnesses).reached
-        return got + ["undecided"] * (len(witnesses) - len(got))  # the engine died part-way
-
-    default = search({})
+    """Classify refused valid witnesses, with at most three extra compiles however many there are."""
+    settled: dict[str, tuple[str, str]] = {}
     options, why = RELAXED.get(worker.engine, ({}, ""))
-    relevant = bool(options) and (worker.engine != "outlines-core" or '"$ref"' in schema_text)
-    relaxed = search(options) if relevant and None in default else [None] * len(witnesses)
-    out = []
-    for w, hit, loose in zip(witnesses, default, relaxed, strict=True):
-        if hit == "undecided" or (hit is None and loose == "undecided"):
-            out.append((UNDECIDED, "key-order search budget exhausted"))
+
+    def search(use: dict[str, Any], orders: bool) -> list[tuple[str, str | None]]:
+        texts = [w for w in witnesses if w not in settled]
+        got = worker.run(schema_text, [], use, reach=texts, orders=orders).reached if texts else []
+        return list(zip(texts, got + ["undecided"] * (len(texts) - len(got)), strict=True))  # it may have died
+
+    if worker.engine == "xgrammar":
+        # Its options lift both documented limits at once, which spares most key-order searches.
+        for w, hit in search({}, orders=False):
+            if hit and hit != "undecided":
+                settled[w] = (SPELLING_ONLY, SPELLING_NOTE)
+        for w, hit in search(options, orders=False):
+            if hit and hit != "undecided":
+                settled[w] = (c.DOCUMENTED_NARROWING, why)
+    for w, hit in search({}, orders=True):
+        if hit == "undecided":
+            settled[w] = (UNDECIDED, "key-order search budget exhausted")
         elif hit and dumps(plain(json.loads(hit))) == dumps(plain(json.loads(w))):
-            out.append((SPELLING_ONLY, "same value and order accepted in another spelling"))
+            settled[w] = (SPELLING_ONLY, SPELLING_NOTE)
         elif hit:
             extra = ORDER_UNDOCUMENTED if worker.engine == "outlines-core" else ""
-            out.append((c.DOCUMENTED_NARROWING, ORDER_NOTE + extra))
-        elif loose:
-            out.append((c.DOCUMENTED_NARROWING, why))
-        else:
-            out.append((c.SILENT_BUG_UNEXPECTED, "valid JSON refused in every key order"))
-    return out
+            settled[w] = (c.DOCUMENTED_NARROWING, ORDER_NOTE + extra)
+    if worker.engine == "outlines-core" and '"$ref"' in schema_text:
+        for w, hit in search(options, orders=True):
+            if hit == "undecided":
+                settled[w] = (UNDECIDED, "key-order search budget exhausted")
+            elif hit:
+                settled[w] = (c.DOCUMENTED_NARROWING, why)
+    bug = (c.SILENT_BUG_UNEXPECTED, "valid JSON refused in every key order")
+    return [settled.get(w, bug) for w in witnesses]
 
 
 def explain_accept(engine: str, schema: Any, witness: str, warnings: str) -> tuple[str, str]:

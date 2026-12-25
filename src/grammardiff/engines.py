@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import importlib.metadata
 import json
+import re
 from collections.abc import Callable
 from dataclasses import dataclass
 from typing import Any, Protocol
@@ -138,7 +139,8 @@ class XGrammar:
         try:
             return self.compiler.compile_json_schema(schema_text, **options)
         except (RuntimeError, ValueError) as e:
-            raise CompileError(str(e)) from e
+            # Drop the clock time and build path that xgrammar prefixes, so reports are reproducible.
+            raise CompileError(re.sub(r"\[\d\d:\d\d:\d\d\] \S*/cpp/", "cpp/", str(e))) from e
 
     def run(self, compiled: Any, ids: list[int], masked: bool) -> Step:
         m = self.lib.GrammarMatcher(compiled)
