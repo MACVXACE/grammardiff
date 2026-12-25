@@ -75,6 +75,8 @@ def test_diff(work: Path) -> None:
     r = cli("diff", "lossy schema.json", "-", "--target", "xgrammar,llguidance", cwd=work, stdin="[1,1]")
     assert "oracle: invalid uniqueItems" in r.stdout
     assert "REJECTED" in r.stdout and "SILENT_LOSS" in r.stdout
+    right = cli("diff", "lossy schema.json", "[1,2]", "--target", "xgrammar", "--strict", cwd=work)
+    assert right.returncode == 0 and "AGREES" in right.stdout
 
 
 def test_pydantic_model(work: Path) -> None:

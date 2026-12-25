@@ -9,7 +9,8 @@ from math import ceil
 from pathlib import Path
 from typing import Any
 
-from grammardiff.classify import keywords_used
+from root_causes import root_cause
+
 from grammardiff.engines import ENCODING, ENGINE_NAMES, dumps, engine_version
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -124,24 +125,27 @@ def benchmarks() -> Row:
 
 
 def findings() -> list[Row]:
-    known = json.loads((ROOT / "study/known_issues.json").read_text())
     out = []
     for e in ENGINE_NAMES:
-        groups: dict[tuple[Any, ...], list[Row]] = {}
+        groups: dict[str, list[Row]] = {}
+        rules = {}
         for r in load(f"minimal.{e}.jsonl"):
             if r["reproduced"]:
-                used = tuple(sorted(keywords_used(r["schema"])))
-                groups.setdefault((r["kind"], r["cause"], used), []).append(r)
-        for (kind, cause, used), rs in groups.items():
+                rule = root_cause(e, r["kind"], r["schema"], r["witness"])
+                key = rule.id if rule else f"unattributed-{r['kind']}"
+                rules[key] = rule
+                groups.setdefault(key, []).append(r)
+        for key, rs in groups.items():
             best = min(rs, key=lambda r: (len(dumps(r["schema"])) + len(r["witness"]), dumps(r["schema"])))
-            key = f"{e}|{kind}|{cause}|{' '.join(used)}"
+            rule = rules[key]
             out.append({
-                "key": key, "engine": e, "kind": kind, "cause": cause, "keywords": list(used),
+                "key": f"{e}/{key}", "engine": e, "kind": best["kind"],
+                "title": rule.title if rule else "Not attributed to a known cause",
+                "upstream": rule.upstream if rule else None,
                 "count": len(rs), "sources": sorted({r["source"] for r in rs}),
                 "schema": best["schema"], "witness": best["witness"], "violated": best["violated"],
-                "upstream": known.get(key),
             })  # fmt: skip
-    return sorted(out, key=lambda f: (f["engine"], f["kind"], -f["count"], f["key"]))
+    return sorted(out, key=lambda f: (ENGINE_NAMES.index(f["engine"]), f["kind"], -f["count"], f["key"]))
 
 
 def main() -> None:

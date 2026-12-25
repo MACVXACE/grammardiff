@@ -24,4 +24,5 @@ jobs:
       - run: mypy
       - run: python study/verify_results.py
       - run: pytest -q -n 3
-      - run: node --test web/*.test.mjs
+      - run: npm ci
+      - run: npm test

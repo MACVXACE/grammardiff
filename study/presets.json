@@ -1,0 +1,8 @@
+[
+{"id":"tool-call-tags","title":"Duplicate tags in a tool call","schema":{"type":"object","properties":{"title":{"type":"string"},"tags":{"type":"array","items":{"type":"string"},"minItems":1,"uniqueItems":true}},"required":["title","tags"],"additionalProperties":false},"witness":{"title":"a","tags":["x","x"]}},
+{"id":"status-enum","title":"Enum with a length rule beside it","schema":{"type":"object","properties":{"status":{"type":"string","enum":["n/a","open","closed"],"minLength":4}},"required":["status"],"additionalProperties":false},"witness":{"status":"n/a"}},
+{"id":"refund-if-then","title":"Refund that needs a reason","schema":{"type":"object","properties":{"action":{"type":"string","enum":["refund","hold"]},"reason":{"type":"string"}},"required":["action"],"additionalProperties":false,"if":{"properties":{"action":{"const":"refund"}}},"then":{"required":["reason"]}},"witness":{"action":"refund"}},
+{"id":"contact-any-of","title":"Contact with email or phone","schema":{"type":"object","properties":{"email":{"type":"string"},"phone":{"type":"string"}},"additionalProperties":false,"anyOf":[{"required":["email"]},{"required":["phone"]}]},"witness":{}},
+{"id":"amount-range","title":"Transfer amount with a ceiling","schema":{"type":"object","properties":{"amount":{"type":"integer","minimum":1,"maximum":500}},"required":["amount"],"additionalProperties":false},"witness":{"amount":9000}},
+{"id":"bounded-note","title":"Bounded note that contains a newline","schema":{"type":"object","properties":{"note":{"type":"string","maxLength":200}},"required":["note"],"additionalProperties":false},"witness":{"note":"line one\nline two"}}
+]

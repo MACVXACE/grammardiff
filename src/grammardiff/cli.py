@@ -23,6 +23,7 @@ from .pool import Limits, Worker
 from .witness import Witness
 
 SEED = 20261225
+UNSETTLED = ("undecided", "spelling_only", "tokenization_dependent")
 
 
 class UsageError(Exception):
@@ -109,6 +110,9 @@ def print_text(files: list[dict[str, Any]]) -> None:
             tested = f"{r['valid_tested']} valid, {r['invalid_tested']} invalid tried"
             detail = r["error"].strip().splitlines()[0][:100] if r["error"].strip() else tested
             print(f"  {r['engine']:14} {r['verdict']:12} {detail}")
+            if r["tokenization_dependent"]:
+                n = len(r["tokenization_dependent"])
+                print(f"      {n} valid documents refused in their usual tokens, though the grammar allows them")
             shown: set[tuple[str, str]] = set()
             for f in r["findings"]:
                 if (f["kind"], f["reason"]) in shown:
@@ -151,7 +155,11 @@ def cmd_diff(args: argparse.Namespace) -> int:
         raise UsageError("the oracle abstains on this document (see SPEC.md), so there is nothing to compare")
     if not args.json:
         print(f"oracle: {verdict.status} {' '.join(verdict.keywords)}".rstrip())
-    return emit(args, run_check(args, [Witness(dumps(value), verdict.status == "valid", verdict.keywords)]))
+    files = run_check(args, [Witness(dumps(value), verdict.status == "valid", verdict.keywords)])
+    for r in files[0]["engines"]:  # one document cannot earn SAFE, but a decided answer is not UNTESTED
+        if r["verdict"] == "UNTESTED" and not any(r[k] for k in UNSETTLED):
+            r["verdict"] = "AGREES"
+    return emit(args, files)
 
 
 def cmd_fuzz(args: argparse.Namespace) -> int:
