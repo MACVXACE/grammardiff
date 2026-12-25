@@ -7,6 +7,7 @@ import contextlib
 import importlib
 import json
 import sys
+import traceback
 from collections.abc import Iterator
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -28,6 +29,12 @@ UNSETTLED = ("undecided", "spelling_only", "tokenization_dependent")
 
 class UsageError(Exception):
     """Bad input: exit code 2."""
+
+
+def show(text: str) -> str:
+    """One printable line. File names and schemas may come from a stranger's pull request, and a CI
+    runner obeys output lines such as `::error::`."""
+    return "".join(ch if ch.isprintable() else ch.encode("unicode_escape").decode() for ch in text)
 
 
 def load_schemas(targets: list[str]) -> Iterator[tuple[str, Any]]:
@@ -81,7 +88,7 @@ def run_check(args: argparse.Namespace, witnesses: list[Witness] | None = None) 
         try:
             found = witnesses or witnesses_for(schema, args.seed, args.witnesses, args.witnesses)
         except ValueError as e:
-            raise UsageError(f"{uri}: {e}") from e
+            raise UsageError(f"{uri}: {str(e).splitlines()[0]}") from e
         schemas.append((uri, schema, found))
     limits = Limits(compile_s=args.timeout, memory_mb=args.memory)
 
@@ -105,11 +112,11 @@ def is_strict_failure(report: dict[str, Any]) -> bool:
 
 def print_text(files: list[dict[str, Any]]) -> None:
     for entry in files:
-        print(entry["uri"])
+        print(show(entry["uri"]))
         for r in entry["engines"]:
             tested = f"{r['valid_tested']} valid, {r['invalid_tested']} invalid tried"
             detail = r["error"].strip().splitlines()[0][:100] if r["error"].strip() else tested
-            print(f"  {r['engine']:14} {r['verdict']:12} {detail}")
+            print(f"  {r['engine']:14} {r['verdict']:12} {show(detail)}")
             if r["tokenization_dependent"]:
                 n = len(r["tokenization_dependent"])
                 print(f"      {n} valid documents refused in their usual tokens, though the grammar allows them")
@@ -119,7 +126,7 @@ def print_text(files: list[dict[str, Any]]) -> None:
                     continue
                 shown.add((f["kind"], f["reason"]))
                 verb = "accepts invalid" if f["kind"] == "false_accept" else "refuses valid"
-                print(f"      {verb}: {f['witness'][:120]}")
+                print(f"      {verb}: {show(f['witness'][:120])}")
                 print(f"      {c.CATEGORY[f['classification']]}, {f['classification']}: {f['reason']}")
 
 
@@ -152,7 +159,7 @@ def cmd_diff(args: argparse.Namespace) -> int:
         value = json.loads(text)
         verdict = Oracle(schema).judge(value)
     except ValueError as e:
-        raise UsageError(str(e)) from e
+        raise UsageError(str(e).splitlines()[0]) from e
     if verdict.status == "ambiguous":
         raise UsageError("the oracle abstains on this document (see SPEC.md), so there is nothing to compare")
     if not args.json:
@@ -187,17 +194,17 @@ def cmd_minimize(args: argparse.Namespace) -> int:
         value = json.loads(args.witness)
         verdict = Oracle(schema).judge(value)
     except ValueError as e:
-        raise UsageError(str(e)) from e
+        raise UsageError(str(e).splitlines()[0]) from e
     limits = Limits(compile_s=args.timeout, memory_mb=args.memory)
     with Worker(engine, limits) as worker, Worker(engine, limits, vocab=BYTES) as fast:
         report = check(worker, schema, [Witness(dumps(value), verdict.status == "valid", verdict.keywords)])
         if verdict.status == "ambiguous" or not report.findings:
             print(f"no finding to minimize: oracle {verdict.status}, engine {report.verdict}", file=sys.stderr)
-            return 1
+            return 2
         m = minimize(worker, schema, report.findings[0], args.budget, fast)
     if m is None:
         print("the finding did not reproduce", file=sys.stderr)
-        return 1
+        return 2
     out = {"schema": m.schema, "witness": m.witness, "kind": m.finding.kind, "cause": m.cause}
     out |= {"classification": m.finding.classification, "minimal": m.complete}
     print(json.dumps(out, indent=2, ensure_ascii=False))
@@ -245,11 +252,11 @@ def main() -> None:
     args = parser().parse_args()
     try:
         code = args.func(args)
-    except UsageError as e:
-        print(f"grammardiff: {e}", file=sys.stderr)
+    except (UsageError, OSError, RuntimeError) as e:  # RuntimeError: an engine worker would not start
+        print(f"grammardiff: {show(str(e).strip()[-1500:])}", file=sys.stderr)
         code = 2
-    except RuntimeError as e:  # an engine worker would not start
-        print(f"grammardiff: {e}", file=sys.stderr)
+    except Exception:  # noqa: BLE001  exit code 1 means a finding, so a fault of ours must not use it
+        traceback.print_exc()
         code = 2
     with contextlib.suppress(BrokenPipeError):
         sys.stdout.flush()

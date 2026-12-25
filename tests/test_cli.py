@@ -8,6 +8,7 @@ from typing import Any
 import pytest
 from jsonschema import Draft4Validator
 
+from grammardiff import cli as cli_module
 from grammardiff import sarif
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -40,13 +41,34 @@ def test_exit_codes(work: Path) -> None:
 @pytest.mark.parametrize(
     "args",
     [["check", "missing.json"], ["check", "clean.json", "--target", "nope"], ["check", "no_such_mod:Model"],
-     ["diff", "clean.json", "{not json"], ["check", "bad.json"], ["check", "notschema.json"]],
+     ["diff", "clean.json", "{not json"], ["check", "bad.json"], ["check", "notschema.json"],
+     ["check", "clean.json", "--target", "llguidance", "--sarif", "no/such/folder/x.sarif"]],
 )  # fmt: skip
 def test_bad_input_is_exit_2(work: Path, args: list[str]) -> None:
     (work / "bad.json").write_text("{")
     (work / "notschema.json").write_text('{"type": "nope"}')
     r = cli(*args, cwd=work)
     assert r.returncode == 2 and r.stderr.startswith("grammardiff: ") and "Traceback" not in r.stderr
+
+
+def test_hostile_names_cannot_issue_runner_commands(work: Path) -> None:
+    """A CI runner obeys output lines that start with `::`, and a pull request chooses its file names."""
+    name = "x\n::error::pwned \x1b[31m.json"
+    (work / name).write_text(json.dumps({**CLEAN, "\n::error::key": 1, "contains": {}}))
+    for r in (cli("check", name, cwd=work), cli("check", name + "\n::error::", cwd=work)):
+        assert "pwned" in r.stdout + r.stderr and "\x1b" not in r.stdout + r.stderr
+        assert not [x for x in (r.stdout + r.stderr).splitlines() if x.lstrip().startswith("::")]
+
+
+def test_internal_fault_is_exit_2(work: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    def broken(*_: Any) -> Any:
+        raise KeyError("ours")
+
+    monkeypatch.setattr(cli_module, "run_check", broken)
+    monkeypatch.setattr(sys, "argv", ["grammardiff", "check", "clean.json"])
+    with pytest.raises(SystemExit) as stop:
+        cli_module.main()
+    assert stop.value.code == 2
 
 
 def test_json_is_deterministic_and_sarif_is_valid(work: Path) -> None:
@@ -91,7 +113,7 @@ def test_minimize_and_fuzz(work: Path) -> None:
     r = cli("minimize", "lossy schema.json", "[5,1,5]", "--target", "xgrammar", cwd=work)
     assert json.loads(r.stdout)["schema"] == {"uniqueItems": True, "items": {}} or "uniqueItems" in r.stdout
     nothing = cli("minimize", "clean.json", '{"n":1}', "--target", "xgrammar", cwd=work)
-    assert nothing.returncode == 1 and "no finding" in nothing.stderr
+    assert nothing.returncode == 2 and "no finding" in nothing.stderr
     f = cli("fuzz", "--count", "40", "--target", "xgrammar", "--strict", cwd=work)
     assert f.returncode == 1 and all(json.loads(x)["schema"] for x in f.stdout.splitlines())
 

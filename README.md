@@ -35,7 +35,7 @@ grammardiff minimize schema.json '{"tags":["x","x"]}' --target xgrammar
 grammardiff fuzz --count 200                            # random schemas, prints undocumented losses
 ```
 
-Exit codes: 0 clean, 1 a finding under `--strict`, 2 bad input or a broken setup. `module:Model` imports that module, so only point it at code you trust.
+Exit codes: 0 clean, 1 a finding under `--strict`, 2 bad input or a broken setup. `--strict` also fails on `REJECTED`, `CRASH`, `TIMEOUT` and `UNTESTED`, since the schema was not shown to work. `module:Model` imports that module, so only point it at code you trust.
 
 | Verdict | Meaning |
 |---|---|
@@ -44,6 +44,7 @@ Exit codes: 0 clean, 1 a finding under `--strict`, 2 bad input or a broken setup
 | `REJECTED` | Refuses the schema with an error |
 | `CRASH`, `TIMEOUT` | Crashed, or passed the time or memory limit |
 | `UNTESTED` | No valid or no invalid document could be generated |
+| `AGREES` | `diff` only: the engine and the oracle agree on your document |
 
 Each finding also says what kind of problem it is:
 
