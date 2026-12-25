@@ -2,8 +2,15 @@
 
 import json
 import re
+import subprocess
+import sys
 from pathlib import Path
 from typing import Any
+
+import pytest
+import yaml
+
+from grammardiff import __version__
 
 ROOT = Path(__file__).resolve().parent.parent
 ENGINES = ("llguidance", "xgrammar", "outlines-core")
@@ -50,16 +57,27 @@ def test_readme_table_matches_results() -> None:
     assert not missing, "\n".join(missing)
 
 
-def test_readme_prose_numbers() -> None:
-    text = (ROOT / "README.md").read_text()
+@pytest.mark.parametrize("name", ["README.md", "CHANGELOG.md"])
+def test_prose_numbers(name: str) -> None:
+    text = (ROOT / name).read_text()
     census, matrix, analyzer = load("census"), load("matrix"), load("analyzer")
     allowed = {f"{census['engines'][ENGINES[0]]['census']['schemas']:,}", str(len(matrix["cases"]))}
     allowed.add(str(len(json.loads((ROOT / "tests/calibration.json").read_text()))))
     allowed |= {f"{analyzer[e][k]}%" for e in ENGINES for k in ("recall_pct", "specificity_pct")}
     allowed |= {f"{sum(census['engines'][e][s]['witnesses'] for e in ENGINES for s in ('census', 'fuzz')):,}"}
+    findings, claims = load("findings"), load("reverify")
+    allowed.add(f"{sum(c['claims'] for c in claims.values()):,}")
+    allowed.add(f"{sum(f['count'] for f in findings):,}")
+    allowed |= {str(len(findings)), str(sum(bool(f["upstream"]) for f in findings))}
+    allowed.add(f"{census['engines'][ENGINES[0]]['fuzz']['schemas']:,}")
+    refusals = [f for f in findings if f["engine"] == "outlines-core" and f["kind"] == "false_reject"]
+    allowed |= {str(sum(f["count"] for f in refusals)), str(max(f["count"] for f in refusals))}
+    allowed.add(f"{census['engines']['outlines-core']['census']['false_reject']['by_class_pct']['SILENT_BUG_UNEXPECTED']}%")
+    checked = subprocess.run([sys.executable, ROOT / "study/verify_results.py"], check=True, capture_output=True, text=True)
+    allowed.add(checked.stdout.split()[0])
     prose = re.sub(r"```.*?```|`[^`]*`|\(http[^)]*\)|^\|.*$", "", text, flags=re.DOTALL | re.MULTILINE)
     numbers = re.findall(r"(?<![\w.#-])\d[\d,]*(?:\.\d+)*%?(?![\w-])", prose)
-    fixed = {"0", "1", "2", "2.1.0", "2020", "10", "1.5", "2026", "3.11"}  # exit codes, versions, limits
+    fixed = {"0", "1", "2", "2.1.0", "2020", "10", "1.5", "2026", "3.11", __version__}  # exit codes, versions, limits
     fixed |= set(matrix["versions"].values())
     unknown = [n for n in numbers if n.rstrip(",") not in allowed | fixed]
     assert not unknown, unknown
@@ -91,3 +109,11 @@ def test_nothing_is_left_unattributed() -> None:
 
 def test_every_bug_claim_was_confirmed_independently() -> None:
     assert all(r["claims"] and r["claims"] == r["confirmed"] for r in load("reverify").values())
+
+
+def test_one_version_everywhere() -> None:
+    assert f'version = "{__version__}"' in (ROOT / "pyproject.toml").read_text()
+    assert yaml.safe_load((ROOT / "CITATION.cff").read_text())["version"] == __version__
+    assert f"## {__version__} (" in (ROOT / "CHANGELOG.md").read_text()
+    assert f"grammardiff {__version__}." in (ROOT / "docs/index.html").read_text()
+    assert f"grammardiff@v{__version__}'" in (ROOT / "README.md").read_text()

@@ -175,8 +175,9 @@ def verify_analyzer() -> None:
     said = raw("analyzer.jsonl")
     for e in ENGINES:
         seen = {"live_problem": 0, "flagged": 0, "live_clean": 0, "passed": 0}
-        for live, page in zip(raw(f"holdout.{e}.jsonl"), said, strict=True):
-            same(f"{e} held-out order", live["i"], page["i"])
+        rows = raw(f"holdout.{e}.jsonl")
+        same(f"{e} held-out order", [r["i"] for r in rows], [r["i"] for r in said])
+        for live, page in zip(rows, said, strict=True):
             quiet = page[e] in ("NO_KNOWN_ISSUE", "NARROWED")
             hurt = [f for f in live["findings"] if f["classification"] != "DOCUMENTED_NARROWING"]
             if live["verdict"] == "UNTESTED":

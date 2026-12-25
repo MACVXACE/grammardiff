@@ -18,10 +18,10 @@ tests/examples/tags.json
 
 ## Install
 
-From a clone (Python 3.11 or later):
+Python 3.11 or later:
 
 ```sh
-pip install '.[engines]'
+pip install 'grammardiff[engines] @ git+https://github.com/MACVXACE/grammardiff@v1.0.0'
 ```
 
 ## Use
@@ -59,11 +59,17 @@ Each finding also says what kind of problem it is:
 ### GitHub Action
 
 ```yaml
-- uses: MACVXACE/grammardiff@<commit>
+- uses: MACVXACE/grammardiff@v1
   with:
     schemas: schemas/
     sarif: grammardiff.sarif
+- uses: github/codeql-action/upload-sarif@v4   # optional, needs `security-events: write`
+  if: always()
+  with:
+    sarif_file: grammardiff.sarif
 ```
+
+The step fails on a finding. Its `exit-code` output tells a finding (1) from a broken setup (2).
 
 ## Results
 
@@ -86,7 +92,7 @@ The four loss rows are shares of the compiled schemas that could be tested. One 
 
 - llguidance accepted no invalid document. It refuses more schemas up front, which is the safer failure.
 - xgrammar compiles nearly everything. By default it documents refusing keys that `properties` does not list. The most common undocumented loss among the shrunk findings is strings with a length bound, which cannot contain escaped characters such as quotes or newlines.
-- outlines-core often hits the time limit on large schemas. Most of its shrunk refusals are extra keys that the schema allows ([#279](https://github.com/dottxt-ai/outlines-core/issues/279)).
+- outlines-core often hits the time limit on large schemas. The 73.82% is mostly one known gap: 553 of its 686 shrunk refusals are extra keys, or values that are not objects, beside `properties` ([#279](https://github.com/dottxt-ai/outlines-core/issues/279)).
 - No engine crashed.
 
 Every undocumented loss was re-checked by `study/standalone_check.py`, which uses only the engines' public APIs and two JSON Schema validators. A sample was then shrunk to small schemas and grouped by cause, in `results/findings.json`. Most causes already have an upstream issue or pull request, listed there.
@@ -95,7 +101,7 @@ Every undocumented loss was re-checked by `study/standalone_check.py`, which use
 
 ## Browser workbench
 
-`docs/` is a static page: check a schema against known problems, browse the conformance matrix, and read the method. It makes no network requests after loading. The schema check there is a lookup, not a live run.
+<https://macvxace.github.io/grammardiff/> is a static page: check a schema against known problems, browse the conformance matrix, and read the method. It makes no network requests after loading. The schema check there is a lookup, not a live run. On held-out random schemas it flagged 66.7% of llguidance problems, 96.0% for xgrammar and 97.5% for outlines-core.
 
 ## Limits
 

@@ -39,6 +39,7 @@ textarea { display: block; width: 100%; margin-top: .375rem; padding: .75rem; ba
 .engine h3 { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1rem; margin: 0; font-size: 1rem; }
 .engine ul { margin: .5rem 0 0; padding-left: 1.1rem; }
 .engine li { margin-bottom: .5rem; }
+footer { margin-top: 3rem; }
 .scroll { overflow-x: auto; }
 table { border-collapse: collapse; width: 100%; font-size: .875rem; font-variant-numeric: tabular-nums; }
 th, td { text-align: left; padding: .375rem .625rem; border-bottom: 1px solid var(--line); vertical-align: top; }

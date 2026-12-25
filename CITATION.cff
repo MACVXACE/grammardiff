@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: If you use grammardiff in your work, please cite it.
+title: "grammardiff: cross-engine differential checks for JSON Schema constrained decoding"
+type: software
+authors:
+  - name: MACVXACE
+version: 1.0.0
+date-released: "2026-12-25"
+license: MIT
+repository-code: https://github.com/MACVXACE/grammardiff
+url: https://macvxace.github.io/grammardiff/

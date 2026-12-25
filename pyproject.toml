@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "grammardiff"
-version = "0.1.0"
+version = "1.0.0"
 description = "Cross-engine differential checker for JSON Schema constrained decoding (llguidance, xgrammar, outlines-core)"
 requires-python = ">=3.11"
 license = "MIT"
@@ -15,6 +15,11 @@ dependencies = ["jsonschema>=4.23", "tiktoken>=0.7", "psutil>=5.9"]
 engines = ["llguidance==1.11.0", "xgrammar==0.2.9", "outlines-core==0.2.14"]
 pydantic = ["pydantic>=2"]
 dev = ["pytest>=8", "pytest-xdist>=3", "jsonschema-rs>=0.30", "mypy>=1.11", "ruff>=0.6", "pydantic>=2", "types-jsonschema", "pyyaml>=6", "types-psutil"]
+
+[project.urls]
+Homepage = "https://macvxace.github.io/grammardiff/"
+Repository = "https://github.com/MACVXACE/grammardiff"
+Changelog = "https://github.com/MACVXACE/grammardiff/blob/main/CHANGELOG.md"
 
 [project.scripts]
 grammardiff = "grammardiff.cli:main"
