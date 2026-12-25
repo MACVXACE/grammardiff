@@ -6,6 +6,7 @@ diagnostics survive even when this process does not.
 
 from __future__ import annotations
 
+import ctypes
 import json
 import os
 import statistics
@@ -43,7 +44,14 @@ def _reach(engine: Engine, tok: Tokenizer, compiled: Any, value: Any, any_order:
         return "undecided"
 
 
+def _no_core_dump() -> None:
+    """On Linux a crash took up to 2.4 s to write its core dump, long enough to look like a timeout."""
+    if sys.platform == "linux":
+        ctypes.CDLL(None).prctl(4, 0, 0, 0, 0)  # PR_SET_DUMPABLE
+
+
 def main() -> None:
+    _no_core_dump()
     name, errpath, vocab = sys.argv[1:4]
     out = os.fdopen(os.dup(1), "w", encoding="utf-8")
     err = os.open(errpath, os.O_RDWR | os.O_CREAT | os.O_TRUNC | os.O_APPEND)
