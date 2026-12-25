@@ -50,8 +50,9 @@ td.num, th.num { text-align: right; }
 .ok { color: var(--ok); }
 .refused, .narrow { color: var(--ink); }
 #grid td { vertical-align: middle; }
+#grid td.mono { overflow-wrap: anywhere; }
 #grid td button { width: 100%; text-align: left; background: none; border: 1px solid transparent; padding: .125rem .375rem;
-  cursor: pointer; white-space: nowrap; }
+   cursor: pointer; }
 #grid td button:hover { border-color: var(--line); }
 #grid td button[aria-pressed="true"] { border-color: var(--accent); background: var(--raised); }
 #grid td button.bug { font-weight: 600; }
@@ -63,7 +64,7 @@ td.num, th.num { text-align: right; }
   position: sticky; top: 1rem; }
 .detail h3 { margin: 0 0 .5rem; font-size: 1rem; }
 #findings td:nth-child(2) { min-width: 11rem; }
-#findings td.mono { overflow-wrap: anywhere; min-width: 14rem; }
+#findings td.mono { overflow-wrap: anywhere; min-width: 11rem; }
 svg { display: block; width: 100%; max-width: 760px; height: auto; margin-bottom: 1rem; }
 svg text { fill: var(--ink); font: 12px system-ui, sans-serif; }
 svg .name { font-weight: 600; paint-order: stroke; stroke: var(--bg); stroke-width: 5px; }
@@ -93,6 +94,6 @@ svg polyline { fill: none; stroke: var(--ink); stroke-width: 2; }
   table { font-size: .8125rem; }
   th, td { padding: .375rem .25rem; }
   #grid { table-layout: fixed; font-size: .75rem; }
-  #grid td.mono { font-size: .6875rem; overflow-wrap: anywhere; }
-  #grid td button { white-space: normal; padding: .125rem; }
+  #grid td.mono { font-size: .6875rem; }
+  #grid td button { padding: .125rem; }
 }
