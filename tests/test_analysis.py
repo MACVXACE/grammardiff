@@ -89,6 +89,17 @@ def test_minimizer_shrinks_and_keeps_the_cause(xg: Worker) -> None:
     assert reproduce(xg, m.schema, json.loads(m.witness), finding, "enum")
 
 
+def test_minimizer_sees_through_references(xg: Worker) -> None:
+    schema = {"$defs": {"T": {"type": "string", "enum": ["a"], "minLength": 2}}, "items": {"$ref": "#/$defs/T"}}
+    m = minimize(xg, {"type": "array", **schema}, one(xg, {"type": "array", **schema}, ["a"], False).findings[0])
+    assert m and m.cause == "enum" and "$ref" not in dumps(m.schema)
+
+
+def test_abstention_after_a_documented_drop_is_not_a_bug(xg: Worker) -> None:
+    f = one(xg, {"type": "string", "maxLength": 4, "format": "email"}, "r@exa", False).findings[0]
+    assert f.classification == c.SILENT_DROP_DOCUMENTED
+
+
 def test_minimizer_refuses_what_does_not_reproduce(xg: Worker) -> None:
     finding = one(xg, UNIQUE, [1, 1], False).findings[0]
     assert minimize(xg, {"type": "array"}, finding) is None

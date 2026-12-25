@@ -97,7 +97,8 @@ def explain_accept(engine: str, schema: Any, witness: str, warnings: str) -> tup
     weak, dropped = c.weaken(engine, schema, warnings)
     if weak != schema:
         try:
-            if Oracle(weak).judge(json.loads(witness)).status == "valid":
+            # "Ambiguous" also counts: the violation is no longer certain, so do not call it a bug.
+            if Oracle(weak).judge(json.loads(witness)).status != "invalid":
                 return c.SILENT_DROP_DOCUMENTED, "ignored by the engine: " + ", ".join(dropped)
         except ValueError:
             pass

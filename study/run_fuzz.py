@@ -36,7 +36,8 @@ def main() -> None:
                 row: dict[str, Any] = {"i": i, **{x: report[x] for x in keep}}
                 row["error"] = report["error"][:160]
                 row["tokenization_dependent"] = report["tokenization_dependent"]
-                row["mask_leaks"] = report["mask_leaks"]
+                for key in ("mask_leaks", "spelling_only", "undecided"):
+                    row[key] = report[key]
                 row["findings"] = [
                     {x: f[x] for x in ("kind", "classification", "keywords", "witness")}
                     for f in report["findings"]

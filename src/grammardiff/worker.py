@@ -13,7 +13,7 @@ import sys
 import time
 from typing import Any
 
-from .engines import ADAPTERS, CompileError, Engine, Step, Tokenizer
+from .engines import ADAPTERS, CompileError, Engine, Tokenizer
 from .witness import Undecided, reachable
 
 
@@ -31,18 +31,14 @@ def _timed_compile(
     return compiled, statistics.median(times)
 
 
-def _reach(engine: Engine, tok: Tokenizer, compiled: Any, value: Any) -> str | None:
+def _reach(engine: Engine, tok: Tokenizer, compiled: Any, value: Any, any_order: bool) -> str | None:
     """An accepted text for `value`, "undecided", or None when no key order works."""
 
-    def step(text: str) -> Step:
-        return engine.run(compiled, tok.single_bytes(text), masked=False)
-
-    def prefix_ok(text: str) -> bool:
-        s = step(text)
-        return s.accepted or s.rejected_at == s.tokens  # refused only at EOS
+    def advance(state: Any, text: str) -> Any | None:
+        return engine.advance(state, tok.single_bytes(text))
 
     try:
-        return reachable(value, prefix_ok, lambda t: step(t).accepted)
+        return reachable(value, engine.start(compiled), advance, engine.at_end, any_order)
     except Undecided:
         return "undecided"
 
@@ -82,7 +78,9 @@ def main() -> None:
         warnings = os.pread(err, 20000, 0).decode(errors="replace")
         send({"phase": "compiled", "ok": True, "ms": ms, "warnings": warnings})
         for text in req["reach"]:
-            send({"phase": "reach", "text": _reach(engine, tok, compiled, json.loads(text))})
+            # With xgrammar's any_order option every order is equivalent, so one is enough.
+            search = not req["options"].get("any_order")
+            send({"phase": "reach", "text": _reach(engine, tok, compiled, json.loads(text), search)})
         for text in req["witnesses"]:
             row: dict[str, Any] = {"phase": "witness"}
             try:

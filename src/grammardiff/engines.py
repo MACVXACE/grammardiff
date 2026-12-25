@@ -39,6 +39,11 @@ class Engine(Protocol):
     def compile(self, schema_text: str, options: dict[str, Any]) -> Any: ...
     def run(self, compiled: Any, ids: list[int], masked: bool) -> Step: ...
 
+    # Immutable cursor over the grammar's language, for searches that branch from a shared prefix.
+    def start(self, compiled: Any) -> Any: ...
+    def advance(self, state: Any, ids: list[int]) -> Any | None: ...
+    def at_end(self, state: Any) -> bool: ...
+
 
 class CompileError(Exception):
     """The engine reported an error instead of producing a grammar."""
@@ -101,6 +106,16 @@ class LLGuidance:
                 return Step(False, len(ids), i, masked and allowed and not consumed)
         return Step(True, len(ids), None)
 
+    def start(self, compiled: Any) -> Any:
+        return compiled.deep_copy()
+
+    def advance(self, state: Any, ids: list[int]) -> Any | None:
+        m = state.deep_copy()
+        return m if m.consume_tokens(ids) else None
+
+    def at_end(self, state: Any) -> bool:
+        return bool(state.deep_copy().consume_token(self.eos))
+
 
 class XGrammar:
     name = "xgrammar"
@@ -138,6 +153,16 @@ class XGrammar:
                 return Step(False, len(ids), i, masked and allowed and not consumed)
         return Step(bool(m.is_terminated()), len(ids), None if m.is_terminated() else len(ids))
 
+    def start(self, compiled: Any) -> Any:
+        return self.lib.GrammarMatcher(compiled)
+
+    def advance(self, state: Any, ids: list[int]) -> Any | None:
+        m = state.fork()
+        return m if all(m.accept_token(t) for t in ids) else None
+
+    def at_end(self, state: Any) -> bool:
+        return bool(state.fork().accept_token(self.eos))
+
 
 class OutlinesCore:
     name = "outlines-core"
@@ -167,6 +192,20 @@ class OutlinesCore:
             state = nxt
         final = bool(compiled.is_final_state(state))
         return Step(final, len(ids), None if final else len(ids))
+
+    def start(self, compiled: Any) -> Any:
+        return compiled, compiled.get_initial_state()
+
+    def advance(self, state: Any, ids: list[int]) -> Any | None:
+        index, at = state
+        for t in ids:
+            at = index.get_next_state(at, t)
+            if at is None:
+                return None
+        return index, at
+
+    def at_end(self, state: Any) -> bool:
+        return bool(state[0].is_final_state(state[1]))
 
 
 ADAPTERS: dict[str, Callable[[Tokenizer], Engine]] = {

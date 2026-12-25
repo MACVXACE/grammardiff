@@ -384,49 +384,59 @@ class Undecided(Exception):
     """The search budget ran out before the question was settled."""
 
 
-def reachable(value: Any, prefix_ok: Callable[[str], bool], complete: Callable[[str], bool]) -> str | None:
+def reachable(
+    value: Any,
+    start: Any,
+    advance: Callable[[Any, str], Any | None],
+    at_end: Callable[[Any], bool],
+    any_order: bool = True,
+) -> str | None:
     """A text for `value` that the engine accepts, over *every* key order, or None if there is none.
 
-    Depth-first over key orders, abandoning a branch as soon as the engine refuses its prefix. The
+    `advance(state, text)` returns the state after `text`, or None if the engine refuses it. The
+    search is depth-first over key orders and abandons a branch as soon as its prefix is refused. The
     original order is explored first, so the result is reordered only when it has to be. This is
     exhaustive; a fixed cap on permutations would misreport property-order limits as bugs.
     """
     for text in same_order_spellings(value):
-        if complete(text):
+        state = advance(start, text)
+        if state is not None and at_end(state):
             return text
+    if not any_order:
+        return None
     left = SEARCH_BUDGET
+    Path = tuple[Any, str]  # engine state, text so far
 
-    def ok(text: str) -> bool:
+    def step(at: Path, text: str) -> Path | None:
         nonlocal left
         left -= 1
         if left < 0:
             raise Undecided
-        return prefix_ok(text)
+        state = advance(at[0], text)
+        return None if state is None else (state, at[1] + text)
 
-    def members(prefix: str, rest: dict[str, Any], sep: str) -> Iterator[str]:
-        if not rest and ok(prefix + "}"):
-            yield prefix + "}"
+    def members(at: Path, rest: dict[str, Any], sep: str) -> Iterator[Path]:
+        if not rest and (end := step(at, "}")):
+            yield end
         for k, v in rest.items():
-            head = f"{prefix}{sep}{dumps(k)}:"
-            if ok(head):
+            if head := step(at, f"{sep}{dumps(k)}:"):
                 others = {a: b for a, b in rest.items() if a != k}
                 for longer in extend(head, v):
                     yield from members(longer, others, ",")
 
-    def items(prefix: str, rest: list[Any], sep: str) -> Iterator[str]:
+    def items(at: Path, rest: list[Any], sep: str) -> Iterator[Path]:
         if not rest:
-            if ok(prefix + "]"):
-                yield prefix + "]"
-            return
-        for longer in extend(prefix + sep, rest[0]):
-            yield from items(longer, rest[1:], ",")
+            if end := step(at, "]"):
+                yield end
+        elif head := step(at, sep) if sep else at:
+            for longer in extend(head, rest[0]):
+                yield from items(longer, rest[1:], ",")
 
-    def extend(prefix: str, v: Any) -> Iterator[str]:
-        if isinstance(v, dict):
-            yield from members(prefix + "{", v, "")
-        elif isinstance(v, list):
-            yield from items(prefix + "[", v, "")
+    def extend(at: Path, v: Any) -> Iterator[Path]:
+        if isinstance(v, (dict, list)):
+            if head := step(at, "{" if isinstance(v, dict) else "["):
+                yield from members(head, v, "") if isinstance(v, dict) else items(head, v, "")
         else:
-            yield from (prefix + t for t in same_order_spellings(v) if ok(prefix + t))
+            yield from (end for t in same_order_spellings(v) if (end := step(at, t)))
 
-    return next((t for t in extend("", value) if complete(t)), None)
+    return next((text for state, text in extend((start, ""), value) if at_end(state)), None)

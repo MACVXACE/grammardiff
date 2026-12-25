@@ -4,6 +4,7 @@ from typing import Any
 
 import pytest
 
+from grammardiff.engines import ADAPTERS, BYTES, ENGINE_NAMES, Tokenizer
 from grammardiff.oracle import Oracle
 from grammardiff.witness import Undecided, generate, reachable
 
@@ -57,15 +58,40 @@ def test_oracle_rejects_bad_schema() -> None:
         Oracle({"type": "nope"})
 
 
+def language(*texts: str) -> tuple[str, Any, Any]:
+    """A toy engine accepting exactly `texts`; its state is the text consumed so far."""
+    return (
+        "",
+        lambda at, t: at + t if any(x.startswith(at + t) for x in texts) else None,
+        lambda at: at in texts,
+    )
+
+
 def test_reachable_is_exhaustive_over_key_orders() -> None:
     value = {k: i for i, k in enumerate("abcdefg")}  # 5040 orders
     target = json.dumps(dict(reversed(value.items())), separators=(",", ":"))
-    assert reachable(value, target.startswith, target.__eq__) == target
-    assert reachable(value, '{"g":6,"x"'.startswith, lambda t: False) is None
+    assert reachable(value, *language(target)) == target
+    assert reachable(value, *language(target[:-1] + ',"x":1}')) is None
 
 
 def test_reachable_prefers_the_original_order_and_abstains_on_budget() -> None:
     value = {"b": 1.0, "a": ["\u00e9", {"d": 1, "c": 2}]}
-    assert reachable(value, lambda t: True, lambda t: True) == '{"b":1.0,"a":["\u00e9",{"d":1,"c":2}]}'
+    anything: tuple[Any, Any, Any] = ("", lambda at, t: at + t, lambda at: True)
+    assert reachable(value, *anything) == '{"b":1.0,"a":["\u00e9",{"d":1,"c":2}]}'
     with pytest.raises(Undecided):
-        reachable({str(i): i for i in range(9)}, lambda t: True, lambda t: False)
+        reachable({str(i): i for i in range(9)}, "", lambda at, t: at + t, lambda at: False)
+
+
+@pytest.mark.parametrize("engine", ENGINE_NAMES)
+def test_cursor_agrees_with_the_byte_path(engine: str) -> None:
+    """The incremental cursor must describe the same language as `run`."""
+    tok = Tokenizer(BYTES)
+    drv = ADAPTERS[engine](tok)
+    schema = '{"type":"object","properties":{"a":{"type":"integer"},"b":{"enum":["x","xy"]}},"required":["a"]}'
+    compiled = drv.compile(schema, {})
+    for text in ('{"a":1}', '{"a":1,"b":"xy"}', '{"b":"x","a":1}', '{"a":1', '{"a":"1"}', "{}", '{"a":12,"b":"x"}'):
+        state = drv.start(compiled)
+        for ch in text:  # one step at a time, so forking is exercised
+            state = state if state is None else drv.advance(state, tok.single_bytes(ch))
+        got = state is not None and drv.at_end(state)
+        assert got == drv.run(compiled, tok.single_bytes(text), masked=False).accepted, text

@@ -15,10 +15,13 @@ from dataclasses import dataclass, replace
 from typing import Any
 
 from .check import Finding, accepted, explain_accept, explain_rejects, refused
-from .classify import keywords_used, remove_keyword
+from .classify import LISTS, MAPS, SINGLES, keywords_used, remove_keyword
 from .engines import dumps
 from .oracle import Oracle
 from .pool import Worker
+from .witness import resolve
+
+CONTAINERS = frozenset({*MAPS, *LISTS, *SINGLES, "$ref"})
 
 
 @dataclass(frozen=True)
@@ -50,7 +53,8 @@ def is_cause(worker: Worker, schema: Any, value: Any, kind: str, keyword: str) -
 
 
 def find_cause(worker: Worker, schema: Any, value: Any, kind: str) -> str | None:
-    for k in sorted(keywords_used(schema)):
+    """Try leaf keywords first: removing a container "fixes" whatever is broken inside it."""
+    for k in sorted(keywords_used(schema), key=lambda k: (k in CONTAINERS, k)):
         if is_cause(worker, schema, value, kind, k):
             return k
     return None
@@ -122,6 +126,11 @@ def _descend(schema: Any, value: Any) -> Iterator[tuple[Any, Any]]:
     """Replace the pair by one child schema and the matching child of the witness."""
     if not isinstance(schema, dict):
         return
+    if "$ref" in schema:
+        inlined = resolve(schema, schema)
+        if isinstance(inlined, dict):
+            yield {k: v for k, v in inlined.items() if k not in ("$defs", "definitions")}, value
+        yield inlined, value
     shared = {k: schema[k] for k in ("$schema", "$defs", "definitions") if k in schema}
     children: list[tuple[Any, Any]] = []
     if isinstance(value, dict):
