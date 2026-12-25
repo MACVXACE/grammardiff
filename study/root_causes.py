@@ -116,7 +116,7 @@ RULES = [
          lambda s, w: unanchored(s)),
     Rule("prefix-items-required", O, REJECT, "Arrays shorter or longer than prefixItems are refused", "",
          lambda s, w: "prefixItems" in s),
-    Rule("object-narrowed", O, REJECT, "Extra keys and non-object values are refused beside properties", "#279, #135",
+    Rule("object-narrowed", O, REJECT, "Extra keys and non-object values are refused beside properties", "#279, #150, #135",
          lambda s, w: "properties" in s),
     Rule("empty-schema-depth", O, REJECT, "An empty schema refuses values nested more than three levels", "",
          lambda s, w: nesting(json.loads(w)) > 3),

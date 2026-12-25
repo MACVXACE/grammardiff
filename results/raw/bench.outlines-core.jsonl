@@ -1,0 +1,265 @@
+{"id": "bench/Github_hard/o54559", "set": "recheck", "status": "timeout", "ms": null, "error": "[compile] exceeded 10s"}
+{"id": "bench/Github_easy/o10318", "set": "recheck", "status": "timeout", "ms": null, "error": "[compile] exceeded 10s"}
+{"id": "bench/Github_medium/o65485", "set": "recheck", "status": "timeout", "ms": null, "error": "[compile] exceeded 10s"}
+{"id": "bench/Kubernetes/kb_862_Normalized", "set": "recheck", "status": "ok", "ms": 7786.133916990366, "error": ""}
+{"id": "bench/Github_hard/o77367", "set": "recheck", "status": "timeout", "ms": null, "error": "[compile] exceeded 10s"}
+{"id": "bench/Github_hard/o5347", "set": "recheck", "status": "ok", "ms": 4515.34508401528, "error": ""}
+{"id": "bench/Github_hard/o69970", "set": "recheck", "status": "timeout", "ms": null, "error": "[compile] exceeded 10s"}
+{"id": "bench/JsonSchemaStore/bxci", "set": "recheck", "status": "timeout", "ms": null, "error": "[compile] exceeded 10s"}
+{"id": "bench/WashingtonPost/wp_36_Normalized", "set": "recheck", "status": "timeout", "ms": null, "error": "[compile] exceeded 10s"}
+{"id": "bench/Github_medium/o227", "set": "recheck", "status": "timeout", "ms": null, "error": "[compile] exceeded 10s"}
+{"id": "bench/Github_trivial/o48162", "set": "recheck", "status": "timeout", "ms": null, "error": "[compile] exceeded 10s"}
+{"id": "mcp/ResourceLink", "set": "recheck", "status": "timeout", "ms": null, "error": "[compile] exceeded 10s"}
+{"id": "bench/Github_ultra/o57878", "set": "recheck", "status": "oom", "ms": null, "error": "[compile] exceeded 1500 MB resident memory"}
+{"id": "bench/Snowplow/sp_199_Normalized", "set": "recheck", "status": "oom", "ms": null, "error": "[compile] exceeded 1500 MB resident memory"}
+{"id": "bench/Github_hard/o5413", "set": "recheck", "status": "timeout", "ms": null, "error": "[compile] exceeded 10s"}
+{"id": "bench/JsonSchemaStore/ruleset_schema", "set": "recheck", "status": "oom", "ms": null, "error": "[compile] exceeded 1500 MB resident memory"}
+{"id": "bench/Github_medium/o42560", "set": "recheck", "status": "timeout", "ms": null, "error": "[compile] exceeded 10s"}
+{"id": "bench/Github_medium/o6214", "set": "recheck", "status": "timeout", "ms": null, "error": "[compile] exceeded 10s"}
+{"id": "bench/Github_hard/o26690", "set": "recheck", "status": "timeout", "ms": null, "error": "[compile] exceeded 10s"}
+{"id": "bench/Snowplow/sp_287_Normalized", "set": "recheck", "status": "oom", "ms": null, "error": "[compile] exceeded 1500 MB resident memory"}
+{"id": "bench/Snowplow/sp_381_Normalized", "set": "recheck", "status": "oom", "ms": null, "error": "[compile] exceeded 1500 MB resident memory"}
+{"id": "schemastore/.cryproj (generic)", "set": "recheck", "status": "timeout", "ms": null, "error": "[compile] exceeded 10s"}
+{"id": "bench/Github_easy/o68826", "set": "recheck", "status": "timeout", "ms": null, "error": "[compile] exceeded 10s"}
+{"id": "bench/Kubernetes/kb_196_Normalized", "set": "recheck", "status": "ok", "ms": 8162.5169169856235, "error": ""}
+{"id": "bench/Kubernetes/kb_1087_Normalized", "set": "sample", "status": "ok", "ms": 43.12341701006517, "bytes": 640}
+{"id": "bench/Glaiveai2K/calculate_area_c4be2be4", "set": "sample", "status": "ok", "ms": 81.60450001014397, "bytes": 632}
+{"id": "bench/Github_medium/o78964", "set": "sample", "status": "rejected", "ms": 0.07666699821129441, "bytes": 1699}
+{"id": "bench/Github_hard/o73917", "set": "sample", "status": "ok", "ms": 1030.6934999825899, "bytes": 6196}
+{"id": "bench/Github_hard/o54559", "set": "sample", "status": "oom", "ms": null, "bytes": 2142}
+{"id": "bench/Glaiveai2K/create_invoice_3c3e89cd", "set": "sample", "status": "ok", "ms": 100.4173340043053, "bytes": 457}
+{"id": "bench/Glaiveai2K/generate_random_password_def83a6c", "set": "sample", "status": "ok", "ms": 65.1888339780271, "bytes": 491}
+{"id": "mcp/ListResourcesRequest", "set": "sample", "status": "ok", "ms": 34.06283300137147, "bytes": 59379}
+{"id": "bench/Github_medium/o82311", "set": "sample", "status": "ok", "ms": 584.56712498446, "bytes": 703}
+{"id": "bench/Kubernetes/kb_157_Normalized", "set": "sample", "status": "ok", "ms": 43.91354197287001, "bytes": 577}
+{"id": "bench/Github_hard/o41500", "set": "sample", "status": "ok", "ms": 248.67883400293067, "bytes": 1366}
+{"id": "bench/Github_trivial/o12240", "set": "sample", "status": "ok", "ms": 17.50937500037253, "bytes": 178}
+{"id": "bench/Glaiveai2K/book_hotel_8f40c25f", "set": "sample", "status": "ok", "ms": 131.93000000319444, "bytes": 496}
+{"id": "bench/Github_medium/o54973", "set": "sample", "status": "ok", "ms": 294.75516598904505, "bytes": 2726}
+{"id": "bench/Github_easy/o80825", "set": "sample", "status": "ok", "ms": 34.327250003116205, "bytes": 422}
+{"id": "mcp/JSONRPCResponse", "set": "sample", "status": "ok", "ms": 3740.9725000034086, "bytes": 59374}
+{"id": "bench/Github_easy/o10318", "set": "sample", "status": "oom", "ms": null, "bytes": 224}
+{"id": "schemastore/license-report-config.json", "set": "sample", "status": "ok", "ms": 3804.6893339778762, "bytes": 1897}
+{"id": "bench/Github_medium/o7633", "set": "sample", "status": "ok", "ms": 1210.9022499935236, "bytes": 916}
+{"id": "bench/Glaiveai2K/generate_invoice_d09ef3a2", "set": "sample", "status": "ok", "ms": 102.61475000879727, "bytes": 531}
+{"id": "bench/Github_easy/o83269", "set": "sample", "status": "ok", "ms": 57.48499999754131, "bytes": 277}
+{"id": "bench/WashingtonPost/wp_7_Normalized", "set": "sample", "status": "rejected", "ms": 2.87145801121369, "bytes": 63572}
+{"id": "schemastore/pnpm Workspace (pnpm-workspace.yaml)", "set": "sample", "status": "rejected", "ms": 0.26612498913891613, "bytes": 82190}
+{"id": "bench/Kubernetes/kb_845_Normalized", "set": "sample", "status": "ok", "ms": 108.20295801386237, "bytes": 1158}
+{"id": "mcp/SubscribeRequest", "set": "sample", "status": "ok", "ms": 1440.6493749993388, "bytes": 59375}
+{"id": "bench/Github_easy/o12624", "set": "sample", "status": "ok", "ms": 426.3431660074275, "bytes": 657}
+{"id": "bench/Github_medium/o65485", "set": "sample", "status": "timeout", "ms": null, "bytes": 1498}
+{"id": "bench/Github_medium/o48116", "set": "sample", "status": "ok", "ms": 38.6446249904111, "bytes": 808}
+{"id": "bench/Github_easy/o39445", "set": "sample", "status": "ok", "ms": 56.72166700242087, "bytes": 635}
+{"id": "bench/Github_medium/o31089", "set": "sample", "status": "ok", "ms": 326.06491597834975, "bytes": 1513}
+{"id": "schemastore/sarif-2.0.0.json", "set": "sample", "status": "rejected", "ms": 0.21166697843000293, "bytes": 45695}
+{"id": "bench/Kubernetes/kb_862_Normalized", "set": "sample", "status": "ok", "ms": 7769.507624994731, "bytes": 19966}
+{"id": "schemastore/value-add-transformer.yaml", "set": "sample", "status": "ok", "ms": 2319.762291997904, "bytes": 2829}
+{"id": "openapi/patch /repos/{owner}/{repo}/labels/{name}", "set": "sample", "status": "ok", "ms": 53.642791986931115, "bytes": 1004}
+{"id": "schemastore/ArchitectFX", "set": "sample", "status": "rejected", "ms": 0.04416698357090354, "bytes": 2290}
+{"id": "bench/Github_hard/o76582", "set": "sample", "status": "rejected", "ms": 0.052000017603859305, "bytes": 3706}
+{"id": "bench/Github_trivial/o25942", "set": "sample", "status": "ok", "ms": 28.8591249845922, "bytes": 105}
+{"id": "bench/Github_hard/o77367", "set": "sample", "status": "oom", "ms": null, "bytes": 3117}
+{"id": "bench/Glaiveai2K/calculate_area_3d71020d", "set": "sample", "status": "ok", "ms": 69.69850001041777, "bytes": 461}
+{"id": "bench/Github_hard/o5379", "set": "sample", "status": "ok", "ms": 4336.949207994621, "bytes": 2113}
+{"id": "bench/Github_hard/o5347", "set": "sample", "status": "ok", "ms": 4542.246833996614, "bytes": 2746}
+{"id": "bench/Glaiveai2K/generate_invoice_ec3a8e8b", "set": "sample", "status": "ok", "ms": 100.20745900692418, "bytes": 526}
+{"id": "bench/Github_easy/o90354", "set": "sample", "status": "ok", "ms": 86.00308300810866, "bytes": 995}
+{"id": "bench/Github_medium/o83938", "set": "sample", "status": "ok", "ms": 130.98987500416115, "bytes": 1460}
+{"id": "bench/Github_hard/o69970", "set": "sample", "status": "oom", "ms": null, "bytes": 2979}
+{"id": "mcp/Request", "set": "sample", "status": "ok", "ms": 46.374416997423396, "bytes": 59366}
+{"id": "bench/Kubernetes/kb_732_Normalized", "set": "sample", "status": "ok", "ms": 250.76929197530262, "bytes": 4479}
+{"id": "bench/Github_easy/o31168", "set": "sample", "status": "ok", "ms": 103.15762500977144, "bytes": 432}
+{"id": "schemastore/Enonic XP Task descriptor", "set": "sample", "status": "rejected", "ms": 0.2793750027194619, "bytes": 13256}
+{"id": "bench/Kubernetes/kb_557_Normalized", "set": "sample", "status": "ok", "ms": 912.8138329833746, "bytes": 9642}
+{"id": "bench/Github_medium/o31136", "set": "sample", "status": "ok", "ms": 525.6171670043841, "bytes": 1888}
+{"id": "bench/JsonSchemaStore/bxci", "set": "sample", "status": "oom", "ms": null, "bytes": 16619}
+{"id": "schemastore/Embrace Config", "set": "sample", "status": "ok", "ms": 975.6322909961455, "bytes": 6076}
+{"id": "bench/WashingtonPost/wp_36_Normalized", "set": "sample", "status": "oom", "ms": null, "bytes": 190}
+{"id": "bench/Github_easy/o25194", "set": "sample", "status": "ok", "ms": 32.41120799793862, "bytes": 182}
+{"id": "bench/Glaiveai2K/analyze_social_media_sentiment_b20b116b", "set": "sample", "status": "ok", "ms": 100.0429580162745, "bytes": 385}
+{"id": "openapi/post /repos/{owner}/{repo}/deployments", "set": "sample", "status": "ok", "ms": 1091.660249978304, "bytes": 1671}
+{"id": "bench/Github_easy/o54546", "set": "sample", "status": "ok", "ms": 128.31208301940933, "bytes": 467}
+{"id": "bench/Glaiveai2K/create_invoice_29d1f29d", "set": "sample", "status": "ok", "ms": 114.5693339931313, "bytes": 567}
+{"id": "bench/Github_medium/o227", "set": "sample", "status": "ok", "ms": 11305.90629199287, "bytes": 1549}
+{"id": "bench/Github_medium/o78735", "set": "sample", "status": "ok", "ms": 1141.0029160033446, "bytes": 1070}
+{"id": "openapi/put /orgs/{org}/codespaces/access", "set": "sample", "status": "ok", "ms": 856.365082989214, "bytes": 636}
+{"id": "bench/Glaiveai2K/search_hotels_174e5c12", "set": "sample", "status": "ok", "ms": 62.43637501029298, "bytes": 421}
+{"id": "bench/Github_medium/o7377", "set": "sample", "status": "ok", "ms": 260.8282919973135, "bytes": 2472}
+{"id": "bench/Github_medium/o45486", "set": "sample", "status": "ok", "ms": 300.72437500348315, "bytes": 887}
+{"id": "bench/Glaiveai2K/create_calendar_event_88ab71ff", "set": "sample", "status": "ok", "ms": 67.06429200130515, "bytes": 450}
+{"id": "bench/Github_hard/o5391", "set": "sample", "status": "rejected", "ms": 4348.587500018766, "bytes": 3044}
+{"id": "bench/Kubernetes/kb_451_Normalized", "set": "sample", "status": "ok", "ms": 262.71304200054146, "bytes": 6102}
+{"id": "schemastore/yap.json", "set": "sample", "status": "rejected", "ms": 0.26787500246427953, "bytes": 4675}
+{"id": "bench/Github_medium/o69763", "set": "sample", "status": "ok", "ms": 90.62779200030491, "bytes": 1052}
+{"id": "bench/Github_easy/o81594", "set": "sample", "status": "ok", "ms": 55.78716698801145, "bytes": 250}
+{"id": "bench/Github_hard/o64819", "set": "sample", "status": "ok", "ms": 356.07783298473805, "bytes": 2560}
+{"id": "openapi/put /orgs/{org}/teams/{team_slug}/copilot/customizations", "set": "sample", "status": "ok", "ms": 2047.0148340100423, "bytes": 631}
+{"id": "schemastore/Jovo Language Models", "set": "sample", "status": "ok", "ms": 3221.592874993803, "bytes": 2334}
+{"id": "bench/Github_trivial/o48162", "set": "sample", "status": "timeout", "ms": null, "bytes": 259}
+{"id": "bench/Github_medium/o5462", "set": "sample", "status": "ok", "ms": 1497.8340829838999, "bytes": 1080}
+{"id": "bench/Github_trivial/o10055", "set": "sample", "status": "ok", "ms": 24.546583008486778, "bytes": 163}
+{"id": "bench/JsonSchemaStore/gradle-enterprise-config-schema-7", "set": "sample", "status": "rejected", "ms": 0.15512501704506576, "bytes": 19808}
+{"id": "schemastore/ODGS Data Rules", "set": "sample", "status": "rejected", "ms": 2619.704917015042, "bytes": 2578}
+{"id": "bench/Github_trivial/o25982", "set": "sample", "status": "rejected", "ms": 0.024250010028481483, "bytes": 131}
+{"id": "schemastore/GAMA", "set": "sample", "status": "ok", "ms": 167.4895000178367, "bytes": 1552}
+{"id": "bench/Github_hard/o41321", "set": "sample", "status": "ok", "ms": 1038.4353330009617, "bytes": 794}
+{"id": "mcp/EmbeddedResource", "set": "sample", "status": "rejected", "ms": 0.4873340076301247, "bytes": 59375}
+{"id": "bench/Kubernetes/kb_869_Normalized", "set": "sample", "status": "ok", "ms": 43.15220800344832, "bytes": 452}
+{"id": "bench/Glaiveai2K/calculate_area_c060526d", "set": "sample", "status": "ok", "ms": 70.32945801620372, "bytes": 528}
+{"id": "bench/Github_hard/o90613", "set": "sample", "status": "ok", "ms": 340.72112501598895, "bytes": 3690}
+{"id": "bench/Kubernetes/kb_986_Normalized", "set": "sample", "status": "ok", "ms": 39.35779197490774, "bytes": 517}
+{"id": "bench/Github_easy/o21087", "set": "sample", "status": "ok", "ms": 117.68470797687769, "bytes": 377}
+{"id": "bench/Github_ultra/o6373", "set": "sample", "status": "rejected", "ms": 0.8308329852297902, "bytes": 79281}
+{"id": "bench/Glaiveai2K/calculate_area_9f489ec5", "set": "sample", "status": "ok", "ms": 69.97133299591951, "bytes": 555}
+{"id": "bench/Glaiveai2K/calculate_area_5d8ce5d5", "set": "sample", "status": "ok", "ms": 58.0164160055574, "bytes": 508}
+{"id": "bench/Github_hard/o36016", "set": "sample", "status": "rejected", "ms": 0.08629198418930173, "bytes": 7872}
+{"id": "bench/Github_hard/o14723", "set": "sample", "status": "rejected", "ms": 0.20020801457576454, "bytes": 2639}
+{"id": "bench/Github_trivial/o36788", "set": "sample", "status": "ok", "ms": 132.96908300253563, "bytes": 409}
+{"id": "mcp/ResourceLink", "set": "sample", "status": "timeout", "ms": null, "bytes": 59371}
+{"id": "bench/Github_medium/o61638", "set": "sample", "status": "ok", "ms": 173.49179199663922, "bytes": 1676}
+{"id": "openapi/post /repos/{owner}/{repo}/autolinks", "set": "sample", "status": "ok", "ms": 43.61912500462495, "bytes": 756}
+{"id": "bench/Github_hard/o66331", "set": "sample", "status": "rejected", "ms": 0.11483399430289865, "bytes": 11736}
+{"id": "openapi/post /repos/{owner}/{repo}/actions/runs/{run_id}/rerun-failed-jobs", "set": "sample", "status": "ok", "ms": 15.241999994032085, "bytes": 163}
+{"id": "bench/Kubernetes/kb_774_Normalized", "set": "sample", "status": "ok", "ms": 96.61533299367875, "bytes": 5126}
+{"id": "bench/Snowplow/sp_359_Normalized", "set": "sample", "status": "ok", "ms": 99.56900001270697, "bytes": 600}
+{"id": "bench/Github_medium/o63318", "set": "sample", "status": "rejected", "ms": 0.027750007575377822, "bytes": 1155}
+{"id": "bench/Github_medium/o75285", "set": "sample", "status": "rejected", "ms": 0.02300000051036477, "bytes": 750}
+{"id": "bench/Github_hard/o90705", "set": "sample", "status": "ok", "ms": 513.0405830277596, "bytes": 9022}
+{"id": "schemastore/.htmlhintrc", "set": "sample", "status": "ok", "ms": 776.546209002845, "bytes": 6237}
+{"id": "openapi/put /repos/{owner}/{repo}/actions/oidc/customization/sub", "set": "sample", "status": "ok", "ms": 54.28199999732897, "bytes": 732}
+{"id": "bench/Glaiveai2K/calculate_area_27e66448", "set": "sample", "status": "ok", "ms": 68.48904202342965, "bytes": 520}
+{"id": "bench/Github_ultra/o57878", "set": "sample", "status": "oom", "ms": null, "bytes": 20901}
+{"id": "bench/Github_easy/o64700", "set": "sample", "status": "ok", "ms": 78.07045901427045, "bytes": 585}
+{"id": "bench/Kubernetes/kb_132_Normalized", "set": "sample", "status": "ok", "ms": 30.039082979783416, "bytes": 315}
+{"id": "bench/Github_easy/o17668", "set": "sample", "status": "ok", "ms": 54.81841700384393, "bytes": 467}
+{"id": "schemastore/Enonic XP CMS descriptor", "set": "sample", "status": "rejected", "ms": 0.2791250008158386, "bytes": 13855}
+{"id": "bench/Github_hard/o59215", "set": "sample", "status": "ok", "ms": 5389.326332981, "bytes": 2954}
+{"id": "bench/Snowplow/sp_199_Normalized", "set": "sample", "status": "oom", "ms": null, "bytes": 2409}
+{"id": "bench/Github_easy/o69508", "set": "sample", "status": "ok", "ms": 941.7364999826532, "bytes": 303}
+{"id": "openapi/put /repos/{owner}/{repo}/subscription", "set": "sample", "status": "ok", "ms": 22.471000003861263, "bytes": 266}
+{"id": "bench/Github_hard/o5413", "set": "sample", "status": "oom", "ms": null, "bytes": 3063}
+{"id": "bench/Github_easy/o54543", "set": "sample", "status": "ok", "ms": 83.88195800944231, "bytes": 381}
+{"id": "bench/JsonSchemaStore/ruleset_schema", "set": "sample", "status": "oom", "ms": null, "bytes": 7582}
+{"id": "bench/Snowplow/sp_157_Normalized", "set": "sample", "status": "ok", "ms": 221.31150000495836, "bytes": 828}
+{"id": "bench/Github_easy/o41692", "set": "sample", "status": "ok", "ms": 361.8482080055401, "bytes": 257}
+{"id": "bench/Github_medium/o45752", "set": "sample", "status": "ok", "ms": 392.6359170000069, "bytes": 1247}
+{"id": "bench/Github_medium/o42560", "set": "sample", "status": "oom", "ms": null, "bytes": 1983}
+{"id": "openapi/put /repos/{owner}/{repo}/issues/{issue_number}/lock", "set": "sample", "status": "ok", "ms": 21.155750000616536, "bytes": 325}
+{"id": "bench/Github_medium/o6214", "set": "sample", "status": "oom", "ms": null, "bytes": 1087}
+{"id": "openapi/post /repos/{owner}/{repo}/issues/{issue_number}/assignees", "set": "sample", "status": "ok", "ms": 126.65437499526888, "bytes": 764}
+{"id": "bench/Github_hard/o60295", "set": "sample", "status": "ok", "ms": 406.75229200860485, "bytes": 4868}
+{"id": "bench/Kubernetes/kb_315_Normalized", "set": "sample", "status": "ok", "ms": 746.5264580096118, "bytes": 5263}
+{"id": "bench/JsonSchemaStore/huskyrc", "set": "sample", "status": "ok", "ms": 320.4423749994021, "bytes": 44453}
+{"id": "bench/Github_hard/o26690", "set": "sample", "status": "oom", "ms": null, "bytes": 14876}
+{"id": "bench/Github_medium/o90810", "set": "sample", "status": "ok", "ms": 63.16487499861978, "bytes": 740}
+{"id": "bench/Snowplow/sp_121_Normalized", "set": "sample", "status": "ok", "ms": 1578.7153329874855, "bytes": 1155}
+{"id": "bench/Kubernetes/kb_249_Normalized", "set": "sample", "status": "ok", "ms": 336.96866701939143, "bytes": 7669}
+{"id": "bench/Github_medium/o20375", "set": "sample", "status": "rejected", "ms": 407.10879099788144, "bytes": 861}
+{"id": "bench/Kubernetes/kb_379_Normalized", "set": "sample", "status": "ok", "ms": 59.219042013864964, "bytes": 1123}
+{"id": "bench/JsonSchemaStore/sil-kit-registry-configuration", "set": "sample", "status": "ok", "ms": 186.36366599821486, "bytes": 1663}
+{"id": "openapi/post /users/{username}/attestations/bulk-list", "set": "sample", "status": "oom", "ms": null, "bytes": 442}
+{"id": "bench/Glaiveai2K/generate_invoice_c887e181", "set": "sample", "status": "ok", "ms": 94.79304202250205, "bytes": 487}
+{"id": "bench/Github_medium/o55595", "set": "sample", "status": "ok", "ms": 195.08083298569545, "bytes": 1649}
+{"id": "schemastore/imageoptimizer.json", "set": "sample", "status": "ok", "ms": 157.27512500598095, "bytes": 921}
+{"id": "bench/Snowplow/sp_287_Normalized", "set": "sample", "status": "oom", "ms": null, "bytes": 832}
+{"id": "bench/Snowplow/sp_381_Normalized", "set": "sample", "status": "oom", "ms": null, "bytes": 614}
+{"id": "bench/Github_hard/o61610", "set": "sample", "status": "ok", "ms": 469.55191701999865, "bytes": 3762}
+{"id": "bench/Github_easy/o50679", "set": "sample", "status": "ok", "ms": 3814.992167026503, "bytes": 707}
+{"id": "bench/Github_trivial/o36264", "set": "sample", "status": "rejected", "ms": 0.029167014872655272, "bytes": 1888}
+{"id": "schemastore/.cryproj (generic)", "set": "sample", "status": "ok", "ms": 21225.60504201101, "bytes": 67450}
+{"id": "bench/Github_hard/o5336", "set": "sample", "status": "rejected", "ms": 4083.3677499904297, "bytes": 2144}
+{"id": "bench/Github_trivial/o25988", "set": "sample", "status": "ok", "ms": 7.009249995462596, "bytes": 234}
+{"id": "bench/Github_medium/o90425", "set": "sample", "status": "rejected", "ms": 0.017082988051697612, "bytes": 1210}
+{"id": "bench/Github_easy/o68826", "set": "sample", "status": "oom", "ms": null, "bytes": 387}
+{"id": "bench/Github_easy/o12086", "set": "sample", "status": "rejected", "ms": 6.076791993109509, "bytes": 300}
+{"id": "bench/Github_hard/o21382", "set": "sample", "status": "ok", "ms": 5261.931415996514, "bytes": 9088}
+{"id": "openapi/post /orgs/{org}/actions/runners/{runner_id}/labels", "set": "sample", "status": "ok", "ms": 826.4670000062324, "bytes": 203}
+{"id": "bench/Github_medium/o58478", "set": "sample", "status": "rejected", "ms": 0.04312500823289156, "bytes": 1477}
+{"id": "bench/Github_trivial/o73918", "set": "sample", "status": "ok", "ms": 930.2769170026295, "bytes": 215}
+{"id": "schemastore/JSON-e templates", "set": "sample", "status": "rejected", "ms": 0.03724999260157347, "bytes": 1346}
+{"id": "bench/Snowplow/sp_260_Normalized", "set": "sample", "status": "ok", "ms": 12.750416004564613, "bytes": 313}
+{"id": "schemastore/coffeelint.json", "set": "sample", "status": "ok", "ms": 1039.3131249875296, "bytes": 9204}
+{"id": "openapi/delete /repos/{owner}/{repo}/branches/{branch}/protection/restrictions/apps", "set": "sample", "status": "ok", "ms": 24.082249990897253, "bytes": 324}
+{"id": "bench/Kubernetes/kb_196_Normalized", "set": "sample", "status": "ok", "ms": 8193.829583993647, "bytes": 49460}
+{"id": "openapi/post /repos/{owner}/{repo}/releases/generate-notes", "set": "sample", "status": "ok", "ms": 67.51737499143928, "bytes": 1010}
+{"id": "bench/Github_hard/o62065", "set": "sample", "status": "oom", "ms": null, "bytes": 2665}
+{"id": "bench/Github_easy/o90440", "set": "sample", "status": "ok", "ms": 73.3256249804981, "bytes": 233}
+{"id": "bench/Github_trivial/o65544", "set": "sample", "status": "ok", "ms": 220.47524998197332, "bytes": 3295}
+{"id": "bench/Kubernetes/kb_539_Normalized", "set": "sample", "status": "ok", "ms": 65.57925001834519, "bytes": 1024}
+{"id": "bench/Glaiveai2K/generate_invoice_80aa1035", "set": "sample", "status": "ok", "ms": 50.54170801304281, "bytes": 418}
+{"id": "bench/Github_trivial/o42291", "set": "sample", "status": "ok", "ms": 26.919541996903718, "bytes": 221}
+{"id": "bench/Kubernetes/kb_877_Normalized", "set": "sample", "status": "ok", "ms": 33.79158300231211, "bytes": 1889}
+{"id": "bench/JsonSchemaStore/tools-schema", "set": "sample", "status": "timeout", "ms": null, "bytes": 3761}
+{"id": "bench/Github_ultra/o68411", "set": "sample", "status": "rejected", "ms": 0.14066699077375233, "bytes": 16974}
+{"id": "bench/Github_hard/o30699", "set": "sample", "status": "ok", "ms": 505.97333299811, "bytes": 1921}
+{"id": "bench/Github_hard/o84054", "set": "sample", "status": "ok", "ms": 243.3672079932876, "bytes": 3039}
+{"id": "bench/Glaiveai2K/calculate_area_9aa1c6fc", "set": "sample", "status": "ok", "ms": 82.99574998090975, "bytes": 563}
+{"id": "bench/Kubernetes/kb_85_Normalized", "set": "sample", "status": "ok", "ms": 6670.721083006356, "bytes": 19460}
+{"id": "bench/Glaiveai2K/calculate_area_7dcdd94e", "set": "sample", "status": "ok", "ms": 91.99824999086559, "bytes": 696}
+{"id": "bench/Kubernetes/kb_843_Normalized", "set": "sample", "status": "ok", "ms": 106.18937498657033, "bytes": 898}
+{"id": "bench/Glaiveai2K/create_resume_3dc11395", "set": "sample", "status": "ok", "ms": 189.90425000083633, "bytes": 792}
+{"id": "schemastore/prometheus.json", "set": "sample", "status": "rejected", "ms": 0.22645900025963783, "bytes": 51751}
+{"id": "bench/Kubernetes/kb_361_Normalized", "set": "sample", "status": "ok", "ms": 15.507625008467585, "bytes": 302}
+{"id": "bench/Github_medium/o9965", "set": "sample", "status": "oom", "ms": null, "bytes": 812}
+{"id": "bench/Github_trivial/o41773", "set": "sample", "status": "ok", "ms": 8.650083997054026, "bytes": 217}
+{"id": "bench/Glaiveai2K/generate_invoice_9a7aaa7d", "set": "sample", "status": "ok", "ms": 116.39166699023917, "bytes": 511}
+{"id": "mcp/Cursor", "set": "sample", "status": "ok", "ms": 7.2963339916896075, "bytes": 59365}
+{"id": "bench/Github_medium/o9516", "set": "sample", "status": "ok", "ms": 330.00499999616295, "bytes": 1715}
+{"id": "schemastore/Traefik v2", "set": "sample", "status": "rejected", "ms": 0.2204999909736216, "bytes": 25619}
+{"id": "openapi/post /orgs/{org}/projectsV2/{project_number}/drafts", "set": "sample", "status": "ok", "ms": 26.595458009978756, "bytes": 263}
+{"id": "bench/Github_easy/o12418", "set": "sample", "status": "ok", "ms": 771.0291249968577, "bytes": 1378}
+{"id": "bench/Github_medium/o80822", "set": "sample", "status": "ok", "ms": 193.32666698028333, "bytes": 2229}
+{"id": "bench/Github_easy/o31032", "set": "sample", "status": "ok", "ms": 278.32033298909664, "bytes": 1268}
+{"id": "openapi/patch /user/memberships/orgs/{org}", "set": "sample", "status": "ok", "ms": 10.376374993938953, "bytes": 193}
+{"id": "openapi/post /orgs/{org}/codespaces/access/selected_users", "set": "sample", "status": "ok", "ms": 827.1542500006035, "bytes": 284}
+{"id": "bench/Github_trivial/o9365", "set": "sample", "status": "ok", "ms": 2.4101249873638153, "bytes": 85}
+{"id": "bench/Kubernetes/kb_559_Normalized", "set": "sample", "status": "ok", "ms": 67.59270900511183, "bytes": 1251}
+{"id": "bench/Kubernetes/kb_9_Normalized", "set": "sample", "status": "ok", "ms": 14.657291991170496, "bytes": 247}
+{"id": "bench/Glaiveai2K/generate_invoice_63f61448", "set": "sample", "status": "ok", "ms": 109.18470800970681, "bytes": 430}
+{"id": "bench/Github_easy/o66586", "set": "sample", "status": "ok", "ms": 62.64054198982194, "bytes": 1215}
+{"id": "bench/Snowplow/sp_76_Normalized", "set": "sample", "status": "oom", "ms": null, "bytes": 969}
+{"id": "bench/Github_trivial/o85930", "set": "sample", "status": "ok", "ms": 7.031333021586761, "bytes": 444}
+{"id": "openapi/post /users/{user_id}/projectsV2/{project_number}/views", "set": "sample", "status": "ok", "ms": 134.53854201361537, "bytes": 1999}
+{"id": "bench/Kubernetes/kb_159_Normalized", "set": "sample", "status": "ok", "ms": 3763.4744169772603, "bytes": 18440}
+{"id": "bench/Github_medium/o4177", "set": "sample", "status": "ok", "ms": 191.49487500544637, "bytes": 1482}
+{"id": "bench/JsonSchemaStore/drupal-info", "set": "sample", "status": "ok", "ms": 177.99391600419767, "bytes": 4268}
+{"id": "bench/Kubernetes/kb_369_Normalized", "set": "sample", "status": "ok", "ms": 1156.521334021818, "bytes": 10466}
+{"id": "openapi/post /user/repos", "set": "sample", "status": "ok", "ms": 347.6602919981815, "bytes": 4253}
+{"id": "bench/JsonSchemaStore/v0", "set": "sample", "status": "ok", "ms": 183.7502919952385, "bytes": 2043}
+{"id": "bench/JsonSchemaStore/dss-2", "set": "sample", "status": "rejected", "ms": 0.8927920134738088, "bytes": 19842}
+{"id": "bench/Kubernetes/kb_541_Normalized", "set": "sample", "status": "ok", "ms": 14.72924998961389, "bytes": 326}
+{"id": "bench/Github_trivial/o83723", "set": "sample", "status": "ok", "ms": 14.029333018697798, "bytes": 237}
+{"id": "bench/Glaiveai2K/track_calories_d61851c9", "set": "sample", "status": "ok", "ms": 134.24837501952425, "bytes": 621}
+{"id": "openapi/post /user/ssh_signing_keys", "set": "sample", "status": "rejected", "ms": 14.399583014892414, "bytes": 542}
+{"id": "bench/Github_ultra/o48661", "set": "sample", "status": "ok", "ms": 120.69366700598039, "bytes": 92266}
+{"id": "bench/Github_hard/o21400", "set": "sample", "status": "rejected", "ms": 5.5335829965770245, "bytes": 19747}
+{"id": "bench/Glaiveai2K/calculate_shipping_cost_4b09e153", "set": "sample", "status": "ok", "ms": 48.16862498410046, "bytes": 394}
+{"id": "bench/Github_hard/o41383", "set": "sample", "status": "ok", "ms": 1684.7901250002906, "bytes": 4288}
+{"id": "schemastore/AVA Configuration", "set": "sample", "status": "ok", "ms": 28734.896207985003, "bytes": 6976}
+{"id": "bench/Github_hard/o51168", "set": "sample", "status": "rejected", "ms": 0.2271670091431588, "bytes": 5187}
+{"id": "bench/Kubernetes/kb_1043_Normalized", "set": "sample", "status": "ok", "ms": 4226.520083990181, "bytes": 19190}
+{"id": "bench/Github_hard/o6090", "set": "sample", "status": "oom", "ms": null, "bytes": 12175}
+{"id": "bench/Kubernetes/kb_614_Normalized", "set": "sample", "status": "ok", "ms": 81.75445898086764, "bytes": 1536}
+{"id": "bench/Glaiveai2K/generate_invoice_2962bea8", "set": "sample", "status": "ok", "ms": 105.70341697894037, "bytes": 492}
+{"id": "schemastore/BOSH Ops File", "set": "sample", "status": "timeout", "ms": null, "bytes": 745}
+{"id": "bench/Glaiveai2K/calculate_area_3a71b75d", "set": "sample", "status": "ok", "ms": 82.03208300983533, "bytes": 595}
+{"id": "bench/Github_medium/o65372", "set": "sample", "status": "rejected", "ms": 108.76841598656029, "bytes": 1578}
+{"id": "openapi/post /enterprises/{enterprise}/copilot/policies/coding_agent/organizations", "set": "sample", "status": "ok", "ms": 121.6497500136029, "bytes": 815}
+{"id": "bench/Snowplow/sp_248_Normalized", "set": "sample", "status": "ok", "ms": 2080.0240419921465, "bytes": 405}
+{"id": "bench/Github_medium/o45405", "set": "sample", "status": "rejected", "ms": 0.029791990527883172, "bytes": 1075}
+{"id": "openapi/put /repos/{owner}/{repo}/branches/{branch}/protection/required_status_checks/contexts", "set": "sample", "status": "ok", "ms": 41.90104198642075, "bytes": 293}
+{"id": "schemastore/MetricsHub Connector Configuration", "set": "sample", "status": "oom", "ms": null, "bytes": 129431}
+{"id": "openapi/post /user/migrations", "set": "sample", "status": "ok", "ms": 141.55400000163354, "bytes": 1679}
+{"id": "bench/Github_medium/o33708", "set": "sample", "status": "ok", "ms": 88.52370901149698, "bytes": 765}
+{"id": "bench/Github_easy/o28268", "set": "sample", "status": "ok", "ms": 26.785624999320135, "bytes": 237}
+{"id": "schemastore/Foundry VTT - System Data Template", "set": "sample", "status": "rejected", "ms": 0.0332500203512609, "bytes": 1230}
+{"id": "bench/Kubernetes/kb_348_Normalized", "set": "sample", "status": "ok", "ms": 90.24129202589393, "bytes": 1067}
+{"id": "bench/Kubernetes/kb_823_Normalized", "set": "sample", "status": "ok", "ms": 219.19537498615682, "bytes": 2704}
+{"id": "bench/JsonSchemaStore/local", "set": "sample", "status": "ok", "ms": 1197.7128330036066, "bytes": 4703}
+{"id": "bench/Github_hard/o74372", "set": "sample", "status": "rejected", "ms": 0.05324999801814556, "bytes": 2928}
+{"id": "bench/Snowplow/sp_401_Normalized", "set": "sample", "status": "ok", "ms": 322.8712089767214, "bytes": 1470}
+{"id": "openapi/post /repos/{owner}/{repo}/pulls/comments/{comment_id}/reactions", "set": "sample", "status": "ok", "ms": 20.776874996954575, "bytes": 299}
+{"id": "bench/Github_hard/o81132", "set": "sample", "status": "ok", "ms": 2475.7765830145217, "bytes": 6798}
+{"id": "bench/Snowplow/sp_247_Normalized", "set": "sample", "status": "rejected", "ms": 0.1016249880194664, "bytes": 419}
+{"id": "bench/Kubernetes/kb_86_Normalized", "set": "sample", "status": "ok", "ms": 6541.972333012382, "bytes": 19415}

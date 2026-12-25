@@ -70,13 +70,22 @@ Each finding also says what kind of problem it is:
 
 | | llguidance 1.11.0 | xgrammar 0.2.9 | outlines-core 0.2.14 |
 |---|---|---|---|
-@TABLE@
+| Compiled | 83.06% | 98.53% | 70.13% |
+| Refused with an error | 207 | 15 | 182 |
+| Hit the 10 s or 1.5 GB limit | 0 | 3 | 183 |
+| Crashed | 0 | 0 | 0 |
+| Accepts invalid JSON, undocumented | 0.0% | 5.66% | 3.97% |
+| Accepts invalid JSON, documented | 0.0% | 5.91% | 10.28% |
+| Refuses valid JSON, undocumented | 0.2% | 14.62% | 73.82% |
+| Refuses valid JSON, documented | 0.4% | 60.69% | 0.47% |
+| Median compile | 0.4 ms | 9.0 ms | 189.9 ms |
+| 99th percentile compile | 6.1 ms | 3.2 s | over 10 s |
 
 The four loss rows are shares of the compiled schemas that could be tested. One schema can be in several rows.
 
 - llguidance accepted no invalid document. It refuses more schemas up front, which is the safer failure.
-- xgrammar compiles nearly everything. Its largest loss is strings with a length bound, which cannot contain escaped characters such as quotes or newlines.
-- outlines-core often hits the time limit on large schemas.
+- xgrammar compiles nearly everything. By default it documents refusing keys that `properties` does not list. The most common undocumented loss among the shrunk findings is strings with a length bound, which cannot contain escaped characters such as quotes or newlines.
+- outlines-core often hits the time limit on large schemas. Most of its shrunk refusals are extra keys that the schema allows ([#279](https://github.com/dottxt-ai/outlines-core/issues/279)).
 - No engine crashed.
 
 Every undocumented loss was re-checked by `study/standalone_check.py`, which uses only the engines' public APIs and two JSON Schema validators. A sample was then shrunk to small schemas and grouped by cause, in `results/findings.json`. Most causes already have an upstream issue or pull request, listed there.

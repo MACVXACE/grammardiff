@@ -110,14 +110,15 @@ def benchmarks() -> Row:
     for e in ENGINE_NAMES:
         rows = load(f"bench.{e}.jsonl")
         sample = [r for r in rows if r["set"] == "sample" and r["status"] in ("ok", "timeout", "oom")]
-        ms = [r["ms"] if r["status"] == "ok" else 10000.0 for r in sample]
+        # The worker allows 10 s per repeat, so a single compile can finish late. That is still over the limit.
+        ms = [min(r["ms"], 10000.0) if r["status"] == "ok" else 10000.0 for r in sample]
         recheck = [r for r in rows if r["set"] == "recheck"]
         out["engines"][e] = {
             "timed": len(ms),
             "p50_ms": round(rank(ms, 0.5), 2), "p95_ms": round(rank(ms, 0.95), 2),
             "p99_ms": round(rank(ms, 0.99), 2), "max_ms": round(max(ms), 2),
             "over_1s": sum(x > 1000 for x in ms), "over_1s_pct": pct(sum(x > 1000 for x in ms), len(ms)),
-            "hit_limit": sum(r["status"] != "ok" for r in sample),
+            "hit_limit": sum(x >= 10000 for x in ms),
             "rechecked_alone": len(recheck),
             "hit_limit_again": sum(r["status"] in ("timeout", "oom") for r in recheck),
             "curve_ms": [round(rank(ms, q / 20), 2) for q in range(1, 21)],

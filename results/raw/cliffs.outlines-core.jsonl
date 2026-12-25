@@ -1,0 +1,51 @@
+{"family": "string maxLength", "size": 64, "status": "timeout", "ms": null, "error": "[compile] exceeded 10s"}
+{"family": "array maxItems", "size": 16, "status": "ok", "ms": 61.383374995784834, "error": ""}
+{"family": "array maxItems", "size": 32, "status": "ok", "ms": 119.65595799847506, "error": ""}
+{"family": "array maxItems", "size": 64, "status": "ok", "ms": 237.00595801346935, "error": ""}
+{"family": "array maxItems", "size": 128, "status": "ok", "ms": 472.65833301935345, "error": ""}
+{"family": "array maxItems", "size": 256, "status": "ok", "ms": 944.3436250148807, "error": ""}
+{"family": "array maxItems", "size": 512, "status": "ok", "ms": 1891.7270000092685, "error": ""}
+{"family": "array maxItems", "size": 1024, "status": "ok", "ms": 3779.7646659892052, "error": ""}
+{"family": "array maxItems", "size": 2048, "status": "ok", "ms": 7557.25770900608, "error": ""}
+{"family": "array maxItems", "size": 4096, "status": "timeout", "ms": null, "error": "[compile] exceeded 10s"}
+{"family": "required properties", "size": 4, "status": "ok", "ms": 49.178624991327524, "error": ""}
+{"family": "required properties", "size": 8, "status": "ok", "ms": 96.7616249981802, "error": ""}
+{"family": "required properties", "size": 16, "status": "ok", "ms": 193.5528749891091, "error": ""}
+{"family": "required properties", "size": 32, "status": "ok", "ms": 393.54116600588895, "error": ""}
+{"family": "required properties", "size": 64, "status": "ok", "ms": 783.0633750127163, "error": ""}
+{"family": "required properties", "size": 128, "status": "ok", "ms": 1583.1670830084477, "error": ""}
+{"family": "required properties", "size": 256, "status": "ok", "ms": 3199.582500004908, "error": ""}
+{"family": "required properties", "size": 512, "status": "ok", "ms": 6430.306624999503, "error": ""}
+{"family": "required properties", "size": 1024, "status": "timeout", "ms": null, "error": "[compile] exceeded 10s"}
+{"family": "optional properties", "size": 4, "status": "ok", "ms": 49.642124999081716, "error": ""}
+{"family": "optional properties", "size": 8, "status": "ok", "ms": 98.57837497838773, "error": ""}
+{"family": "optional properties", "size": 16, "status": "ok", "ms": 205.55104198865592, "error": ""}
+{"family": "optional properties", "size": 32, "status": "ok", "ms": 438.21904200012796, "error": ""}
+{"family": "optional properties", "size": 64, "status": "ok", "ms": 1106.1345000052825, "error": ""}
+{"family": "optional properties", "size": 128, "status": "ok", "ms": 3827.746417024173, "error": ""}
+{"family": "optional properties", "size": 256, "status": "timeout", "ms": null, "error": "[compile] exceeded 10s"}
+{"family": "enum values", "size": 16, "status": "ok", "ms": 8.89833300607279, "error": ""}
+{"family": "enum values", "size": 32, "status": "ok", "ms": 13.436000008368865, "error": ""}
+{"family": "enum values", "size": 64, "status": "ok", "ms": 23.405041021760553, "error": ""}
+{"family": "enum values", "size": 128, "status": "ok", "ms": 43.43912500189617, "error": ""}
+{"family": "enum values", "size": 256, "status": "ok", "ms": 83.22708398918621, "error": ""}
+{"family": "enum values", "size": 512, "status": "ok", "ms": 162.96912499819882, "error": ""}
+{"family": "enum values", "size": 1024, "status": "ok", "ms": 328.2217079831753, "error": ""}
+{"family": "enum values", "size": 2048, "status": "ok", "ms": 644.3129580002278, "error": ""}
+{"family": "enum values", "size": 4096, "status": "ok", "ms": 1293.8475410046522, "error": ""}
+{"family": "enum values", "size": 8192, "status": "ok", "ms": 2575.674416992115, "error": ""}
+{"family": "enum values", "size": 16384, "status": "ok", "ms": 5186.049416981405, "error": ""}
+{"family": "anyOf branches", "size": 4, "status": "ok", "ms": 25.799790979363024, "error": ""}
+{"family": "anyOf branches", "size": 8, "status": "ok", "ms": 47.681416996056214, "error": ""}
+{"family": "anyOf branches", "size": 16, "status": "ok", "ms": 92.21591698587872, "error": ""}
+{"family": "anyOf branches", "size": 32, "status": "ok", "ms": 181.2649999919813, "error": ""}
+{"family": "anyOf branches", "size": 64, "status": "ok", "ms": 359.4729170145001, "error": ""}
+{"family": "anyOf branches", "size": 128, "status": "ok", "ms": 719.320708012674, "error": ""}
+{"family": "anyOf branches", "size": 256, "status": "ok", "ms": 1435.3023330040742, "error": ""}
+{"family": "anyOf branches", "size": 512, "status": "ok", "ms": 2874.841665994609, "error": ""}
+{"family": "anyOf branches", "size": 1024, "status": "ok", "ms": 5773.147333995439, "error": ""}
+{"family": "nesting depth", "size": 4, "status": "ok", "ms": 25.523832999169827, "error": ""}
+{"family": "nesting depth", "size": 8, "status": "ok", "ms": 47.77754098176956, "error": ""}
+{"family": "nesting depth", "size": 16, "status": "ok", "ms": 92.95920800650492, "error": ""}
+{"family": "nesting depth", "size": 32, "status": "ok", "ms": 186.8209590029437, "error": ""}
+{"family": "nesting depth", "size": 64, "status": "rejected", "ms": 0.03575001028366387, "error": "Expected a valid JSON string."}

@@ -1,0 +1,590 @@
+{
+ "versions": {
+  "llguidance": "1.11.0",
+  "xgrammar": "0.2.9",
+  "outlines-core": "0.2.14"
+ },
+ "engines": {
+  "llguidance": {
+   "census": {
+    "schemas": 1222,
+    "verdicts": {
+     "REJECTED": 207,
+     "SAFE": 1001,
+     "SILENT_LOSS": 6,
+     "UNTESTED": 8
+    },
+    "compiled": 1015,
+    "compiled_pct": 83.06,
+    "witnesses": 23722,
+    "false_accept": {
+     "schemas_tested": 1014,
+     "schemas_affected": 0,
+     "schemas_affected_pct": 0.0,
+     "by_class": {},
+     "by_class_pct": {},
+     "witnesses_tested": 12035,
+     "witnesses_wrong": 0
+    },
+    "false_reject": {
+     "schemas_tested": 1008,
+     "schemas_affected": 6,
+     "schemas_affected_pct": 0.6,
+     "by_class": {
+      "DOCUMENTED_NARROWING": 4,
+      "SILENT_BUG_UNEXPECTED": 2
+     },
+     "by_class_pct": {
+      "DOCUMENTED_NARROWING": 0.4,
+      "SILENT_BUG_UNEXPECTED": 0.2
+     },
+     "witnesses_tested": 11687,
+     "witnesses_wrong": 50
+    },
+    "tokenization_dependent": 0,
+    "mask_leaks": 0,
+    "spelling_only": 1,
+    "undecided": 0,
+    "false_accept_keywords": {},
+    "by_source": {
+     "bench/Github_easy": {
+      "schemas": 130,
+      "compiled": 126,
+      "false_accept": 0
+     },
+     "bench/Github_hard": {
+      "schemas": 110,
+      "compiled": 82,
+      "false_accept": 0
+     },
+     "bench/Github_medium": {
+      "schemas": 130,
+      "compiled": 117,
+      "false_accept": 0
+     },
+     "bench/Github_trivial": {
+      "schemas": 90,
+      "compiled": 79,
+      "false_accept": 0
+     },
+     "bench/Github_ultra": {
+      "schemas": 40,
+      "compiled": 27,
+      "false_accept": 0
+     },
+     "bench/Glaiveai2K": {
+      "schemas": 130,
+      "compiled": 125,
+      "false_accept": 0
+     },
+     "bench/JsonSchemaStore": {
+      "schemas": 90,
+      "compiled": 37,
+      "false_accept": 0
+     },
+     "bench/Kubernetes": {
+      "schemas": 90,
+      "compiled": 89,
+      "false_accept": 0
+     },
+     "bench/Snowplow": {
+      "schemas": 90,
+      "compiled": 88,
+      "false_accept": 0
+     },
+     "bench/WashingtonPost": {
+      "schemas": 38,
+      "compiled": 29,
+      "false_accept": 0
+     },
+     "mcp": {
+      "schemas": 80,
+      "compiled": 63,
+      "false_accept": 0
+     },
+     "openapi": {
+      "schemas": 120,
+      "compiled": 113,
+      "false_accept": 0
+     },
+     "schemastore": {
+      "schemas": 84,
+      "compiled": 40,
+      "false_accept": 0
+     }
+    }
+   },
+   "fuzz": {
+    "schemas": 1500,
+    "verdicts": {
+     "REJECTED": 453,
+     "SAFE": 1028,
+     "SILENT_LOSS": 11,
+     "UNTESTED": 8
+    },
+    "compiled": 1047,
+    "compiled_pct": 69.8,
+    "witnesses": 13513,
+    "false_accept": {
+     "schemas_tested": 1047,
+     "schemas_affected": 0,
+     "schemas_affected_pct": 0.0,
+     "by_class": {},
+     "by_class_pct": {},
+     "witnesses_tested": 8375,
+     "witnesses_wrong": 0
+    },
+    "false_reject": {
+     "schemas_tested": 1039,
+     "schemas_affected": 11,
+     "schemas_affected_pct": 1.06,
+     "by_class": {
+      "SILENT_BUG_UNEXPECTED": 11
+     },
+     "by_class_pct": {
+      "SILENT_BUG_UNEXPECTED": 1.06
+     },
+     "witnesses_tested": 5138,
+     "witnesses_wrong": 21
+    },
+    "tokenization_dependent": 0,
+    "mask_leaks": 0,
+    "spelling_only": 224,
+    "undecided": 0
+   }
+  },
+  "xgrammar": {
+   "census": {
+    "schemas": 1222,
+    "verdicts": {
+     "REJECTED": 15,
+     "SAFE": 301,
+     "SILENT_LOSS": 889,
+     "TIMEOUT": 3,
+     "UNTESTED": 14
+    },
+    "compiled": 1204,
+    "compiled_pct": 98.53,
+    "witnesses": 28006,
+    "false_accept": {
+     "schemas_tested": 1202,
+     "schemas_affected": 110,
+     "schemas_affected_pct": 9.15,
+     "by_class": {
+      "SILENT_BUG_UNEXPECTED": 68,
+      "SILENT_DROP_DOCUMENTED": 71
+     },
+     "by_class_pct": {
+      "SILENT_BUG_UNEXPECTED": 5.66,
+      "SILENT_DROP_DOCUMENTED": 5.91
+     },
+     "witnesses_tested": 14281,
+     "witnesses_wrong": 580
+    },
+    "false_reject": {
+     "schemas_tested": 1183,
+     "schemas_affected": 821,
+     "schemas_affected_pct": 69.4,
+     "by_class": {
+      "DOCUMENTED_NARROWING": 718,
+      "SILENT_BUG_UNEXPECTED": 173
+     },
+     "by_class_pct": {
+      "DOCUMENTED_NARROWING": 60.69,
+      "SILENT_BUG_UNEXPECTED": 14.62
+     },
+     "witnesses_tested": 13725,
+     "witnesses_wrong": 2781
+    },
+    "tokenization_dependent": 22,
+    "mask_leaks": 0,
+    "spelling_only": 2,
+    "undecided": 177,
+    "false_accept_keywords": {
+     "additionalProperties": {
+      "SILENT_BUG_UNEXPECTED": 10,
+      "SILENT_DROP_DOCUMENTED": 1
+     },
+     "const": {
+      "SILENT_DROP_DOCUMENTED": 1
+     },
+     "dependencies": {
+      "SILENT_BUG_UNEXPECTED": 1
+     },
+     "dependentRequired": {
+      "SILENT_DROP_DOCUMENTED": 1
+     },
+     "enum": {
+      "SILENT_BUG_UNEXPECTED": 11,
+      "SILENT_DROP_DOCUMENTED": 1
+     },
+     "maxLength": {
+      "SILENT_BUG_UNEXPECTED": 1,
+      "SILENT_DROP_DOCUMENTED": 7
+     },
+     "maxProperties": {
+      "SILENT_BUG_UNEXPECTED": 1
+     },
+     "minLength": {
+      "SILENT_BUG_UNEXPECTED": 2
+     },
+     "minProperties": {
+      "SILENT_BUG_UNEXPECTED": 2
+     },
+     "minimum": {
+      "SILENT_BUG_UNEXPECTED": 1
+     },
+     "multipleOf": {
+      "SILENT_DROP_DOCUMENTED": 1
+     },
+     "not": {
+      "SILENT_DROP_DOCUMENTED": 2
+     },
+     "oneOf": {
+      "SILENT_DROP_DOCUMENTED": 18
+     },
+     "pattern": {
+      "SILENT_BUG_UNEXPECTED": 4,
+      "SILENT_DROP_DOCUMENTED": 2
+     },
+     "required": {
+      "SILENT_BUG_UNEXPECTED": 12,
+      "SILENT_DROP_DOCUMENTED": 8
+     },
+     "type": {
+      "SILENT_BUG_UNEXPECTED": 37,
+      "SILENT_DROP_DOCUMENTED": 5
+     },
+     "uniqueItems": {
+      "SILENT_DROP_DOCUMENTED": 12
+     }
+    },
+    "by_source": {
+     "bench/Github_easy": {
+      "schemas": 130,
+      "compiled": 129,
+      "false_accept": 5
+     },
+     "bench/Github_hard": {
+      "schemas": 110,
+      "compiled": 108,
+      "false_accept": 13
+     },
+     "bench/Github_medium": {
+      "schemas": 130,
+      "compiled": 129,
+      "false_accept": 10
+     },
+     "bench/Github_trivial": {
+      "schemas": 90,
+      "compiled": 90,
+      "false_accept": 5
+     },
+     "bench/Github_ultra": {
+      "schemas": 40,
+      "compiled": 39,
+      "false_accept": 9
+     },
+     "bench/Glaiveai2K": {
+      "schemas": 130,
+      "compiled": 130,
+      "false_accept": 3
+     },
+     "bench/JsonSchemaStore": {
+      "schemas": 90,
+      "compiled": 88,
+      "false_accept": 32
+     },
+     "bench/Kubernetes": {
+      "schemas": 90,
+      "compiled": 90,
+      "false_accept": 0
+     },
+     "bench/Snowplow": {
+      "schemas": 90,
+      "compiled": 87,
+      "false_accept": 3
+     },
+     "bench/WashingtonPost": {
+      "schemas": 38,
+      "compiled": 38,
+      "false_accept": 6
+     },
+     "mcp": {
+      "schemas": 80,
+      "compiled": 80,
+      "false_accept": 0
+     },
+     "openapi": {
+      "schemas": 120,
+      "compiled": 120,
+      "false_accept": 6
+     },
+     "schemastore": {
+      "schemas": 84,
+      "compiled": 76,
+      "false_accept": 18
+     }
+    }
+   },
+   "fuzz": {
+    "schemas": 1500,
+    "verdicts": {
+     "REJECTED": 296,
+     "SAFE": 585,
+     "SILENT_LOSS": 565,
+     "UNTESTED": 54
+    },
+    "compiled": 1204,
+    "compiled_pct": 80.27,
+    "witnesses": 14791,
+    "false_accept": {
+     "schemas_tested": 1204,
+     "schemas_affected": 398,
+     "schemas_affected_pct": 33.06,
+     "by_class": {
+      "SILENT_BUG_UNEXPECTED": 178,
+      "SILENT_DROP_DOCUMENTED": 235
+     },
+     "by_class_pct": {
+      "SILENT_BUG_UNEXPECTED": 14.78,
+      "SILENT_DROP_DOCUMENTED": 19.52
+     },
+     "witnesses_tested": 9631,
+     "witnesses_wrong": 1004
+    },
+    "false_reject": {
+     "schemas_tested": 1022,
+     "schemas_affected": 222,
+     "schemas_affected_pct": 21.72,
+     "by_class": {
+      "DOCUMENTED_NARROWING": 98,
+      "SILENT_BUG_UNEXPECTED": 131
+     },
+     "by_class_pct": {
+      "DOCUMENTED_NARROWING": 9.59,
+      "SILENT_BUG_UNEXPECTED": 12.82
+     },
+     "witnesses_tested": 5160,
+     "witnesses_wrong": 763
+    },
+    "tokenization_dependent": 0,
+    "mask_leaks": 0,
+    "spelling_only": 127,
+    "undecided": 0
+   }
+  },
+  "outlines-core": {
+   "census": {
+    "schemas": 1222,
+    "verdicts": {
+     "REJECTED": 182,
+     "SAFE": 171,
+     "SILENT_LOSS": 680,
+     "TIMEOUT": 183,
+     "UNTESTED": 6
+    },
+    "compiled": 857,
+    "compiled_pct": 70.13,
+    "witnesses": 19906,
+    "false_accept": {
+     "schemas_tested": 856,
+     "schemas_affected": 118,
+     "schemas_affected_pct": 13.79,
+     "by_class": {
+      "SILENT_BUG_UNEXPECTED": 34,
+      "SILENT_DROP_DOCUMENTED": 88
+     },
+     "by_class_pct": {
+      "SILENT_BUG_UNEXPECTED": 3.97,
+      "SILENT_DROP_DOCUMENTED": 10.28
+     },
+     "witnesses_tested": 10148,
+     "witnesses_wrong": 444
+    },
+    "false_reject": {
+     "schemas_tested": 848,
+     "schemas_affected": 629,
+     "schemas_affected_pct": 74.17,
+     "by_class": {
+      "DOCUMENTED_NARROWING": 4,
+      "SILENT_BUG_UNEXPECTED": 626
+     },
+     "by_class_pct": {
+      "DOCUMENTED_NARROWING": 0.47,
+      "SILENT_BUG_UNEXPECTED": 73.82
+     },
+     "witnesses_tested": 9758,
+     "witnesses_wrong": 2042
+    },
+    "tokenization_dependent": 0,
+    "mask_leaks": 0,
+    "spelling_only": 4,
+    "undecided": 160,
+    "false_accept_keywords": {
+     "additionalProperties": {
+      "SILENT_DROP_DOCUMENTED": 2
+     },
+     "maxProperties": {
+      "SILENT_BUG_UNEXPECTED": 3
+     },
+     "maximum": {
+      "SILENT_DROP_DOCUMENTED": 30
+     },
+     "minProperties": {
+      "SILENT_BUG_UNEXPECTED": 3
+     },
+     "minimum": {
+      "SILENT_DROP_DOCUMENTED": 63
+     },
+     "multipleOf": {
+      "SILENT_DROP_DOCUMENTED": 2
+     },
+     "oneOf": {
+      "SILENT_BUG_UNEXPECTED": 9,
+      "SILENT_DROP_DOCUMENTED": 3
+     },
+     "pattern": {
+      "SILENT_BUG_UNEXPECTED": 5
+     },
+     "required": {
+      "SILENT_DROP_DOCUMENTED": 4
+     },
+     "type": {
+      "SILENT_BUG_UNEXPECTED": 10,
+      "SILENT_DROP_DOCUMENTED": 5
+     },
+     "uniqueItems": {
+      "SILENT_DROP_DOCUMENTED": 7
+     }
+    },
+    "by_source": {
+     "bench/Github_easy": {
+      "schemas": 130,
+      "compiled": 117,
+      "false_accept": 20
+     },
+     "bench/Github_hard": {
+      "schemas": 110,
+      "compiled": 46,
+      "false_accept": 14
+     },
+     "bench/Github_medium": {
+      "schemas": 130,
+      "compiled": 85,
+      "false_accept": 19
+     },
+     "bench/Github_trivial": {
+      "schemas": 90,
+      "compiled": 81,
+      "false_accept": 9
+     },
+     "bench/Github_ultra": {
+      "schemas": 40,
+      "compiled": 5,
+      "false_accept": 0
+     },
+     "bench/Glaiveai2K": {
+      "schemas": 130,
+      "compiled": 130,
+      "false_accept": 4
+     },
+     "bench/JsonSchemaStore": {
+      "schemas": 90,
+      "compiled": 41,
+      "false_accept": 13
+     },
+     "bench/Kubernetes": {
+      "schemas": 90,
+      "compiled": 74,
+      "false_accept": 0
+     },
+     "bench/Snowplow": {
+      "schemas": 90,
+      "compiled": 54,
+      "false_accept": 16
+     },
+     "bench/WashingtonPost": {
+      "schemas": 38,
+      "compiled": 24,
+      "false_accept": 0
+     },
+     "mcp": {
+      "schemas": 80,
+      "compiled": 54,
+      "false_accept": 3
+     },
+     "openapi": {
+      "schemas": 120,
+      "compiled": 110,
+      "false_accept": 7
+     },
+     "schemastore": {
+      "schemas": 84,
+      "compiled": 36,
+      "false_accept": 13
+     }
+    }
+   },
+   "fuzz": {
+    "schemas": 1500,
+    "verdicts": {
+     "REJECTED": 22,
+     "SAFE": 381,
+     "SILENT_LOSS": 982,
+     "UNTESTED": 115
+    },
+    "compiled": 1478,
+    "compiled_pct": 98.53,
+    "witnesses": 18157,
+    "false_accept": {
+     "schemas_tested": 1478,
+     "schemas_affected": 777,
+     "schemas_affected_pct": 52.57,
+     "by_class": {
+      "SILENT_BUG_UNEXPECTED": 278,
+      "SILENT_DROP_DOCUMENTED": 538
+     },
+     "by_class_pct": {
+      "SILENT_BUG_UNEXPECTED": 18.81,
+      "SILENT_DROP_DOCUMENTED": 36.4
+     },
+     "witnesses_tested": 11823,
+     "witnesses_wrong": 1995
+    },
+    "false_reject": {
+     "schemas_tested": 1226,
+     "schemas_affected": 425,
+     "schemas_affected_pct": 34.67,
+     "by_class": {
+      "SILENT_BUG_UNEXPECTED": 425
+     },
+     "by_class_pct": {
+      "SILENT_BUG_UNEXPECTED": 34.67
+     },
+     "witnesses_tested": 6334,
+     "witnesses_wrong": 1819
+    },
+    "tokenization_dependent": 0,
+    "mask_leaks": 0,
+    "spelling_only": 367,
+    "undecided": 0
+   }
+  }
+ },
+ "corpus": {
+  "bench/Github_easy": 130,
+  "bench/Github_hard": 110,
+  "bench/Github_medium": 130,
+  "bench/Github_trivial": 90,
+  "bench/Github_ultra": 40,
+  "bench/Glaiveai2K": 130,
+  "bench/JsonSchemaStore": 90,
+  "bench/Kubernetes": 90,
+  "bench/Snowplow": 90,
+  "bench/WashingtonPost": 38,
+  "mcp": 80,
+  "openapi": 120,
+  "schemastore": 84
+ }
+}

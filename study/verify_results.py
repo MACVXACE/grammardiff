@@ -120,7 +120,7 @@ def verify_benchmarks() -> None:
         rows, p = raw(f"bench.{e}.jsonl"), pub["engines"][e]
         times, stopped, again, still = [], 0, 0, 0
         for r in rows:
-            bad = r["status"] in ("timeout", "oom")
+            bad = r["status"] in ("timeout", "oom") or (r["status"] == "ok" and r["ms"] > limit)
             if r["set"] == "recheck":
                 again, still = again + 1, still + bad
             elif bad or r["status"] == "ok":

@@ -15,7 +15,7 @@ For a schema S, an engine E and a JSON text w:
 
 The two conditions are deliberately asymmetric. An accept through the real mask is proof that a model can emit the text. A reject is only claimed when no spelling or tokenization we try gets through.
 
-*Spellings tried* are the ones standard serializers emit for the same value: the given key order, compact and with spaces, integral floats also as integers, and non-ASCII text both raw and escaped. If all of those are refused, a depth-first search tries every key order at every level, cutting a branch as soon as the engine refuses its prefix. The search stops after 4,000 steps and then reports *undecided*, which is counted and never a finding. A value refused in all of these can still be reachable through an unusual spelling: llguidance 1.11.0 refuses `0.5` under `multipleOf: 0.25` but accepts `0.50`.
+*Spellings tried* are the ones standard serializers emit for the same value: the given key order, compact and with spaces, integral floats also as integers, and non-ASCII text both raw and escaped. If all of those are refused, a depth-first search tries every key order at every level, cutting a branch as soon as the engine refuses its prefix. The search stops after 4,000 steps and then reports *undecided*, which is counted and never a finding. The same happens when a compile with relaxed options passes the time limit. A value refused in all of these can still be reachable through an unusual spelling: llguidance 1.11.0 refuses `0.5` under `multipleOf: 0.25` but accepts `0.50`.
 
 ## Oracle rules (each one abstains rather than guesses)
 
@@ -45,7 +45,7 @@ For xgrammar, a refused text is first retried with `any_order=True, strict_mode=
 
 `study/standalone_check.py` contains no grammardiff code. It drives each engine's public API directly and re-tests every `SILENT_BUG_UNEXPECTED` finding from the census, the fuzz campaign and the minimizer. Both Python `jsonschema` and Rust `jsonschema-rs` must agree with the claim. Results are in `results/raw/reverify.*.jsonl`.
 
-`study/root_causes.py` groups the minimized findings by cause and names the upstream issue or pull request for each.
+`study/minimize_findings.py` shrinks a size-ordered sample of the findings, up to six per kind of violation. Some large ones stop at a time limit before they are fully minimal. They are still valid findings. `study/root_causes.py` groups them by cause and names the upstream issue or pull request, where one was found.
 
 ## Pre-mortem
 

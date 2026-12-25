@@ -1,0 +1,257 @@
+{
+ "cliffs": [
+  {
+   "family": "string maxLength",
+   "engines": {
+    "llguidance": {
+     "compiled_size": 65536,
+     "ms": 0.1,
+     "stopped_by": null
+    },
+    "xgrammar": {
+     "compiled_size": 65536,
+     "ms": 7.7,
+     "stopped_by": null
+    },
+    "outlines-core": {
+     "compiled_size": null,
+     "ms": null,
+     "stopped_by": "timeout"
+    }
+   }
+  },
+  {
+   "family": "array maxItems",
+   "engines": {
+    "llguidance": {
+     "compiled_size": 16384,
+     "ms": 0.2,
+     "stopped_by": null
+    },
+    "xgrammar": {
+     "compiled_size": 16384,
+     "ms": 0.6,
+     "stopped_by": null
+    },
+    "outlines-core": {
+     "compiled_size": 2048,
+     "ms": 7557.3,
+     "stopped_by": "timeout"
+    }
+   }
+  },
+  {
+   "family": "required properties",
+   "engines": {
+    "llguidance": {
+     "compiled_size": 1024,
+     "ms": 15.1,
+     "stopped_by": null
+    },
+    "xgrammar": {
+     "compiled_size": 1024,
+     "ms": 119.4,
+     "stopped_by": null
+    },
+    "outlines-core": {
+     "compiled_size": 512,
+     "ms": 6430.3,
+     "stopped_by": "timeout"
+    }
+   }
+  },
+  {
+   "family": "optional properties",
+   "engines": {
+    "llguidance": {
+     "compiled_size": 1024,
+     "ms": 53.0,
+     "stopped_by": null
+    },
+    "xgrammar": {
+     "compiled_size": 1024,
+     "ms": 7431.1,
+     "stopped_by": null
+    },
+    "outlines-core": {
+     "compiled_size": 128,
+     "ms": 3827.7,
+     "stopped_by": "timeout"
+    }
+   }
+  },
+  {
+   "family": "enum values",
+   "engines": {
+    "llguidance": {
+     "compiled_size": 16384,
+     "ms": 26.8,
+     "stopped_by": null
+    },
+    "xgrammar": {
+     "compiled_size": 16384,
+     "ms": 621.2,
+     "stopped_by": null
+    },
+    "outlines-core": {
+     "compiled_size": 16384,
+     "ms": 5186.0,
+     "stopped_by": null
+    }
+   }
+  },
+  {
+   "family": "anyOf branches",
+   "engines": {
+    "llguidance": {
+     "compiled_size": 1024,
+     "ms": 10.5,
+     "stopped_by": null
+    },
+    "xgrammar": {
+     "compiled_size": 1024,
+     "ms": 123.5,
+     "stopped_by": null
+    },
+    "outlines-core": {
+     "compiled_size": 1024,
+     "ms": 5773.1,
+     "stopped_by": null
+    }
+   }
+  },
+  {
+   "family": "nesting depth",
+   "engines": {
+    "llguidance": {
+     "compiled_size": 32,
+     "ms": 0.3,
+     "stopped_by": "rejected"
+    },
+    "xgrammar": {
+     "compiled_size": 256,
+     "ms": 983.5,
+     "stopped_by": null
+    },
+    "outlines-core": {
+     "compiled_size": 32,
+     "ms": 186.8,
+     "stopped_by": "rejected"
+    }
+   }
+  }
+ ],
+ "machine": {
+  "os": "macOS 27.3.1",
+  "arch": "arm64",
+  "cpu": "Apple M2",
+  "memory_gb": 8,
+  "python": "3.12.16"
+ },
+ "vocabulary": "cl100k_base",
+ "timeout_ms": 10000,
+ "engines": {
+  "llguidance": {
+   "timed": 1015,
+   "p50_ms": 0.41,
+   "p95_ms": 1.93,
+   "p99_ms": 6.09,
+   "max_ms": 17.25,
+   "over_1s": 0,
+   "over_1s_pct": 0.0,
+   "hit_limit": 0,
+   "rechecked_alone": 0,
+   "hit_limit_again": 0,
+   "curve_ms": [
+    0.14,
+    0.21,
+    0.29,
+    0.31,
+    0.33,
+    0.34,
+    0.36,
+    0.37,
+    0.39,
+    0.41,
+    0.43,
+    0.47,
+    0.52,
+    0.61,
+    0.66,
+    0.77,
+    0.93,
+    1.15,
+    1.93,
+    17.25
+   ]
+  },
+  "xgrammar": {
+   "timed": 864,
+   "p50_ms": 9.04,
+   "p95_ms": 580.4,
+   "p99_ms": 3227.44,
+   "max_ms": 10000.0,
+   "over_1s": 33,
+   "over_1s_pct": 3.82,
+   "hit_limit": 2,
+   "rechecked_alone": 3,
+   "hit_limit_again": 2,
+   "curve_ms": [
+    0.59,
+    6.93,
+    7.28,
+    7.52,
+    7.69,
+    7.8,
+    7.94,
+    8.11,
+    8.41,
+    9.04,
+    9.62,
+    11.13,
+    14.49,
+    17.39,
+    21.3,
+    31.88,
+    48.68,
+    95.82,
+    580.4,
+    10000.0
+   ]
+  },
+  "outlines-core": {
+   "timed": 202,
+   "p50_ms": 189.9,
+   "p95_ms": 10000.0,
+   "p99_ms": 10000.0,
+   "max_ms": 10000.0,
+   "over_1s": 60,
+   "over_1s_pct": 29.7,
+   "hit_limit": 30,
+   "rechecked_alone": 24,
+   "hit_limit_again": 21,
+   "curve_ms": [
+    15.24,
+    26.92,
+    43.12,
+    55.79,
+    67.06,
+    81.75,
+    96.62,
+    109.18,
+    132.97,
+    189.9,
+    262.71,
+    347.66,
+    584.57,
+    975.63,
+    1497.83,
+    3804.69,
+    8193.83,
+    10000.0,
+    10000.0,
+    10000.0
+   ]
+  }
+ }
+}

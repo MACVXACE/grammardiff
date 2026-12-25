@@ -1,0 +1,26 @@
+{
+ "llguidance": {
+  "live_problem": 165,
+  "flagged": 110,
+  "live_clean": 334,
+  "passed": 320,
+  "recall_pct": 66.7,
+  "specificity_pct": 95.8
+ },
+ "xgrammar": {
+  "live_problem": 273,
+  "flagged": 262,
+  "live_clean": 206,
+  "passed": 178,
+  "recall_pct": 96.0,
+  "specificity_pct": 86.4
+ },
+ "outlines-core": {
+  "live_problem": 321,
+  "flagged": 313,
+  "live_clean": 116,
+  "passed": 105,
+  "recall_pct": 97.5,
+  "specificity_pct": 90.5
+ }
+}

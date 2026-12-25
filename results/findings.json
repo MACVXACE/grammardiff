@@ -1,0 +1,581 @@
+[
+ {
+  "key": "llguidance/multiple-of-spelling",
+  "engine": "llguidance",
+  "kind": "false_reject",
+  "title": "A decimal multipleOf refuses numbers without trailing zeros",
+  "upstream": "#513",
+  "count": 13,
+  "sources": [
+   "fuzz"
+  ],
+  "schema": {
+   "multipleOf": 0.25
+  },
+  "witness": "0.5",
+  "violated": []
+ },
+ {
+  "key": "llguidance/integer-bound-precision",
+  "engine": "llguidance",
+  "kind": "false_reject",
+  "title": "Integer bounds above 2^53 are rounded",
+  "upstream": "#430 (closed)",
+  "count": 11,
+  "sources": [
+   "census"
+  ],
+  "schema": {
+   "maximum": 9223372036854776000,
+   "type": "integer"
+  },
+  "witness": "9223372036854776000",
+  "violated": []
+ },
+ {
+  "key": "xgrammar/combinator-sibling",
+  "engine": "xgrammar",
+  "kind": "false_accept",
+  "title": "Keywords beside allOf, anyOf or oneOf are dropped",
+  "upstream": "#858",
+  "count": 199,
+  "sources": [
+   "census",
+   "fuzz"
+  ],
+  "schema": {
+   "allOf": [
+    {}
+   ],
+   "type": "object"
+  },
+  "witness": "0",
+  "violated": [
+   "type"
+  ]
+ },
+ {
+  "key": "xgrammar/enum-sibling",
+  "engine": "xgrammar",
+  "kind": "false_accept",
+  "title": "Keywords beside enum or const are dropped",
+  "upstream": "#1205",
+  "count": 26,
+  "sources": [
+   "census",
+   "fuzz"
+  ],
+  "schema": {
+   "enum": [
+    0
+   ],
+   "type": "string"
+  },
+  "witness": "0",
+  "violated": [
+   "type"
+  ]
+ },
+ {
+  "key": "xgrammar/ref-sibling",
+  "engine": "xgrammar",
+  "kind": "false_accept",
+  "title": "Keywords beside $ref are dropped",
+  "upstream": "#1205, #1230",
+  "count": 23,
+  "sources": [
+   "fuzz"
+  ],
+  "schema": {
+   "$defs": {
+    "T": {}
+   },
+   "$ref": "#/$defs/T",
+   "type": "number"
+  },
+  "witness": "[]",
+  "violated": [
+   "type"
+  ]
+ },
+ {
+  "key": "xgrammar/required-undeclared",
+  "engine": "xgrammar",
+  "kind": "false_accept",
+  "title": "Required names that are not in properties are never required",
+  "upstream": "#1162",
+  "count": 20,
+  "sources": [
+   "census",
+   "fuzz"
+  ],
+  "schema": {
+   "required": [
+    ""
+   ]
+  },
+  "witness": "{}",
+  "violated": [
+   "required"
+  ]
+ },
+ {
+  "key": "xgrammar/untyped-keywords",
+  "engine": "xgrammar",
+  "kind": "false_accept",
+  "title": "Constraints without a type keyword are ignored",
+  "upstream": "PR #1101",
+  "count": 16,
+  "sources": [
+   "census",
+   "fuzz"
+  ],
+  "schema": {
+   "maximum": 0
+  },
+  "witness": "9",
+  "violated": [
+   "maximum"
+  ]
+ },
+ {
+  "key": "xgrammar/property-names-closed",
+  "engine": "xgrammar",
+  "kind": "false_accept",
+  "title": "propertyNames reopens an object closed by additionalProperties: false",
+  "upstream": "PR #970",
+  "count": 6,
+  "sources": [
+   "fuzz"
+  ],
+  "schema": {
+   "additionalProperties": false,
+   "propertyNames": {}
+  },
+  "witness": "{\"zz\":1}",
+  "violated": [
+   "additionalProperties"
+  ]
+ },
+ {
+  "key": "xgrammar/length-with-pattern",
+  "engine": "xgrammar",
+  "kind": "false_accept",
+  "title": "Length bounds are dropped beside pattern or format",
+  "upstream": "#966",
+  "count": 2,
+  "sources": [
+   "fuzz"
+  ],
+  "schema": {
+   "properties": {
+    "kind": {}
+   },
+   "additionalProperties": {
+    "type": "string",
+    "minLength": 2,
+    "pattern": "[^\"]"
+   },
+   "propertyNames": {
+    "maxLength": 3
+   }
+  },
+  "witness": "{\"kind\":0,\"k0\":\"z\"}",
+  "violated": [
+   "maxLength",
+   "minLength"
+  ]
+ },
+ {
+  "key": "xgrammar/property-names-declared",
+  "engine": "xgrammar",
+  "kind": "false_accept",
+  "title": "propertyNames is not applied to declared or pattern-matched keys",
+  "upstream": "#958, #959",
+  "count": 2,
+  "sources": [
+   "fuzz"
+  ],
+  "schema": {
+   "properties": {
+    "kind": {}
+   },
+   "additionalProperties": {},
+   "propertyNames": {
+    "maxLength": 3
+   }
+  },
+  "witness": "{\"kind\":0,\"k0\":0}",
+  "violated": [
+   "maxLength"
+  ]
+ },
+ {
+  "key": "xgrammar/length-escapes",
+  "engine": "xgrammar",
+  "kind": "false_reject",
+  "title": "Length-bounded strings cannot contain escaped characters",
+  "upstream": "#800",
+  "count": 372,
+  "sources": [
+   "census",
+   "fuzz"
+  ],
+  "schema": {
+   "maxLength": 1,
+   "type": "string"
+  },
+  "witness": "\"\\\"\"",
+  "violated": []
+ },
+ {
+  "key": "xgrammar/untyped-object",
+  "engine": "xgrammar",
+  "kind": "false_reject",
+  "title": "Object keywords without a type refuse non-object values",
+  "upstream": "#1139",
+  "count": 79,
+  "sources": [
+   "census",
+   "fuzz"
+  ],
+  "schema": {
+   "properties": {}
+  },
+  "witness": "7",
+  "violated": []
+ },
+ {
+  "key": "xgrammar/pattern-unanchored",
+  "engine": "xgrammar",
+  "kind": "false_reject",
+  "title": "pattern must match the whole string instead of any part of it",
+  "upstream": "#838",
+  "count": 19,
+  "sources": [
+   "census",
+   "fuzz"
+  ],
+  "schema": {
+   "pattern": "",
+   "type": "string"
+  },
+  "witness": "\"z\"",
+  "violated": []
+ },
+ {
+  "key": "xgrammar/pattern-properties-open",
+  "engine": "xgrammar",
+  "kind": "false_reject",
+  "title": "patternProperties refuses keys that additionalProperties allows",
+  "upstream": "#1164",
+  "count": 17,
+  "sources": [
+   "census",
+   "fuzz"
+  ],
+  "schema": {
+   "properties": {},
+   "patternProperties": {
+    "^p_": {}
+   }
+  },
+  "witness": "{\"zz\":1}",
+  "violated": []
+ },
+ {
+  "key": "outlines-core/property-count",
+  "engine": "outlines-core",
+  "kind": "false_accept",
+  "title": "minProperties and maxProperties are ignored or miscounted",
+  "upstream": "#261",
+  "count": 48,
+  "sources": [
+   "census",
+   "fuzz"
+  ],
+  "schema": {
+   "minProperties": 1,
+   "properties": {}
+  },
+  "witness": "{}",
+  "violated": [
+   "minProperties"
+  ]
+ },
+ {
+  "key": "outlines-core/combinator-sibling",
+  "engine": "outlines-core",
+  "kind": "false_accept",
+  "title": "Keywords beside anyOf or oneOf are dropped, or replace it",
+  "upstream": "#293, #277",
+  "count": 37,
+  "sources": [
+   "census",
+   "fuzz"
+  ],
+  "schema": {
+   "anyOf": [
+    {}
+   ],
+   "type": "number"
+  },
+  "witness": "\"\"",
+  "violated": [
+   "type"
+  ]
+ },
+ {
+  "key": "outlines-core/length-with-pattern",
+  "engine": "outlines-core",
+  "kind": "false_accept",
+  "title": "pattern or format is dropped beside a length bound, or the reverse",
+  "upstream": "#274, #291",
+  "count": 32,
+  "sources": [
+   "census",
+   "fuzz"
+  ],
+  "schema": {
+   "maxLength": 6,
+   "pattern": "0",
+   "type": "string"
+  },
+  "witness": "\"\"",
+  "violated": [
+   "pattern"
+  ]
+ },
+ {
+  "key": "outlines-core/enum-sibling",
+  "engine": "outlines-core",
+  "kind": "false_accept",
+  "title": "Keywords beside enum or const are dropped",
+  "upstream": "#294, #290",
+  "count": 31,
+  "sources": [
+   "census",
+   "fuzz"
+  ],
+  "schema": {
+   "enum": [
+    0
+   ],
+   "type": "string"
+  },
+  "witness": "0",
+  "violated": [
+   "type"
+  ]
+ },
+ {
+  "key": "outlines-core/required-undeclared",
+  "engine": "outlines-core",
+  "kind": "false_accept",
+  "title": "Required names that are not in properties are never required",
+  "upstream": "#152",
+  "count": 12,
+  "sources": [
+   "census",
+   "fuzz"
+  ],
+  "schema": {
+   "properties": {},
+   "required": [
+    ""
+   ]
+  },
+  "witness": "{}",
+  "violated": [
+   "required"
+  ]
+ },
+ {
+  "key": "outlines-core/one-of-overlap",
+  "engine": "outlines-core",
+  "kind": "false_accept",
+  "title": "oneOf accepts values that match more than one branch",
+  "upstream": "#156",
+  "count": 6,
+  "sources": [
+   "census"
+  ],
+  "schema": {
+   "oneOf": [
+    {},
+    {}
+   ]
+  },
+  "witness": "{}",
+  "violated": [
+   "oneOf"
+  ]
+ },
+ {
+  "key": "outlines-core/ref-sibling",
+  "engine": "outlines-core",
+  "kind": "false_accept",
+  "title": "A $ref beside other keywords is ignored",
+  "upstream": "#301",
+  "count": 6,
+  "sources": [
+   "fuzz"
+  ],
+  "schema": {
+   "$defs": {
+    "T": {}
+   },
+   "$ref": "#/$defs/T",
+   "type": "number"
+  },
+  "witness": "[]",
+  "violated": [
+   "type"
+  ]
+ },
+ {
+  "key": "outlines-core/array-as-object",
+  "engine": "outlines-core",
+  "kind": "false_accept",
+  "title": "An array type beside properties compiles to an object",
+  "upstream": "#295",
+  "count": 2,
+  "sources": [
+   "census"
+  ],
+  "schema": {
+   "type": "array",
+   "properties": {}
+  },
+  "witness": "{}",
+  "violated": [
+   "type"
+  ]
+ },
+ {
+  "key": "outlines-core/ungrouped-empty-schema",
+  "engine": "outlines-core",
+  "kind": "false_accept",
+  "title": "An empty subschema breaks out of the array or object around it",
+  "upstream": "#302",
+  "count": 2,
+  "sources": [
+   "fuzz"
+  ],
+  "schema": {
+   "type": "array",
+   "prefixItems": [
+    {}
+   ],
+   "maxItems": 1
+  },
+  "witness": "[[],[]]",
+  "violated": [
+   "maxItems"
+  ]
+ },
+ {
+  "key": "outlines-core/object-narrowed",
+  "engine": "outlines-core",
+  "kind": "false_reject",
+  "title": "Extra keys and non-object values are refused beside properties",
+  "upstream": "#279, #150, #135",
+  "count": 553,
+  "sources": [
+   "census",
+   "fuzz"
+  ],
+  "schema": {
+   "properties": {}
+  },
+  "witness": "7",
+  "violated": []
+ },
+ {
+  "key": "outlines-core/index-drops-transitions",
+  "engine": "outlines-core",
+  "kind": "false_reject",
+  "title": "The compiled index refuses text its own regex matches",
+  "upstream": "#310",
+  "count": 47,
+  "sources": [
+   "census",
+   "fuzz"
+  ],
+  "schema": {},
+  "witness": "1.5",
+  "violated": []
+ },
+ {
+  "key": "outlines-core/all-of-concatenated",
+  "engine": "outlines-core",
+  "kind": "false_reject",
+  "title": "allOf members are joined end to end instead of intersected",
+  "upstream": "#259",
+  "count": 34,
+  "sources": [
+   "census",
+   "fuzz"
+  ],
+  "schema": {
+   "allOf": [
+    {
+     "properties": {}
+    }
+   ]
+  },
+  "witness": "[]",
+  "violated": []
+ },
+ {
+  "key": "outlines-core/empty-schema-depth",
+  "engine": "outlines-core",
+  "kind": "false_reject",
+  "title": "An empty schema refuses values nested more than three levels",
+  "upstream": "",
+  "count": 22,
+  "sources": [
+   "census"
+  ],
+  "schema": {},
+  "witness": "{\"inputs\":[{\"type\":{}}]}",
+  "violated": []
+ },
+ {
+  "key": "outlines-core/prefix-items-required",
+  "engine": "outlines-core",
+  "kind": "false_reject",
+  "title": "Arrays shorter or longer than prefixItems are refused",
+  "upstream": "",
+  "count": 21,
+  "sources": [
+   "fuzz"
+  ],
+  "schema": {
+   "prefixItems": [
+    {
+     "const": 0
+    }
+   ]
+  },
+  "witness": "[]",
+  "violated": []
+ },
+ {
+  "key": "outlines-core/pattern-unanchored",
+  "engine": "outlines-core",
+  "kind": "false_reject",
+  "title": "pattern must match the whole string instead of any part of it",
+  "upstream": "outlines#1083 (closed)",
+  "count": 9,
+  "sources": [
+   "census"
+  ],
+  "schema": {
+   "pattern": "",
+   "type": "string"
+  },
+  "witness": "\"z\"",
+  "violated": []
+ }
+]

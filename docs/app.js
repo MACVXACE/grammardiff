@@ -167,7 +167,7 @@ renderGrid();
 $("findings").append(row(["Engine", "Cause", "Schema", "Document", "Upstream"], "th", 9), ...findings.map((f) =>
   el("tr", {}, el("td", {}, f.engine), el("td", {}, f.title, el("div", { className: "hint" }, `${f.kind === "false_accept" ? "Accepts invalid" : "Refuses valid"}, ${f.count} minimized`)),
     el("td", { className: "mono" }, JSON.stringify(f.schema)), el("td", { className: "mono" }, f.witness),
-    el("td", {}, f.upstream ?? "none found"))));
+    el("td", {}, f.upstream || "none found"))));
 
 // ---- method
 const NS = "http://www.w3.org/2000/svg";
