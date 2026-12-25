@@ -1,0 +1,76 @@
+"""Subprocess entry point: one engine, line-delimited JSON on stdin/stdout.
+
+stderr (including native warnings, Rust panics and C++ aborts) goes to a file the parent reads, so
+diagnostics survive even when this process does not.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import statistics
+import sys
+import time
+from typing import Any
+
+from .engines import ADAPTERS, CompileError, Engine, Tokenizer
+
+
+def _timed_compile(engine: Engine, schema: str, repeats: int) -> tuple[Any, float]:
+    times: list[float] = []
+    compiled: Any = None
+    for _ in range(repeats):
+        start = time.perf_counter()
+        compiled = engine.compile(schema)
+        times.append((time.perf_counter() - start) * 1000)
+        if times[0] > 100:
+            break
+    return compiled, statistics.median(times)
+
+
+def main() -> None:
+    name, errpath = sys.argv[1], sys.argv[2]
+    out = os.fdopen(os.dup(1), "w", encoding="utf-8")
+    err = os.open(errpath, os.O_RDWR | os.O_CREAT | os.O_TRUNC | os.O_APPEND)
+    os.dup2(err, 1)
+    os.dup2(err, 2)
+
+    def send(msg: dict[str, Any]) -> None:
+        out.write(json.dumps(msg) + "\n")
+        out.flush()
+
+    tok = Tokenizer()
+    engine: Engine = ADAPTERS[name](tok)
+    send({"phase": "ready"})
+    for line in sys.stdin:
+        req = json.loads(line)
+        os.ftruncate(err, 0)
+        start = time.perf_counter()
+        try:
+            compiled, ms = _timed_compile(engine, req["schema"], req["repeats"])
+        except CompileError as e:
+            ms = (time.perf_counter() - start) * 1000
+            kind = "panic" if "panic" in str(e).lower() else "error"
+            send({"phase": "compiled", "ok": False, "kind": kind, "error": str(e)[:2000], "ms": ms})
+            continue
+        except BaseException as e:  # noqa: BLE001  pyo3 raises Rust panics as BaseException
+            ms = (time.perf_counter() - start) * 1000
+            kind = "panic" if "Panic" in type(e).__name__ else "error"
+            text = f"{type(e).__name__}: {e}"[:2000]
+            send({"phase": "compiled", "ok": False, "kind": kind, "error": text, "ms": ms})
+            continue
+        sys.stderr.flush()
+        warnings = os.pread(err, 20000, 0).decode(errors="replace")
+        send({"phase": "compiled", "ok": True, "ms": ms, "warnings": warnings})
+        for text in req["witnesses"]:
+            row: dict[str, Any] = {"phase": "witness"}
+            try:
+                row["bpe"] = vars(engine.run(compiled, tok.bpe(text), masked=True))
+                row["bytes"] = vars(engine.run(compiled, tok.single_bytes(text), masked=False))
+            except BaseException as e:  # noqa: BLE001  same reason
+                row = {"phase": "witness", "error": f"{type(e).__name__}: {e}"[:2000]}
+            send(row)
+
+
+if __name__ == "__main__":
+    main()

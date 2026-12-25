@@ -1,0 +1,38 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "grammardiff"
+version = "0.1.0"
+description = "Cross-engine differential checker for JSON Schema constrained decoding (llguidance, xgrammar, outlines-core)"
+requires-python = ">=3.11"
+license = "MIT"
+readme = "README.md"
+dependencies = ["jsonschema>=4.23", "tiktoken>=0.7", "psutil>=5.9"]
+
+[project.optional-dependencies]
+engines = ["llguidance==1.11.0", "xgrammar==0.2.9", "outlines-core==0.2.14"]
+pydantic = ["pydantic>=2"]
+dev = ["pytest>=8", "pytest-xdist>=3", "hypothesis>=6", "mypy>=1.11", "ruff>=0.6", "pydantic>=2", "types-jsonschema", "types-psutil"]
+
+[project.scripts]
+grammardiff = "grammardiff.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/grammardiff"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.mypy]
+strict = true
+files = ["src", "study"]
+
+[[tool.mypy.overrides]]
+module = ["llguidance.*", "xgrammar.*", "outlines_core.*", "tiktoken.*"]
+ignore_missing_imports = true
+follow_imports = "skip"
+
+[tool.ruff]
+line-length = 110

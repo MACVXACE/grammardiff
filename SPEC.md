@@ -1,0 +1,52 @@
+# grammardiff specification
+
+## What is compared
+
+For a schema S, an engine E and a JSON text w:
+
+* **Engine verdict.** E compiles S with its default options. w is driven two ways: its canonical `cl100k_base` BPE tokens then EOS, each checked against E's token mask *and* consumed; and one token per byte, consume only.
+* **Oracle verdict.** Python `jsonschema`, with the overrides listed below.
+
+| Finding | Condition |
+|---|---|
+| false accept | the masked BPE path accepts w, and the oracle says w is invalid |
+| false reject | both paths refuse w in every spelling tried, and the oracle says w is valid |
+| tokenization-dependent | the two paths disagree; reported separately, never as either of the above |
+
+The two conditions are deliberately asymmetric. An accept through the real mask is proof that a model can emit the text. A reject is only claimed when no spelling or tokenization we try gets through.
+
+## Oracle rules (each one abstains rather than guesses)
+
+1. A text is *invalid* only if it is invalid under the schema's declared draft **and** Draft 2020-12, with `format` treated as an annotation.
+2. A text is *valid* only if it is valid under both, with `format` asserted.
+3. Anything else is *ambiguous*, is counted, and never produces a finding.
+4. `multipleOf` is evaluated in exact decimal arithmetic (binary floats make `0.3` a non-multiple of `0.1`).
+5. `pattern` and `patternProperties` abstain when Python `re` and ECMA-262 could differ: ASCII and Unicode character classes disagree, the regex does not compile, or the string ends in a newline.
+6. Remote `$ref`s are never fetched; such schemas are excluded.
+
+## Classification
+
+| Class | Meaning |
+|---|---|
+| `EXPLICIT_UNSUPPORTED` | the engine returned an error: fail-closed, safe |
+| `DOCUMENTED_NARROWING` | the engine documents refusing this valid text (property order, `strict_mode`) |
+| `SILENT_DROP_DOCUMENTED` | docs, source or a runtime warning say the keyword is ignored, but compilation succeeds |
+| `SILENT_BUG_UNEXPECTED` | wrong verdict where the engine claims support, or a native crash or panic |
+| `COMPILE_TIMEOUT_OR_BLOWUP` | the compile exceeded the time or memory budget |
+
+`DOCUMENTED_NARROWING` is an addition to the four classes in the brief; without it, documented over-restriction would have to be mislabelled as a bug. Findings also carry the matching upstream issue number when one exists.
+
+## Ten-point pre-mortem
+
+| # | How this project could be wrong | Guard |
+|---|---|---|
+| 1 | BPE boundaries invent rejects | byte path must also refuse before a false reject is claimed |
+| 2 | EOS mishandled (outlines-core offers EOS but cannot advance on it) | per-engine EOS rule, checked by 50 calibration schemas |
+| 3 | Native abort kills the fuzzer | one subprocess per engine; signals recorded; tested with SIGSEGV |
+| 4 | Compile hangs | hard kill from the parent; tested with SIGSTOP |
+| 5 | Memory growth takes down the machine | parent polls resident memory and kills over the cap |
+| 6 | Draft-07 vs 2020-12 semantics | both drafts must agree, otherwise ambiguous |
+| 7 | Generated "invalid" witness is really valid, or the reverse | every witness is judged by the oracle; the generator's intent is ignored |
+| 8 | Property order or whitespace reported as a bug | all spellings tried; documented narrowing has its own class |
+| 9 | SARIF drifts from the standard | validated against the vendored official schema in tests |
+| 10 | Overclaiming (novelty, "0-day") | upstream issue lookup per finding; prior tools named in the README |

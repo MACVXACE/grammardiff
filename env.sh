@@ -1,0 +1,2 @@
+# source from the repo root: keeps every cache and temp file inside the project
+export TMPDIR="$PWD/.tmp" UV_CACHE_DIR="$PWD/.cache/uv" PIP_CACHE_DIR="$PWD/.cache/pip" XDG_CONFIG_HOME="$PWD/.cache/config" XDG_CACHE_HOME="$PWD/.cache/xdg" HF_HOME="$PWD/.cache/hf" TIKTOKEN_CACHE_DIR="$PWD/.cache/tiktoken" npm_config_cache="$PWD/.cache/npm" PLAYWRIGHT_BROWSERS_PATH="$PWD/.cache/playwright" UV_PYTHON_INSTALL_DIR="$PWD/.cache/uv-python"
