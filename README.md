@@ -10,10 +10,10 @@ tests/examples/tags.json
   llguidance     REJECTED     Unimplemented keys: ["uniqueItems"]
   xgrammar       SILENT_LOSS  12 valid, 12 invalid tried
       accepts invalid: {"tags":["0","0","hé"]}
-      SILENT_DROP_DOCUMENTED: ignored by the engine: uniqueItems
+      production hazard, SILENT_DROP_DOCUMENTED: ignored by the engine: uniqueItems
   outlines-core  SILENT_LOSS  12 valid, 12 invalid tried
       accepts invalid: {"tags":["0","0","hé"]}
-      SILENT_DROP_DOCUMENTED: ignored by the engine: uniqueItems
+      production hazard, SILENT_DROP_DOCUMENTED: ignored by the engine: uniqueItems
 ```
 
 ## Install
@@ -45,7 +45,15 @@ Exit codes: 0 clean, 1 a finding under `--strict`, 2 bad input or a broken setup
 | `CRASH`, `TIMEOUT` | Crashed, or passed the time or memory limit |
 | `UNTESTED` | No valid or no invalid document could be generated |
 
-Each finding is also labelled `SILENT_DROP_DOCUMENTED`, `DOCUMENTED_NARROWING` or `SILENT_BUG_UNEXPECTED`. "Documented" means the engine's docs, source or log mention it. That can be a code comment that users never see.
+Each finding also says what kind of problem it is:
+
+| Category | Class | What to do |
+|---|---|---|
+| production hazard | `SILENT_DROP_DOCUMENTED` | The engine's docs, source or log say it ignores the rule. Change the schema, or validate the output yourself. |
+| engine bug | `SILENT_BUG_UNEXPECTED` | Wrong, and nothing documents it. Report it upstream. |
+| safe narrowing | `DOCUMENTED_NARROWING` | Output stays valid, but some valid JSON is never produced. Never fails `--strict`. |
+
+"Documented" can mean a code comment that users never see.
 
 ### GitHub Action
 

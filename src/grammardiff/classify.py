@@ -24,6 +24,15 @@ SILENT_DROP_DOCUMENTED = "SILENT_DROP_DOCUMENTED"
 SILENT_BUG_UNEXPECTED = "SILENT_BUG_UNEXPECTED"
 COMPILE_TIMEOUT_OR_BLOWUP = "COMPILE_TIMEOUT_OR_BLOWUP"
 
+# What a reader should do about each class: work around it, report it, or know about it.
+CATEGORY = {
+    EXPLICIT_UNSUPPORTED: "production hazard",
+    SILENT_DROP_DOCUMENTED: "production hazard",
+    COMPILE_TIMEOUT_OR_BLOWUP: "production hazard",
+    SILENT_BUG_UNEXPECTED: "engine bug",
+    DOCUMENTED_NARROWING: "safe narrowing",
+}
+
 XGRAMMAR_IGNORED = frozenset(
     ["not", "if", "then", "else", "dependentRequired", "dependentSchemas", "uniqueItems", "contains", "minContains", "maxContains"]
 )

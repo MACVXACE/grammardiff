@@ -120,7 +120,7 @@ def print_text(files: list[dict[str, Any]]) -> None:
                 shown.add((f["kind"], f["reason"]))
                 verb = "accepts invalid" if f["kind"] == "false_accept" else "refuses valid"
                 print(f"      {verb}: {f['witness'][:120]}")
-                print(f"      {f['classification']}: {f['reason']}")
+                print(f"      {c.CATEGORY[f['classification']]}, {f['classification']}: {f['reason']}")
 
 
 def emit(args: argparse.Namespace, files: list[dict[str, Any]]) -> int:
@@ -131,6 +131,8 @@ def emit(args: argparse.Namespace, files: list[dict[str, Any]]) -> int:
         for entry in files:  # latency varies between runs, so it would break determinism
             for r in entry["engines"]:
                 r.pop("compile_ms")
+                for f in r["findings"]:
+                    f["category"] = c.CATEGORY[f["classification"]]
         print(json.dumps({"version": __version__, "engines": versions, "files": files}, indent=2, sort_keys=True))
     else:
         print_text(files)

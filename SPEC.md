@@ -23,8 +23,9 @@ The two conditions are deliberately asymmetric. An accept through the real mask 
 2. A text is *valid* only if it is valid under both, with `format` asserted.
 3. Anything else is *ambiguous*, is counted, and never produces a finding.
 4. `multipleOf` is evaluated in exact decimal arithmetic (binary floats make `0.3` a non-multiple of `0.1`).
-5. `pattern` and `patternProperties` abstain when Python `re` and ECMA-262 could differ: ASCII and Unicode character classes disagree, the regex does not compile, or the string ends in a newline.
-6. Remote `$ref`s are never fetched; such schemas are excluded.
+5. An empty `patternProperties` key is spelled `(?:)`, because jsonschema 4.26 forgets it when applying `additionalProperties`.
+6. `pattern` and `patternProperties` abstain when Python `re` and ECMA-262 could differ: ASCII and Unicode character classes disagree, the regex does not compile, or the string ends in a newline.
+7. Remote `$ref`s are never fetched; such schemas are excluded.
 
 ## Classification
 
@@ -36,19 +37,28 @@ The two conditions are deliberately asymmetric. An accept through the real mask 
 | `SILENT_BUG_UNEXPECTED` | wrong verdict where the engine claims support, or a native crash or panic |
 | `COMPILE_TIMEOUT_OR_BLOWUP` | the compile exceeded the time or memory budget |
 
-`DOCUMENTED_NARROWING` is an addition to the four classes in the brief; without it, documented over-restriction would have to be mislabelled as a bug. Findings also carry the matching upstream issue number when one exists.
+Only `SILENT_BUG_UNEXPECTED` is a claim against an engine. The documented classes are still hazards for whoever ships the schema, so `check --strict` fails on `SILENT_DROP_DOCUMENTED` too. It does not fail on `DOCUMENTED_NARROWING`, where the output stays valid.
 
-## Ten-point pre-mortem
+For xgrammar, a refused text is first retried with `any_order=True, strict_mode=False`. If that accepts it, the refusal is the documented effect of the defaults.
+
+## Independent re-check
+
+`study/standalone_check.py` contains no grammardiff code. It drives each engine's public API directly and re-tests every `SILENT_BUG_UNEXPECTED` finding from the census, the fuzz campaign and the minimizer. Both Python `jsonschema` and Rust `jsonschema-rs` must agree with the claim. Results are in `results/raw/reverify.*.jsonl`.
+
+`study/root_causes.py` groups the minimized findings by cause and names the upstream issue or pull request for each.
+
+## Pre-mortem
 
 | # | How this project could be wrong | Guard |
 |---|---|---|
-| 1 | BPE boundaries invent rejects | byte path must also refuse before a false reject is claimed |
+| 1 | BPE boundaries invent rejects | byte path must also refuse; tests re-cut each text 40 random ways and need one answer |
 | 2 | EOS mishandled (outlines-core offers EOS but cannot advance on it) | per-engine EOS rule, checked by 50 calibration schemas |
 | 3 | Native abort kills the fuzzer | one subprocess per engine; signals recorded; tested with SIGSEGV |
 | 4 | Compile hangs | hard kill from the parent; tested with SIGSTOP |
 | 5 | Memory growth takes down the machine | parent polls resident memory and kills over the cap |
 | 6 | Draft-07 vs 2020-12 semantics | both drafts must agree, otherwise ambiguous |
-| 7 | Generated "invalid" witness is really valid, or the reverse | every witness is judged by the oracle; the generator's intent is ignored |
-| 8 | Property order or whitespace reported as a bug | all spellings tried; documented narrowing has its own class |
-| 9 | SARIF drifts from the standard | validated against the vendored official schema in tests |
-| 10 | Overclaiming (novelty, "0-day") | upstream issue lookup per finding; prior tools named in the README |
+| 7 | The oracle itself is wrong | a second validator re-checks every bug-class finding |
+| 8 | Generated "invalid" witness is really valid, or the reverse | every witness is judged by the oracle; the generator's intent is ignored |
+| 9 | Property order or whitespace reported as a bug | all spellings tried; documented narrowing has its own class |
+| 10 | SARIF drifts from the standard | validated against the vendored official schema in tests |
+| 11 | Overclaiming (novelty, "0-day") | upstream issue lookup per finding; prior tools named in the README |

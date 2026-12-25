@@ -28,6 +28,7 @@ def _uri(path: str) -> str:
 
 
 def _result(rule: str, level: str, text: str, uri: str, props: dict[str, Any]) -> dict[str, Any]:
+    props = {**props, "category": c.CATEGORY.get(props["classification"], "")}
     location = {"physicalLocation": {"artifactLocation": {"uri": _uri(uri)}, "region": {"startLine": 1}}}
     return {
         "ruleId": rule,
