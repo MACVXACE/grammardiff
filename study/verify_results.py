@@ -26,8 +26,8 @@ def raw(name: str) -> list[dict[str, Any]]:
         return [json.loads(line) for line in f]
 
 
-def tally(items: Any) -> dict[str, int]:
-    out: dict[str, int] = {}
+def tally(items: Any) -> dict[Any, int]:
+    out: dict[Any, int] = {}
     for x in items:
         out[x] = out.get(x, 0) + 1
     return out
@@ -155,10 +155,49 @@ def verify_findings() -> None:
             same(f"{f['key']} has a raw record", key in pairs, True)
 
 
+def verify_reverify() -> None:
+    """Every bug-class finding must have been re-checked, and none may be left unconfirmed."""
+    pub = json.loads((RESULTS / "reverify.json").read_text())
+    for e in ENGINES:
+        rows = raw(f"reverify.{e}.jsonl")
+        want = [(f"minimal/{n}", r["kind"]) for n, r in enumerate(raw(f"minimal.{e}.jsonl")) if r["reproduced"]]
+        for name, label in ((f"fuzz.{e}.jsonl", "fuzz/{i}"), (f"census.{e}.jsonl", "{id}")):
+            for r in raw(name):
+                bugs = [f for f in r["findings"] if f["classification"] == "SILENT_BUG_UNEXPECTED"]
+                want += [(label.format(**r), f["kind"]) for f in bugs]
+        same(f"{e} re-checked claims", tally((r["id"], r["kind"]) for r in rows), tally(want))
+        same(f"{e}.reverify", pub[e], {"claims": len(rows), "confirmed": len([r for r in rows if r["confirmed"]])})
+        same(f"{e} unconfirmed", [r["id"] for r in rows if not r["confirmed"]], [])
+
+
+def verify_analyzer() -> None:
+    pub = json.loads((RESULTS / "analyzer.json").read_text())
+    said = raw("analyzer.jsonl")
+    for e in ENGINES:
+        seen = {"live_problem": 0, "flagged": 0, "live_clean": 0, "passed": 0}
+        for live, page in zip(raw(f"holdout.{e}.jsonl"), said, strict=True):
+            same(f"{e} held-out order", live["i"], page["i"])
+            quiet = page[e] in ("NO_KNOWN_ISSUE", "NARROWED")
+            hurt = [f for f in live["findings"] if f["classification"] != "DOCUMENTED_NARROWING"]
+            if live["verdict"] == "UNTESTED":
+                continue
+            if hurt or live["verdict"] in ("REJECTED", "CRASH", "TIMEOUT"):
+                seen["live_problem"] += 1
+                seen["flagged"] += not quiet
+            else:
+                seen["live_clean"] += 1
+                seen["passed"] += quiet
+        recall = round(100 * seen["flagged"] / seen["live_problem"], 1)
+        passed = round(100 * seen["passed"] / seen["live_clean"], 1)
+        same(f"{e}.analyzer", pub[e], {**seen, "recall_pct": recall, "specificity_pct": passed})
+
+
 if __name__ == "__main__":
     verify_census()
     verify_benchmarks()
     verify_findings()
+    verify_reverify()
+    verify_analyzer()
     print(f"{checked} values checked, {len(problems)} mismatches")
     print("\n".join(problems[:50]))
     sys.exit(bool(problems))

@@ -36,6 +36,9 @@ def main() -> None:
     payload = json.dumps({"cases": cases, "engines": ENGINE_NAMES, "schemas": schemas})
     cmd = ["node", "--input-type=module", "-e", SCRIPT % ROOT]
     said = json.loads(subprocess.run(cmd, input=payload, capture_output=True, text=True, check=True).stdout)
+    with (RAW / "analyzer.jsonl").open("w") as f:
+        for i, verdicts in enumerate(said):
+            f.write(json.dumps({"i": i, **dict(zip(ENGINE_NAMES, verdicts, strict=True))}) + "\n")
     out: dict[str, Any] = {}
     for k, engine in enumerate(ENGINE_NAMES):
         bad = flagged_bad = good = clean_good = 0

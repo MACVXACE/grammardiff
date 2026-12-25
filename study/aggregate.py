@@ -1,4 +1,4 @@
-"""Build results/census.json, benchmarks.json and findings.json from results/raw/*.jsonl."""
+"""Build results/{census,reverify,benchmarks,findings}.json from results/raw/*.jsonl."""
 
 from __future__ import annotations
 
@@ -166,8 +166,14 @@ def findings() -> list[Row]:
     return sorted(out, key=lambda f: (ENGINE_NAMES.index(f["engine"]), f["kind"], -f["count"], f["key"]))
 
 
+def reverify() -> Row:
+    """Bug-class claims, and how many the standalone script confirmed."""
+    rows = {e: load(f"reverify.{e}.jsonl") for e in ENGINE_NAMES}
+    return {e: {"claims": len(r), "confirmed": sum(x["confirmed"] for x in r)} for e, r in rows.items()}
+
+
 def main() -> None:
-    for name, build in (("census", census), ("benchmarks", benchmarks), ("findings", findings)):
+    for name, build in (("census", census), ("reverify", reverify), ("benchmarks", benchmarks), ("findings", findings)):
         (ROOT / f"results/{name}.json").write_text(json.dumps(build(), indent=1, ensure_ascii=False) + "\n")
 
 
