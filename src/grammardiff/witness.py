@@ -11,7 +11,7 @@ import itertools
 import json
 import random
 import re
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from dataclasses import dataclass
 from typing import Any
 
@@ -20,6 +20,7 @@ from .oracle import FORMAT_SAMPLES, Oracle, is_number
 
 MAX_REPEAT = 60  # do not build strings or arrays longer than this
 MAX_TEXT = 1500  # skip witnesses whose JSON is longer than this
+SEARCH_BUDGET = 4000  # prefix checks per key-order search, a count so results are deterministic
 STRINGS = ["a", "", "ab c", 'q"q', "back\\slash", "line\nbreak", "h\u00e9", "\U0001f60a", "0"]
 SCALARS: list[Any] = [None, True, False, 0, 1, -1, 2.5, "", "x", [], {}]
 
@@ -345,7 +346,9 @@ def generate(schema: Any, oracle: Oracle, seed: int, n_valid: int = 8, n_invalid
             continue  # odd schema shapes; a lost proposal is harmless
     for value in [*list(valid.values())[:4], *SCALARS]:
         try:
-            for mutant in itertools.islice(mutations(schema, value, schema), 150):
+            for mutant in itertools.islice(mutations(schema, value, schema), 100):
+                if len(invalid) >= n_invalid * 8:
+                    break  # a count, not a clock, so results do not depend on machine speed
                 consider(mutant)
         except (RecursionError, OverflowError, TypeError, AttributeError, KeyError):
             continue
@@ -362,39 +365,68 @@ def _has_surrogate(text: str) -> bool:
     return any(0xD800 <= ord(ch) <= 0xDFFF for ch in text)
 
 
-def spellings(value: Any, limit: int = 48) -> list[str]:
-    """JSON texts that all denote `value`.
-
-    Every key order (up to `limit`), each compact and spaced, plus one respelling of all scalars:
-    integral floats as integers, floats without an exponent, and non-ASCII text escaped.
-    """
-
-    def orders(v: Any) -> Iterator[Any]:
-        if isinstance(v, dict):
-            for keys in itertools.permutations(v):
-                for combo in itertools.product(*(list(itertools.islice(orders(v[k]), 24)) for k in keys)):
-                    yield dict(zip(keys, combo, strict=True))
-        elif isinstance(v, list):
-            for combo in itertools.product(*(list(itertools.islice(orders(x), 24)) for x in v)):
-                yield list(combo)
-        else:
-            yield v
-
-    out = dict.fromkeys(same_order_spellings(value))
-    for v in itertools.islice(orders(value), limit):
-        out |= dict.fromkeys(same_order_spellings(v))
-    return list(out)
-
-
-def _plain(v: Any) -> Any:
+def plain(v: Any) -> Any:
+    """`v` with integral floats written as integers; the same JSON value."""
     if isinstance(v, dict):
-        return {k: _plain(x) for k, x in v.items()}
+        return {k: plain(x) for k, x in v.items()}
     if isinstance(v, list):
-        return [_plain(x) for x in v]
+        return [plain(x) for x in v]
     return int(v) if isinstance(v, float) and v.is_integer() else v
 
 
 def same_order_spellings(value: Any) -> list[str]:
-    plain = _plain(value)
-    texts = [dumps(value), json.dumps(value, ensure_ascii=False), dumps(plain), json.dumps(plain)]
+    """What standard serializers emit for `value`: compact or spaced, raw or escaped non-ASCII."""
+    texts = [dumps(value), json.dumps(value, ensure_ascii=False), dumps(plain(value)), json.dumps(plain(value))]
     return list(dict.fromkeys(texts))
+
+
+class Undecided(Exception):
+    """The search budget ran out before the question was settled."""
+
+
+def reachable(value: Any, prefix_ok: Callable[[str], bool], complete: Callable[[str], bool]) -> str | None:
+    """A text for `value` that the engine accepts, over *every* key order, or None if there is none.
+
+    Depth-first over key orders, abandoning a branch as soon as the engine refuses its prefix. The
+    original order is explored first, so the result is reordered only when it has to be. This is
+    exhaustive; a fixed cap on permutations would misreport property-order limits as bugs.
+    """
+    for text in same_order_spellings(value):
+        if complete(text):
+            return text
+    left = SEARCH_BUDGET
+
+    def ok(text: str) -> bool:
+        nonlocal left
+        left -= 1
+        if left < 0:
+            raise Undecided
+        return prefix_ok(text)
+
+    def members(prefix: str, rest: dict[str, Any], sep: str) -> Iterator[str]:
+        if not rest and ok(prefix + "}"):
+            yield prefix + "}"
+        for k, v in rest.items():
+            head = f"{prefix}{sep}{dumps(k)}:"
+            if ok(head):
+                others = {a: b for a, b in rest.items() if a != k}
+                for longer in extend(head, v):
+                    yield from members(longer, others, ",")
+
+    def items(prefix: str, rest: list[Any], sep: str) -> Iterator[str]:
+        if not rest:
+            if ok(prefix + "]"):
+                yield prefix + "]"
+            return
+        for longer in extend(prefix + sep, rest[0]):
+            yield from items(longer, rest[1:], ",")
+
+    def extend(prefix: str, v: Any) -> Iterator[str]:
+        if isinstance(v, dict):
+            yield from members(prefix + "{", v, "")
+        elif isinstance(v, list):
+            yield from items(prefix + "[", v, "")
+        else:
+            yield from (prefix + t for t in same_order_spellings(v) if ok(prefix + t))
+
+    return next((t for t in extend("", value) if complete(t)), None)

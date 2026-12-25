@@ -14,7 +14,7 @@ from collections.abc import Iterator
 from dataclasses import dataclass, replace
 from typing import Any
 
-from .check import Finding, accepted, explain_accept, explain_reject, refused
+from .check import Finding, accepted, explain_accept, explain_rejects, refused
 from .classify import keywords_used, remove_keyword
 from .engines import dumps
 from .oracle import Oracle
@@ -78,10 +78,7 @@ def reproduce(
         run = worker.run(dumps(schema), [text])
         if run.status != "ok" or not refused(run.witnesses[0]):
             return None
-        found = explain_reject(worker, dumps(schema), text)
-        if found is None:
-            return None
-        cls, why = found
+        [(cls, why)] = explain_rejects(worker, dumps(schema), [text])
     if cls != like.classification:
         return None
     if cause and not is_cause(worker, schema, value, like.kind, cause):

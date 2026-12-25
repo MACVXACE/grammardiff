@@ -51,6 +51,14 @@ def test_narrowing_is_not_a_bug(xg: Worker) -> None:
     assert one(xg, schema, {"z": 1}, True).findings[0].classification == c.DOCUMENTED_NARROWING
 
 
+def test_order_narrowing_with_many_keys_is_not_a_bug() -> None:
+    """Regression: capping the permutations tried once turned this into a fake bug."""
+    schema = {"type": "object", "required": ["last"]}
+    value = {"a": 1, "b": 2, "c": 3, "d": 4, "e": 5, "last": 6}
+    with Worker("llguidance") as w:
+        assert one(w, schema, value, True).findings[0].classification == c.DOCUMENTED_NARROWING
+
+
 def test_respelling_is_not_a_refusal(xg: Worker) -> None:
     report = one(xg, {"type": "integer"}, 1.0, True)
     assert not report.findings and report.spelling_only == ["1.0"]

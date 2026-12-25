@@ -10,14 +10,18 @@ from . import classify as c
 from .engines import dumps
 from .oracle import Oracle
 from .pool import Run, Worker
-from .witness import Witness, generate, same_order_spellings, spellings
+from .witness import Witness, generate, plain
 
 # Documented knobs that relax a documented restriction. If turning one on lets a refused witness
 # through, the refusal is documented narrowing and not a bug.
 RELAXED: dict[str, tuple[dict[str, Any], str]] = {
-    "xgrammar": ({"strict_mode": False}, "strict_mode=True forbids undeclared properties and items"),
+    "xgrammar": (
+        {"strict_mode": False, "any_order": True},
+        "strict_mode=True and any_order=False forbid undeclared members and other orders",
+    ),
     "outlines-core": ({"max_recursion_depth": 5}, "recursion is documented as capped at depth 3"),
 }
+SPELLING_ONLY, UNDECIDED = "SPELLING_ONLY", "UNDECIDED"  # never reported as findings
 ORDER_NOTE = "only the schema's own property order is generated"
 ORDER_UNDOCUMENTED = " (inherent to its regex output, but not stated in outlines-core's docs)"
 
@@ -45,6 +49,7 @@ class Report:
     tokenization_dependent: list[str] = field(default_factory=list)
     mask_leaks: list[str] = field(default_factory=list)
     spelling_only: list[str] = field(default_factory=list)
+    undecided: list[str] = field(default_factory=list)
     findings: list[Finding] = field(default_factory=list)
 
     def to_dict(self) -> dict[str, Any]:
@@ -59,23 +64,33 @@ def refused(row: dict[str, Any]) -> bool:
     return "error" not in row and not row["bpe"]["accepted"] and not row["bytes"]["accepted"]
 
 
-def explain_reject(worker: Worker, schema_text: str, witness: str) -> tuple[str, str] | None:
-    """Classify a refused valid witness, or None if the value is reachable in another spelling."""
-    value = json.loads(witness)
-    texts = spellings(value)
-    again = worker.run(schema_text, texts)
-    if again.status == "ok" and not all(map(refused, again.witnesses)):
-        same = set(same_order_spellings(value))
-        if any(not refused(r) for t, r in zip(texts, again.witnesses, strict=True) if t in same):
-            return None  # only this spelling is refused; the value itself is reachable
-        extra = ORDER_UNDOCUMENTED if worker.engine == "outlines-core" else ""
-        return c.DOCUMENTED_NARROWING, ORDER_NOTE + extra
+def explain_rejects(worker: Worker, schema_text: str, witnesses: list[str]) -> list[tuple[str, str]]:
+    """Classify refused valid witnesses, with at most two extra compiles however many there are."""
+    if not witnesses:
+        return []
+
+    def search(options: dict[str, Any]) -> list[str | None]:
+        got = worker.run(schema_text, [], options, reach=witnesses).reached
+        return got + ["undecided"] * (len(witnesses) - len(got))  # the engine died part-way
+
+    default = search({})
     options, why = RELAXED.get(worker.engine, ({}, ""))
-    if options and (worker.engine != "outlines-core" or '"$ref"' in schema_text):
-        loose = worker.run(schema_text, texts, options)
-        if loose.status == "ok" and not all(map(refused, loose.witnesses)):
-            return c.DOCUMENTED_NARROWING, why
-    return c.SILENT_BUG_UNEXPECTED, "valid JSON refused in every spelling and tokenization tried"
+    relevant = bool(options) and (worker.engine != "outlines-core" or '"$ref"' in schema_text)
+    relaxed = search(options) if relevant and None in default else [None] * len(witnesses)
+    out = []
+    for w, hit, loose in zip(witnesses, default, relaxed, strict=True):
+        if hit == "undecided" or (hit is None and loose == "undecided"):
+            out.append((UNDECIDED, "key-order search budget exhausted"))
+        elif hit and dumps(plain(json.loads(hit))) == dumps(plain(json.loads(w))):
+            out.append((SPELLING_ONLY, "same value and order accepted in another spelling"))
+        elif hit:
+            extra = ORDER_UNDOCUMENTED if worker.engine == "outlines-core" else ""
+            out.append((c.DOCUMENTED_NARROWING, ORDER_NOTE + extra))
+        elif loose:
+            out.append((c.DOCUMENTED_NARROWING, why))
+        else:
+            out.append((c.SILENT_BUG_UNEXPECTED, "valid JSON refused in every key order"))
+    return out
 
 
 def explain_accept(engine: str, schema: Any, witness: str, warnings: str) -> tuple[str, str]:
@@ -100,6 +115,7 @@ def judge_run(worker: Worker, schema: Any, witnesses: list[Witness], run: Run) -
         case "timeout" | "oom":
             report.verdict, report.classification = "TIMEOUT", c.COMPILE_TIMEOUT_OR_BLOWUP
     schema_text = dumps(schema)
+    refusals: list[str] = []
     for w, row in zip(witnesses, run.witnesses, strict=False):
         if "error" in row:
             report.verdict, report.classification = "CRASH", c.SILENT_BUG_UNEXPECTED
@@ -115,11 +131,14 @@ def judge_run(worker: Worker, schema: Any, witnesses: list[Witness], run: Run) -
             cls, why = explain_accept(worker.engine, schema, w.text, run.warnings)
             report.findings.append(Finding(worker.engine, "false_accept", cls, why, w.text, w.keywords))
         elif w.valid and refused(row):
-            found = explain_reject(worker, schema_text, w.text)
-            if found:
-                report.findings.append(Finding(worker.engine, "false_reject", *found, w.text))
-            else:
-                report.spelling_only.append(w.text)
+            refusals.append(w.text)
+    for text, (cls, why) in zip(refusals, explain_rejects(worker, schema_text, refusals), strict=True):
+        if cls == SPELLING_ONLY:
+            report.spelling_only.append(text)
+        elif cls == UNDECIDED:
+            report.undecided.append(text)
+        else:
+            report.findings.append(Finding(worker.engine, "false_reject", cls, why, text))
     if report.verdict == "SAFE":
         if report.findings:
             report.verdict = "SILENT_LOSS"

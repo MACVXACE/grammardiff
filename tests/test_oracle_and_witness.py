@@ -5,7 +5,7 @@ from typing import Any
 import pytest
 
 from grammardiff.oracle import Oracle
-from grammardiff.witness import generate, spellings
+from grammardiff.witness import Undecided, generate, reachable
 
 MATRIX: list[dict[str, Any]] = json.loads((Path(__file__).parent / "spec_matrix.json").read_text())
 
@@ -57,7 +57,15 @@ def test_oracle_rejects_bad_schema() -> None:
         Oracle({"type": "nope"})
 
 
-def test_spellings() -> None:
-    got = spellings({"a": 1, "b": {"c": 2, "d": 3}})
-    assert len(got) == 2 * 2 * 2
-    assert all(json.loads(t) == {"a": 1, "b": {"c": 2, "d": 3}} for t in got)
+def test_reachable_is_exhaustive_over_key_orders() -> None:
+    value = {k: i for i, k in enumerate("abcdefg")}  # 5040 orders
+    target = json.dumps(dict(reversed(value.items())), separators=(",", ":"))
+    assert reachable(value, target.startswith, target.__eq__) == target
+    assert reachable(value, '{"g":6,"x"'.startswith, lambda t: False) is None
+
+
+def test_reachable_prefers_the_original_order_and_abstains_on_budget() -> None:
+    value = {"b": 1.0, "a": ["\u00e9", {"d": 1, "c": 2}]}
+    assert reachable(value, lambda t: True, lambda t: True) == '{"b":1.0,"a":["\u00e9",{"d":1,"c":2}]}'
+    with pytest.raises(Undecided):
+        reachable({str(i): i for i in range(9)}, lambda t: True, lambda t: False)

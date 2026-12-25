@@ -24,6 +24,7 @@ from .engines import ENCODING
 class Limits:
     compile_s: float = 10.0
     witness_s: float = 5.0
+    search_s: float = 30.0
     startup_s: float = 120.0
     memory_mb: int = 1500
     repeats: int = 1
@@ -38,6 +39,7 @@ class Run:
     error: str = ""
     warnings: str = ""
     witnesses: list[dict[str, Any]] = field(default_factory=list)
+    reached: list[str | None] = field(default_factory=list)
 
 
 class _Died(Exception):
@@ -121,7 +123,14 @@ class Worker:
     def _stderr(self) -> str:
         return self.errpath.read_text(errors="replace")
 
-    def run(self, schema: str, witnesses: list[str], options: dict[str, Any] | None = None) -> Run:
+    def run(
+        self,
+        schema: str,
+        witnesses: list[str],
+        options: dict[str, Any] | None = None,
+        reach: list[str] | None = None,
+    ) -> Run:
+        """Compile `schema`, drive `witnesses`, and search every key order for each of `reach`."""
         if self.proc is None:
             try:
                 self._start()
@@ -132,6 +141,7 @@ class Worker:
         req = {
             "schema": schema,
             "witnesses": witnesses,
+            "reach": reach or [],
             "options": options or {},
             "repeats": self.limits.repeats,
         }
@@ -149,6 +159,8 @@ class Worker:
                 result.error = msg["error"]
                 return result
             result.warnings = msg["warnings"]
+            for _ in reach or []:
+                result.reached.append(self._recv(self.limits.search_s)["text"])
             for _ in witnesses:
                 result.witnesses.append(self._recv(self.limits.witness_s))
         except _Died as d:

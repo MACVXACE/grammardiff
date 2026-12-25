@@ -10,10 +10,12 @@ For a schema S, an engine E and a JSON text w:
 | Finding | Condition |
 |---|---|
 | false accept | the masked BPE path accepts w, and the oracle says w is invalid |
-| false reject | both paths refuse w in every spelling tried, and the oracle says w is valid |
+| false reject | both paths refuse every spelling of w that we try, and the oracle says w is valid |
 | tokenization-dependent | the two paths disagree; reported separately, never as either of the above |
 
 The two conditions are deliberately asymmetric. An accept through the real mask is proof that a model can emit the text. A reject is only claimed when no spelling or tokenization we try gets through.
+
+*Spellings tried* are the ones standard serializers emit for the same value: up to 48 key orders, each compact and with spaces, integral floats also as integers, and non-ASCII text both raw and escaped. A value refused in all of these can still be reachable through an unusual spelling: llguidance 1.11.0 refuses `0.5` under `multipleOf: 0.25` but accepts `0.50`.
 
 ## Oracle rules (each one abstains rather than guesses)
 
